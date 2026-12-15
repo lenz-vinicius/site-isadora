@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mude Sua Vida · 21 dias pra destravar o seu dinheiro</title>
+<meta name="claude:search" content="Página de vendas em português do Mude Sua Vida, um diário guiado de 21 dias sobre a relação com dinheiro e energia, vendido a R$27. Fala com a mulher que sente culpa ao gastar e ansiedade ao abrir o app do banco, explica com estudos de neurociência e psicologia (Universidade de Cambridge e Knutson et al. na revista Neuron) por que a trava com dinheiro existe, mostra o método de 4 perguntas por dia, o mapa dos 21 dias, a oferta, garantia de 7 dias e perguntas frequentes. Estética off-white, areia, caramelo e verde matcha. Landing page, sales page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a sales page for a woman drawn to energy talk who grew up hearing it was nonsense; warm, calm, backed by science
+   IDEA a cream notebook on a linen table at golden hour, written in brown ink
+   PICTURE the notebook page with the Dia 1 prompt being handwritten
+   COLOUR off-white and sand paper, deep caramel for every call to action, matcha green for science, a touch of dusty pink
+   TYPE Fraunces for headlines, Instrument Sans for reading, Caveat only for handwriting
+   LAYOUT laptop: hero headline left, notebook right; phone: headline, notebook, button */
+:root{color-scheme:light dark;
+  --bg:light-dark(#fbf7f0,#1b1511);--ink:light-dark(#2b221c,#f3eadf);--soft:light-dark(#6a5b4f,#c3b3a3);
+  --sand:light-dark(#f1e7d8,#251d17);--card:light-dark(#fffdf9,#2a2119);--rule:light-dark(#e3d6c3,#3a2f26);
+  --cta:light-dark(#9a5524,#d99a62);--ctaink:light-dark(#ffffff,#1b1511);--matcha:light-dark(#5f7340,#b5c78f);
+  --rose:light-dark(#f3dcd3,#4a3029);--pen:#5b3a22}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:500;line-height:1.08;letter-spacing:-.015em;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4vw,46px);margin-bottom:14px}
+h3{font-size:21px;line-height:1.2}
+p{margin:0 0 12px}
+.band{padding-block:clamp(44px,6vw,92px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1160px;margin:0 auto}
+.lead{font-size:19px;color:var(--soft);max-width:62ch}
+.hand{font-family:Caveat,"Segoe Print",cursive;font-weight:700}
+.eyebrow{display:inline-block;font-size:14px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--matcha);margin-bottom:12px}
+nav{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px max(5vw,16px);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+nav .logo{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:22px;color:var(--ink);text-decoration:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:13px 26px;border-radius:999px;background:var(--cta);color:var(--ctaink);font-weight:700;font-size:17px;text-decoration:none;border:0;box-shadow:0 6px 18px -8px color-mix(in srgb,var(--cta) 80%,transparent);transition:transform .15s,box-shadow .15s;white-space:nowrap;cursor:pointer}
+.btn:hover{transform:translateY(-1px);box-shadow:0 10px 22px -8px color-mix(in srgb,var(--cta) 85%,transparent)}
+.mid-cta{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:36px;text-align:center}
+.mid-cta span{font-size:14px;color:var(--soft)}
+.mid-cta.left{align-items:flex-start;margin-top:20px}
+.cta-strip{padding:0 max(5vw,16px) clamp(44px,6vw,80px);margin-top:calc(-1 * clamp(20px,3vw,48px))}
+.timer{position:sticky;top:0;z-index:6;display:none;align-items:center;justify-content:center;gap:10px;padding:10px 16px;background:var(--cta);color:var(--ctaink);font-weight:700;font-size:15px;text-align:center}
+.timer.on{display:flex}.timer b{font-variant-numeric:tabular-nums;font-size:18px;background:color-mix(in srgb,#000 18%,transparent);padding:2px 10px;border-radius:8px}
+.was{text-decoration:line-through;opacity:.55;font-weight:500;margin-right:.25em}
+body.promo nav{top:44px}
+.btn:active{transform:translateY(1px)}
+.btn:focus-visible{outline:3px solid var(--matcha);outline-offset:3px}
+nav .btn{min-height:44px;padding:8px 18px;font-size:15px}
+.hero{padding-top:clamp(28px,4vw,60px);background:radial-gradient(120% 90% at 85% 10%,var(--rose),transparent 60%),var(--bg)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(38px,5vw,62px);margin-bottom:18px}
+.hero .lead{font-size:clamp(18px,1.6vw,21px)}
+.fast{display:flex;gap:10px;align-items:flex-start;margin-top:6px;padding:12px 16px;border-radius:14px;background:var(--card);border:1px solid var(--rule);max-width:56ch}
+.fast b{color:var(--cta)}
+.cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:14px 18px;margin-top:24px}
+.price{font-size:15px;color:var(--soft)}
+.price b{font-family:Fraunces,Georgia,serif;font-size:30px;font-weight:600;color:var(--ink)}
+.meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:18px;font-size:15px;color:var(--soft)}
+.meta span::before{content:"✓ ";color:var(--matcha);font-weight:700}
+.note{position:relative;aspect-ratio:5/4;width:100%}
+.note svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.reveal{animation:write 2.6s .4s ease-out both}
+.reveal2{animation:write 2.2s 2.6s ease-out both}
+@keyframes write{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@media(prefers-reduced-motion:reduce){.reveal,.reveal2{animation:none}html{scroll-behavior:auto}}
+.pains{list-style:none;padding:0;margin:28px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.pains li{background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:18px 20px;font-size:18px;line-height:1.4}
+.pains li small{display:block;margin-top:8px;font-size:14px;color:var(--matcha);line-height:1.45}
+.wants{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.wants ul{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.wants li{font-family:Fraunces,Georgia,serif;font-size:clamp(20px,2.2vw,26px);line-height:1.25;padding-left:30px;position:relative}
+.wants li::before{content:"";position:absolute;left:0;top:.45em;width:14px;height:14px;border-radius:50%;background:var(--rose);border:2px solid var(--cta)}
+.wants li.key{color:var(--cta)}
+.vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:28px}
+.chat{border-radius:18px;padding:22px;background:var(--card);border:1px solid var(--rule)}
+.chat .who{font-size:14px;font-weight:600;color:var(--soft);margin-bottom:8px}
+.chat .q{font-size:clamp(26px,3vw,34px);line-height:1.15;color:var(--pen)}
+.chat .a{margin-top:14px;padding-top:14px;border-top:1px dashed var(--rule);color:var(--soft)}
+.chat.good{background:color-mix(in srgb,var(--matcha) 12%,var(--card));border-color:color-mix(in srgb,var(--matcha) 45%,var(--rule))}
+.chat.good .q{color:var(--matcha)}
+.sci{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:30px}
+.sci div{background:var(--card);border:1px solid var(--rule);border-top:4px solid var(--matcha);border-radius:16px;padding:20px}
+.sci h3{font-size:20px;margin-bottom:8px}
+.sci p{color:var(--soft);font-size:16px;margin:0}
+.sci cite{display:block;margin-top:12px;font-style:normal;font-size:13px;color:var(--matcha);font-weight:600}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:28px}
+.step{border-top:3px solid var(--cta);padding-top:14px}
+.step .tag{display:inline-block;font-size:14px;font-weight:700;color:var(--cta);margin-bottom:6px}
+.step .hand{font-size:25px;line-height:1.15;color:var(--pen);display:block;margin:8px 0}
+.step p{font-size:15px;color:var(--soft)}
+@media(prefers-color-scheme:dark){.step .hand,.chat .q{color:#e9c9a6}}
+:root[data-theme=dark] .step .hand,:root[data-theme=dark] .chat .q{color:#e9c9a6}
+:root[data-theme=light] .step .hand,:root[data-theme=light] .chat .q{color:#5b3a22}
+.two{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.map{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.cell{aspect-ratio:1;border-radius:12px;display:flex;flex-direction:column;justify-content:space-between;padding:8px;font-size:12px;font-weight:600;color:#fffaf3;background:var(--c)}
+.cell b{font-family:Fraunces,Georgia,serif;font-weight:500;font-size:clamp(18px,2.2vw,26px);line-height:1}
+.cell.hl{color:#2b221c}
+.legend{list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 20px}
+.legend li{display:flex;gap:10px;align-items:baseline;font-size:15px}
+.legend i{flex:none;width:14px;height:14px;border-radius:4px;background:var(--c);transform:translateY(2px)}
+.legend span{color:var(--soft)}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:24px}
+.fact{border-left:3px solid var(--cta);padding-left:14px}
+.fact b{display:block;font-family:Fraunces,Georgia,serif;font-weight:500;font-size:32px;line-height:1.1;color:var(--cta)}
+.fact span{font-size:15px;color:var(--soft)}
+.stack-box{border:1px solid var(--rule);border-radius:22px;overflow:hidden;background:var(--card);box-shadow:0 20px 40px -28px rgba(80,50,20,.45)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;padding:16px 22px;border-bottom:1px solid var(--rule);align-items:baseline}
+.row .what{font-weight:600}
+.row .why{display:block;font-weight:400;font-size:15px;color:var(--soft)}
+.row .val{font-variant-numeric:tabular-nums;color:var(--soft);white-space:nowrap;text-decoration:line-through}
+.total{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding:22px;background:var(--sand)}
+.total .big{font-family:Fraunces,Georgia,serif;font-size:clamp(44px,6vw,66px);font-weight:600;line-height:1;letter-spacing:-.02em}
+.total small{display:block;font-size:15px;color:var(--soft);margin-top:6px}
+.pricecopy p{font-size:18px;color:var(--soft);max-width:54ch}
+.pricecopy p.strong{color:var(--ink);font-weight:600}
+.guar{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center;background:var(--card);border-radius:22px;padding:clamp(20px,3vw,36px);border:1px solid var(--rule)}
+.seal{width:116px;height:116px}
+details{border-bottom:1px solid var(--rule);padding:4px 0}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;padding:16px 0;font-weight:600;font-size:18px;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:24px;line-height:1;color:var(--cta)}
+details[open] summary::after{content:"–"}
+details p{color:var(--soft);max-width:70ch}
+summary:focus-visible{outline:3px solid var(--matcha);outline-offset:4px;border-radius:6px}
+.final{background:var(--sand)}
+.final .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) auto;gap:24px;align-items:center}
+.final .big{font-family:Fraunces,Georgia,serif;font-size:clamp(30px,4vw,48px);line-height:1.1;margin-bottom:10px}
+.final p{color:var(--soft)}
+footer{padding:32px max(5vw,16px);font-size:14px;color:var(--soft);display:grid;gap:14px}
+footer .refs{font-size:12.5px;line-height:1.55}
+footer .refs b{color:var(--ink)}
+.sample{font-size:13px;color:var(--soft);padding:0 max(5vw,16px) 24px;margin:0}
+@media(max-width:900px){.steps,.sci{grid-template-columns:repeat(2,minmax(0,1fr))}.two,.wants{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.hero .wrap,.final .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.vs,.facts,.legend,.pains,.steps,.sci{grid-template-columns:minmax(0,1fr)}.guar{grid-template-columns:minmax(0,1fr)}.seal{width:88px;height:88px}.row{padding:14px 16px}.total{padding:18px 16px}.cell{padding:5px;font-size:10px;border-radius:8px}.btn{white-space:normal;text-align:center}}
+.under{font-size:14px;color:var(--soft);margin:10px 0 0;max-width:46ch}
+.startline{margin-top:20px;font-size:16px;font-weight:600;color:var(--ink)}
+.startline span{font-weight:400;color:var(--soft)}
+.objs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:28px}
+.obj{background:var(--card);border:1px solid var(--rule);border-radius:18px;padding:22px}
+.obj .said{font-family:Fraunces,Georgia,serif;font-size:22px;line-height:1.2;margin-bottom:10px}
+.obj p{color:var(--soft);margin:0}
+.closer{margin-top:26px;font-family:Fraunces,Georgia,serif;font-size:clamp(22px,2.4vw,28px)}
+.vs+.sci{margin-top:22px}
+@media(max-width:600px){.objs{grid-template-columns:minmax(0,1fr)}}
+.tag2{display:inline-block;margin-top:8px;font-size:13px;font-weight:700;color:var(--cta);background:var(--rose);border-radius:999px;padding:3px 10px}
+</style>
+</head>
+<body>
+
+<div class="timer" id="timer" role="status">O seu preço de R$27 acaba em <b id="clock">30:00</b></div>
+<nav aria-label="Principal">
+  <a class="logo" href="#topo">Mude Sua Vida</a>
+  <a class="btn" href="#oferta">Destravar por R$27</a>
+</nav>
+
+<header class="hero band" id="topo">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Mude Sua Vida · 21 dias pra destravar o seu dinheiro</span>
+      <h1>Descubra o que trava o dinheiro de fluir até você. E destrave em 21 dias.</h1>
+      <p class="lead">Sem planilha, sem disciplina de ferro e sem precisar trabalhar mais. São 10 minutos por dia, com perguntas prontas que vão direto na trava. 21 dias pra reprogramar a sua mente, com resultados a partir do primeiro dia.</p>
+      <p class="fast"><span aria-hidden="true">✦</span><span><b>No Dia 1</b> você já encontra a frase que está segurando o seu dinheiro.</span></p>
+      <div class="cta-row">
+        <a class="btn" href="#oferta">Quero destravar a minha vida por R$27</a>
+      </div>
+      <p class="under">Valor simbólico, de propósito: é o seu compromisso com o desafio, sem pesar no seu bolso.</p>
+      <p class="startline">Comece hoje e realinhe a sua energia o mais rápido possível. <span>Garantia de 7 dias.</span></p>
+    </div>
+    <div class="note" aria-label="Caderno com a primeira pergunta do desafio escrita à mão">
+      <svg viewBox="0 0 500 400" role="img" aria-hidden="true">
+        <defs>
+          <clipPath id="pg"><rect x="20" y="14" width="460" height="372" rx="12"/></clipPath>
+        </defs>
+        <rect x="32" y="28" width="460" height="372" rx="12" fill="#8a5a30" opacity=".18"/>
+        <rect x="20" y="14" width="460" height="372" rx="12" fill="#fffaf1" stroke="#e6d7bf"/>
+        <g clip-path="url(#pg)">
+          <g stroke="#ecdfca" stroke-width="1.2" id="lines"></g>
+          <rect x="20" y="14" width="460" height="44" fill="#fffaf1"/>
+          <text x="66" y="46" font-family="Instrument Sans,sans-serif" font-size="14" fill="#9b8670">Dia 1 · a trava</text>
+          <text x="450" y="46" text-anchor="end" font-family="Fraunces,Georgia,serif" font-size="14" fill="#b08a63">Mude Sua Vida</text>
+        </g>
+        <g class="reveal" font-family="Caveat,cursive" font-weight="700" fill="#5b3a22">
+          <text x="66" y="100" font-size="34">Complete, sem pensar:</text>
+          <text x="66" y="138" font-size="34">"Dinheiro é ___."</text>
+        </g>
+        <rect x="64" y="194" width="190" height="26" rx="6" fill="#f3d2c3" class="reveal2"/>
+        <g class="reveal2" font-family="Caveat,cursive" font-weight="500" fill="#7a5032">
+          <text x="68" y="214" font-size="28">Dinheiro é difícil.</text>
+          <text x="68" y="252" font-size="28">Tem que trabalhar muito pra ter.</text>
+          <text x="68" y="290" font-size="28">Dinheiro não dá em árvore.</text>
+          <text x="68" y="328" font-size="28">Dinheiro é algo que eu evito.</text>
+        </g>
+        <g transform="translate(440 316) rotate(38)">
+          <rect x="-7" y="-92" width="14" height="96" rx="3" fill="#b07a45"/>
+          <rect x="-7" y="-92" width="5" height="96" rx="2" fill="#d1a173"/>
+          <rect x="-7" y="-104" width="14" height="14" rx="3" fill="#5b3a22"/>
+          <path d="M-7 4 L7 4 L0 22 Z" fill="#efe2cc"/>
+          <path d="M-2.5 15 L2.5 15 L0 22 Z" fill="#5b3a22"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<section class="band" id="ciencia">
+  <div class="wrap">
+    <span class="eyebrow">De onde vem a trava</span>
+    <h2>Você não escolheu a frase que trava o seu dinheiro. Mas pode trocar.</h2>
+    <p class="lead">Pesquisadores da Universidade de Cambridge descobriram que a sua relação com dinheiro começa a se formar por volta dos 7 anos. O que você ouvia em casa virou um programa que roda no automático até hoje. E a sua energia vai toda pra confirmar ele.</p>
+    <div class="vs">
+      <div class="chat">
+        <div class="who">O programa antigo</div>
+        <div class="q hand">"Dinheiro é difícil. Tem que trabalhar muito pra ter."</div>
+        <div class="a">Herdado. Faz você correr atrás e nunca sentir que chegou.</div>
+      </div>
+      <div class="chat good">
+        <div class="who">O programa novo</div>
+        <div class="q hand">"O dinheiro chega com leveza, e eu sei cuidar do que chega."</div>
+        <div class="a">Escolhido por você. Escrito à mão, todo dia, até virar o seu automático.</div>
+      </div>
+    </div>
+    <div class="mid-cta"><a class="btn" href="#oferta">Quero trocar o meu programa por R$27</a><span>Acesso na hora. Garantia de 7 dias.</span></div>
+  </div>
+</section>
+
+<section class="band" id="pra-quem" style="background:var(--sand)">
+  <div class="wrap">
+    <h2>Se você se reconhece em uma dessas, a trava existe.</h2>
+    <ul class="pains">
+      <li>Sente culpa toda vez que gasta.</li>
+      <li>Sente um aperto no peito quando abre o app do banco.</li>
+      <li>Vê a vida dos outros e pensa: "o que eu tô fazendo de errado?"</li>
+      <li>Cresceu ouvindo que "dinheiro não dá em árvore" e que tem que trabalhar muito pra ter.</li>
+      <li>Sabe que tem uma trava, mas não sabe exatamente qual.</li>
+      <li>Já se comprometeu, não viu resultado e voltou pro padrão antigo.</li>
+    </ul>
+    <div class="mid-cta"><a class="btn" href="#oferta">Quero descobrir a minha trava</a><span>No Dia 1 você já encontra a frase. R$27.</span></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap wants">
+    <div>
+      <h2>E você quer outra vida. De preferência, pra já.</h2>
+      <p class="lead">Sentir que está na frequência certa e que as coisas fluem. Sem esperar mais um ano inteiro.</p>
+    </div>
+    <ul>
+      <li>Comprar sem culpa.</li>
+      <li>Viajar e presentear quem você ama.</li>
+      <li>Liberdade sem se matar de trabalhar.</li>
+      <li>Ser a mulher que os outros olham e pensam: "como ela consegue?"</li>
+      <li class="key">Ser a mulher que tem e cuida, não a que corre atrás.</li>
+    </ul>
+  </div>
+</section>
+<div class="cta-strip"><div class="wrap"><div class="mid-cta"><a class="btn" href="#oferta">Quero essa vida. Começar por R$27</a><span>21 dias, 10 minutos por dia.</span></div></div></div>
+
+<section class="band" style="background:var(--sand)">
+  <div class="wrap">
+    <h2>Por que dessa vez vai ser diferente</h2>
+    <div class="objs">
+      <div class="obj"><div class="said">"Já fiz afirmação e não funcionou."</div><p>Afirmação em cima de trava é pintar parede com infiltração. Aqui você acha o programa antigo primeiro e só depois instala o novo.</p></div>
+      <div class="obj"><div class="said">"Não tenho tempo."</div><p>10 minutos por dia. Dá pra fazer antes de pegar o celular de manhã.</p></div>
+      <div class="obj"><div class="said">"Não sou disciplinada."</div><p>As perguntas já estão prontas, uma puxando a outra. Você só responde. Pulou um dia? Continua de onde parou.</p></div>
+      <div class="obj"><div class="said">"Vou travar na página em branco."</div><p>Não tem página em branco. Cada dia já vem com as perguntas, e cada pergunta usa a sua resposta anterior. Sem certo ou errado.</p></div>
+      <div class="obj"><div class="said">"E se eu não sentir nada?"</div><p>Os resultados começam no primeiro dia. E se em 7 dias você não sentir diferença, devolvemos os seus R$27.</p></div>
+    </div>
+    <div class="mid-cta"><a class="btn" href="#oferta">Começar hoje, sem risco</a><span>Se em 7 dias não sentir diferença, o dinheiro volta.</span></div>
+  </div>
+</section>
+
+<section class="band" id="metodo">
+  <div class="wrap">
+    <h2>Quatro perguntas por dia. Cada uma vai mais fundo que a anterior.</h2>
+    <p class="lead">Uma pergunta puxa a outra até chegar na raiz, e o dia termina com uma ação pequena pra colocar a energia em movimento. Este é o Dia 2, inteiro:</p>
+    <div class="steps">
+      <div class="step"><span class="tag">1. Abrir</span><span class="hand">Escreva uma carta pro dinheiro como se ele fosse alguém com quem você quer fazer as pazes.</span><p>Você olha pro que é verdade hoje.</p></div>
+      <div class="step"><span class="tag">2. Aprofundar</span><span class="hand">Em que trecho você hesitou ou sentiu vergonha?</span><p>Você acha a raiz do padrão.</p></div>
+      <div class="step"><span class="tag">3. Virar</span><span class="hand">Reescreva esse trecho como alguém que acolhe, não que afasta.</span><p>Você instala o programa novo.</p></div>
+      <div class="step"><span class="tag">4. Mover</span><span class="hand">Hoje: abra o extrato, cancele uma assinatura esquecida ou guarde R$10.</span><p>Você coloca a energia em movimento em 5 minutos.</p></div>
+    </div>
+    <div class="mid-cta"><a class="btn" href="#oferta">Quero fazer o Dia 1 hoje</a><span>10 minutos. Começa assim que o pagamento cai.</span></div>
+  </div>
+</section>
+
+<section class="band" id="dias" style="background:var(--sand)">
+  <div class="wrap two">
+    <div>
+      <h2>21 dias, 6 pilares, um antes e depois</h2>
+      <p class="lead">No Dia 1 você encontra a trava. Do Dia 2 ao 19, reprograma um pilar a cada 3 dias. Nos Dias 20 e 21, olha pra trás e vê quem você virou.</p>
+      <div class="facts">
+        <div class="fact"><b>Dia 1</b><span>os primeiros resultados</span></div>
+        <div class="fact"><b>10 min</b><span>por dia, no caderno ou no celular</span></div>
+        <div class="fact"><b>21</b><span>ações pequenas, uma por dia</span></div>
+      </div>
+    </div>
+    <div>
+      <div class="map" id="map" aria-label="Mapa dos 21 dias do desafio"></div>
+      <ul class="legend" id="legend"></ul>
+    </div>
+  </div>
+</section>
+<div class="cta-strip" style="background:var(--sand)"><div class="wrap"><div class="mid-cta"><a class="btn" href="#oferta">Quero os 21 dias por R$27</a><span>Menos que um delivery de sábado.</span></div></div></div>
+
+<section class="band" id="oferta">
+  <div class="wrap two">
+    <div class="pricecopy">
+      <h2>Tudo o que você recebe hoje</h2>
+      <p><b>R$27. Menos que um delivery de sábado.</b> O valor é simbólico de propósito: ele serve pra você se comprometer com o desafio, sem pesar na sua vida financeira.</p>
+      <p>Dinheiro é energia de movimento. Todo mês você manda dinheiro pro que te distrai, pro que te consola, pro que some sem você ver. Hoje você manda R$27 pra mudar o jeito que a sua mente lida com todo o resto.</p>
+      <p class="strong">Quem paga, aparece. E quem aparece por 21 dias, sai outra.</p>
+    </div>
+    <div class="stack-box">
+      <div id="stack"></div>
+      <div class="total">
+        <div><div style="font-size:15px;font-weight:600">Tudo isso, hoje, por</div><div class="big">R$27</div><small>R$1,29 por dia. Menos que o café que você toma sem perceber.</small></div>
+        <a class="btn" href="#checkout" id="buy">Quero destravar a minha vida por R$27</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap guar">
+    <svg class="seal" viewBox="0 0 120 120" aria-hidden="true">
+      <circle cx="60" cy="60" r="56" fill="#f3dcd3" stroke="#9a5524" stroke-width="3"/>
+      <circle cx="60" cy="60" r="44" fill="none" stroke="#9a5524" stroke-width="1.5" stroke-dasharray="4 4"/>
+      <text x="60" y="60" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-weight="600" font-size="34" fill="#5b3a22">7</text>
+      <text x="60" y="80" text-anchor="middle" font-family="Instrument Sans,sans-serif" font-weight="600" font-size="13" fill="#5b3a22">dias</text>
+    </svg>
+    <div>
+      <h2 style="font-size:clamp(26px,3vw,36px)">Garantia de 7 dias: sentiu, ou o dinheiro volta.</h2>
+      <p class="lead">O risco é todo nosso. Comece hoje e faça os primeiros dias. Se em 7 dias a sua relação com dinheiro continuar igual, é só pedir o reembolso, sem perguntas. Você não perde nada, nem os R$27.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="background:var(--sand)" id="duvidas">
+  <div class="wrap" style="max-width:860px">
+    <h2>Perguntas frequentes</h2>
+    <div id="faq"></div>
+  </div>
+</section>
+
+<section class="final band">
+  <div class="wrap">
+    <div>
+      <p class="big">A sua trava tem nome. Você descobre hoje.</p>
+      <p>21 dias pra reprogramar a sua mente. Resultados a partir do primeiro dia. R$27, com garantia de 7 dias.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span><b>Mude Sua Vida</b> · 21 dias pra destravar o seu dinheiro</span>
+  <span>Conteúdo educativo de autoconhecimento. Não é aconselhamento financeiro, não substitui terapia e não promete ganhos. Se você estiver em sofrimento emocional, ligue 188 (CVV).</span>
+  <p class="refs"><b>Referências:</b> Whitebread & Bingham (2013), Universidade de Cambridge · Knutson et al. (2007), Neuron.</p>
+</footer>
+
+
+<script>
+{
+  const g=document.getElementById('lines');
+  let l='';for(let y=100;y<386;y+=38)l+=`<line x1="20" y1="${y+4}" x2="480" y2="${y+4}"/>`;
+  g.innerHTML=l;
+
+  const groups=[
+    {name:'Dia 1',sub:'Achar a trava',days:[1],c:'#f3d2c3',hl:true},
+    {name:'Relação',sub:'Dias 2 a 4',days:[2,3,4],c:'#9a5524'},
+    {name:'Merecimento',sub:'Dias 5 a 7',days:[5,6,7],c:'#b06c38'},
+    {name:'Identidade',sub:'Dias 8 a 10',days:[8,9,10],c:'#7d4a24'},
+    {name:'Caminho',sub:'Dias 11 a 13',days:[11,12,13],c:'#5f7340'},
+    {name:'Emoção',sub:'Dias 14 a 16',days:[14,15,16],c:'#728552'},
+    {name:'Plano',sub:'Dias 17 a 19',days:[17,18,19],c:'#4c5e32'},
+    {name:'Antes e depois',sub:'Dias 20 e 21',days:[20,21],c:'#f3d2c3',hl:true}
+  ];
+  document.getElementById('map').innerHTML=groups.flatMap(gr=>gr.days.map(d=>`<div class="cell${gr.hl?' hl':''}" style="--c:${gr.c}" title="${gr.name}"><b>${d}</b><span>${gr.days[0]===d?gr.name.split(' ')[0]:''}</span></div>`)).join('');
+  document.getElementById('legend').innerHTML=groups.map(gr=>`<li><i style="--c:${gr.c}"></i><div><b>${gr.name}</b> <span>${gr.sub}</span></div></li>`).join('');
+
+  const stack=[
+    ['O caderno Mude Sua Vida','21 dias de perguntas que vão direto na trava, com uma ação pequena por dia. PDF pra imprimir ou usar no celular.','',''],
+    ['A sua sequência de 21 dias','Uma página pra marcar cada dia. O seu cérebro não vai querer quebrar a corrente.','',''],
+    ['"Quando a trava voltar"','3 perguntas pra usar depois do desafio, sempre que a frase antiga tentar voltar.','','']
+  ];
+  document.getElementById('stack').innerHTML=stack.map(s=>`<div class="row"><div class="what">${s[0]}<span class="why">${s[1]}</span>${s[3]?`<span class="tag2">${s[3]}</span>`:''}</div><div class="val" style="text-decoration:none;color:var(--matcha);font-weight:700">✓</div></div>`).join('');
+
+  const faq=[
+    ['Em quanto tempo eu vejo resultado?','Os resultados começam no primeiro dia: no Dia 1 você já encontra a frase que está travando o seu dinheiro. Em 21 dias, você reprograma a sua mente.'],
+    ['Funciona se eu não for disciplinada?','Foi feito pra isso. Nada de planilha nem de anotar gastos. As perguntas já estão prontas e cada dia leva uns 10 minutos. Pulou um dia? Continua de onde parou.'],
+    ['Por que não é de graça?','Porque o que é de graça a gente deixa pra depois. Pagar é você dizendo pra si mesma que dessa vez vai até o fim. O dinheiro que você move hoje é o primeiro exercício do desafio.'],
+    ['Vou ganhar mais dinheiro?','O desafio trabalha a sua relação com dinheiro e tira a trava do caminho. Não prometemos valores: o que você faz com a energia destravada é com você.'],
+    ['Como recebo o material?','O acesso chega no seu e-mail logo depois do pagamento, e você começa no mesmo dia.'],
+    ['E se eu não gostar?','Você tem a Garantia de 7 dias. Pede o reembolso e recebe os R$27 de volta, sem perguntas.']
+  ];
+  document.getElementById('faq').innerHTML=faq.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
+
+}
+</script>
+<script>
+/* ===== PREÇO: única variável da página =====
+   Preço único: R$27 (oferta HVnpNw). A oferta de R$97 foi descontinuada em 15/12/2026.
+   O primeiro t fica salvo no navegador e nunca reinicia. */
+const PRICE={
+  full:{valor:27, dia:'1,29', checkout:'https://payfast.greenn.com.br/m5u7ajv/offer/HVnpNw'},
+  promo:{valor:27, dia:'1,29', checkout:'https://payfast.greenn.com.br/m5u7ajv/offer/HVnpNw'},
+  janelaMin:0
+};
+(function(){
+  const qs=new URLSearchParams(location.search);
+  let t=Number(qs.get('t'));
+  if(t){ if(t<1e12) t*=1000; }               // aceita segundos ou milissegundos
+  try{
+    const salvo=Number(localStorage.getItem('msv_t'));
+    if(salvo) t=salvo; else if(t) localStorage.setItem('msv_t',String(t));
+    if(qs.get('id')&&!localStorage.getItem('msv_id')) localStorage.setItem('msv_id',qs.get('id'));
+  }catch(e){}
+  const fim=t? t+PRICE.janelaMin*60000 : 0;
+  // guarda os textos originais que falam de preço
+  const nodes=[];const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+  while(w.nextNode()){const n=w.currentNode;if(/R\$27|R\$1,29/.test(n.nodeValue)&&!n.parentElement.closest('#timer,[data-full]'))nodes.push([n,n.nodeValue]);}
+  const alt=[...document.querySelectorAll('[data-full]')];alt.forEach(e=>e.dataset.promo=e.innerHTML);
+  const big=document.querySelector('.total .big');
+  const timer=document.getElementById('timer'),clock=document.getElementById('clock');
+  let modo=null;
+  function aplicar(promo){
+    if(modo===promo) return; modo=promo;
+    const p=promo?PRICE.promo:PRICE.full;
+    nodes.forEach(([n,o])=>{n.nodeValue=o.replace(/R\$27/g,'R$'+p.valor).replace(/R\$1,29/g,'R$'+p.dia);});
+    alt.forEach(e=>{e.innerHTML=e.dataset.promo;});
+    if(big) big.innerHTML='R$'+PRICE.full.valor;
+    if(/^https?:/.test(p.checkout)) document.querySelectorAll('a.btn').forEach(a=>{a.href=p.checkout;});
+    else document.querySelectorAll('a.btn').forEach(a=>{a.href='#oferta';});
+    timer.classList.toggle('on',promo); document.body.classList.toggle('promo',promo);
+  }
+  function tick(){
+    const resta=fim-Date.now();
+    if(resta>0){ aplicar(true); const m=Math.floor(resta/60000),s=Math.floor(resta/1000)%60; clock.textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0'); }
+    else { aplicar(false); clearInterval(iv); }
+  }
+  const iv=setInterval(tick,1000); tick();
+})();
+</script>
+</body>
+</html>
