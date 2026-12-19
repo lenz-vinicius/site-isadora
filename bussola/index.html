@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#ffffff">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=DM+Serif+Display:ital@1&family=Hanken+Grotesk:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <style>
 /* Ateliê azul: fundo branco, letra grotesca forte, itálico serifado só no destaque, um azul só. */
 :root{--ink:#0E0E0E;--soft:#5c5c5c;--azul:#1F3FD1;--azul2:#1631A8;--azulbg:#EEF1FD;--cinza:#F4F4F2;--linha:#E6E6E2}
@@ -191,6 +191,30 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
   .hero .btn{width:100%}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.cena,.dedo,.prog i{transition:none}}
+</style>
+<style>
+/* Estética Tomate (escolhida 19/12): títulos vermelho-tomate, selecionados em azul, creme alternado */
+:root{--ink:#1B1B1B;--soft:#3d3a36;--azul:#E5432E;--azul2:#C9321F;--azulbg:#FDE8E3;--cinza:#FBF5E9;--linha:#EADFCB;--blu:#3F63A8;--blubg:#E6ECF7}
+body{background:#fff}
+h1,h2{font-family:"Gloock",Georgia,serif;font-weight:400;letter-spacing:-.02em;line-height:1.02;color:#E5432E}
+h1{font-size:clamp(48px,6.4vw,88px)}
+.fim h2{color:#fff}
+em,.it{font-family:"DM Serif Display",Georgia,serif;font-style:italic;color:var(--blu);font-size:1em}
+nav .marca i{background:#E5432E}nav .ir{background:#E5432E}
+.escolha li{background:#fff;border:1px solid var(--linha)}
+.escolha li.sim{background:var(--blu);color:#fff;border-color:var(--blu)}
+.escolha li.sim::before{background-color:#F2C230}
+.tela .ops span.sel{border-color:var(--blu);background:var(--blubg)}.tela .ops span.sel::before{border-color:var(--blu)}.tela .cont-btn.ativo,.tela .prog i{background:var(--blu)}
+.passos li::before,.item .n{font-family:"Gloock",serif;font-style:normal;color:#E5432E}
+.passos li{box-shadow:0 20px 40px -30px rgb(0 0 0/.35)}
+.col{background:#fff}.col.dark{background:var(--blu);border-color:var(--blu)}.col.dark>p{color:#dce4f5}
+.item{box-shadow:0 20px 40px -30px rgb(0 0 0/.3)}
+.item.top{background:var(--blu)}.item.top .n{color:#F2C230}
+.frase{font-family:"DM Serif Display",serif!important;color:var(--blu)!important}
+.preco .v{font-family:"Gloock",serif;font-weight:400;color:#E5432E}
+.incl li::before{background-color:#2E9E6E}
+.fim{background:#E5432E}.fim em{color:#FFE6A3}.fim p{color:#ffe1da}footer{background:#E5432E;color:#ffd2c9}footer .wrap{border-color:#ffffff40}
+.fim .btn{background:#fff;color:#E5432E}
 </style>
 </head>
 <body>
