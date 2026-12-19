@@ -69,6 +69,7 @@ nav .cta::before{content:"";width:7px;height:7px;border-radius:50%;background:va
 
 /* polaroid */
 .pola{background:#fff;padding:9px 9px 34px;box-shadow:0 16px 34px -14px rgb(20 40 80/.55);position:relative}
+.pola img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover}
 .pola span{display:grid;place-items:center;aspect-ratio:1;background:linear-gradient(160deg,#cfe0f6,#f3d9b1);color:var(--noite);font-size:13px;font-weight:600;text-align:center;padding:10px}
 .pola small{position:absolute;left:0;right:0;bottom:8px;text-align:center;font-size:13px;color:var(--soft)}
 
@@ -194,13 +195,13 @@ nav .cta::before{content:"";width:7px;height:7px;border-radius:50%;background:va
 .escuro .hl{color:var(--ink)}
 
 /* 8. quem criou */
-.quem{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(36px,6vw,90px);align-items:center}
-.album{position:relative;min-height:440px}
+.quem{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(36px,6vw,90px);align-items:start}
+.album{position:relative;min-height:460px;position:sticky;top:110px}
 .album .pola{position:absolute;width:min(270px,64%)}
-.album .p1{left:4%;top:0;rotate:-4deg}
+.album .p1{left:8%;top:0;width:min(330px,80%);rotate:-3deg}
 .album .p2{right:0;top:120px;width:min(190px,46%);rotate:5deg}
 .album .p2 span{background:linear-gradient(160deg,#d6e6d0,#9fbf9a)}
-.album .note{position:absolute;left:10%;bottom:0;width:min(250px,70%);rotate:-2deg}
+.album .note{position:absolute;right:0;top:330px;width:min(240px,62%);rotate:3deg}
 .quem p{font-size:18px;color:#2b3340}
 .quem h2{margin-bottom:24px}
 .frase{margin:34px 0 0;font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:800;font-size:clamp(22px,2.6vw,28px);line-height:1.3;letter-spacing:-.01em}
@@ -260,7 +261,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   .mesa{padding:0 0 120px}
   .mesa .pola{display:none}
   .mesa .note{left:auto;right:4%}
-  .album{min-height:380px}
+  .album{min-height:0;position:relative;top:0;padding-bottom:70px}
+  .album .p1{position:relative;left:auto;margin:0 auto;width:min(300px,82%)}
+  .album .note{top:auto;bottom:0;right:2%}
 }
 @media(max-width:520px){
   .motivos{grid-template-columns:minmax(0,1fr)}
@@ -439,17 +442,20 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 <!-- 8. quem criou -->
 <section class="band"><div class="wrap quem">
   <div class="album">
-    <div class="pola p1"><span>[foto da Isadora]</span><small>4 horas por dia</small></div>
-    <div class="pola p2"><span>[foto com os filhos]</span><small>a saída da escola</small></div>
+    <div class="pola p1"><img src="isadora.jpg" alt="Isadora Diogo Lenz" width="800" height="800"><small>4 horas por dia</small></div>
     <div class="note"><div class="top"><span>Notas</span><span>sempre</span></div><span class="t">não esquecer:</span><p style="margin:8px 0 0">recebido não paga boleto</p></div>
   </div>
   <div>
-    <h2>Oi, eu sou a <span class="hl">Isadora</span>.</h2>
-    <p>Tenho 34 anos, um menino de 4 e uma menina de 2. Sou formada em direito, advoguei por dois anos e decidi que não queria mais ser isso.</p>
-    <p>Passei quase um ano criando conteúdo sobre maternidade consciente, um tema que eu amo, sem conseguir monetizar. Ganhei muito recebido. Mas recebido não paga boleto. Desisti e voltei pra família.</p>
-    <p>Voltei quando entendi como transformar narrativa em negócio. Comecei a mostrar as minhas tentativas, ganhei mais de 30 mil seguidores em 30 dias e comecei a ganhar dinheiro.</p>
-    <p>Hoje eu construo o meu negócio com 4 horas por dia, enquanto os meus filhos estão na escola. A Bússola é o que eu queria ter tido lá no começo.</p>
-    <p class="frase">"Eu me recuso a viver com pressa a minha própria vida. Escolho acreditar que existe um jeito de estar presente e construindo."</p>
+    <h2>Oi, eu sou a <span class="hl">Isa</span>.</h2>
+    <p>Tenho 34 anos, um menino de 4 e uma menina de 2. Sou formada em direito, advoguei por dois anos em São Paulo até quase perder todos os cabelos da cabeça e decidir que aquela vida não era pra mim.</p>
+    <p>Resolvi empreender como Consultora de Moda e fui muito feliz na profissão até meu filho mais velho nascer e eu perceber que não estava disposta a sacrificar meus sábados ao lado do meu filho e do meu marido para atender.</p>
+    <p>Foi assim que eu comecei a criar conteúdo sobre maternidade consciente, um tema que eu amo, na expectativa de ser uma super influenciadora famosa que ganha milhões na internet. Vocês já sabem que não foi bem assim, né?</p>
+    <p>Mas eu tinha certeza que o caminho pra viver intensamente a maternidade como eu queria e continuar ganhando dinheiro era o digital.</p>
+    <p>Então mergulhei de cabeça e estudei todos os caminhos possíveis e testei vários. Vendi serviços tanto de consultoria de moda como de marketing digital. Criei um canal dark no YouTube. Criei conteúdo. Muito conteúdo.</p>
+    <p>Foi esse ano que eu dei de cara com o formato YAP e construí a minha narrativa em volta de encontrar esse negócio digital que coubesse na vida de uma mãe de duas crianças pequenas.</p>
+    <p>Até descobrir que meu sonho era ter tido uma Bússola e criei ela pensando em você. Você mesma, que também quer viver a infância dos seus filhos sem precisar abrir mão de ter o seu próprio dinheiro.</p>
+    <p>Hoje tenho uma audiência fiel e engajada e uma esteira de produtos que são entregues com toda a minha expertise, mas não com o meu tempo.</p>
+    <p class="frase">Eu encontrei o meu caminho e por isso sei que posso te ajudar a encontrar o seu.</p>
   </div>
 </div></section>
 
