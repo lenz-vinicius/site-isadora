@@ -14,7 +14,7 @@
 /* IDEIA: a área de trabalho dela num papel de parede de céu. Cada seção é uma peça diferente
    da mesa: a pergunta do quiz, o navegador com 40 abas, as pastas dos caminhos, o resultado,
    a nota do iPhone, as polaroides e o recibo da compra. */
-:root{--ceu:#9fc3ec;--ceu2:#dceaf8;--ink:#121212;--soft:#5b6270;--papel:#fff;--marca:#ffe14d;--sel:#2f7cf6;--nota:#e8a317;--notabg:#fffaf0;--noite:#14335e;--linha:#e3e6ec}
+:root{--ceu:#9fc3ec;--ceu2:#dceaf8;--ink:#121212;--soft:#5b6270;--papel:#fff;--marca:#ffe14d;--sel:#2f7cf6;--nota:#e8a317;--notabg:#fffaf0;--noite:#14335e;--linha:#e3e6ec;--verm:#9e2a2b;--verm2:#7f1f20}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;background:var(--papel);color:var(--ink);font:17px/1.6 "Inter Tight",Helvetica,Arial,sans-serif;overflow-x:clip}
@@ -37,9 +37,9 @@ a{color:inherit}
 :focus-visible{outline:3px solid var(--sel);outline-offset:3px}
 
 /* botões */
-.btn{display:inline-flex;align-items:center;gap:18px;min-height:60px;padding:0 9px 0 28px;border-radius:999px;background:var(--ink);color:#fff;font:600 17px "Inter Tight",sans-serif;text-decoration:none;box-shadow:inset 0 1px 0 #ffffff2e,0 20px 40px -18px rgb(18 18 18/.6);transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.btn{display:inline-flex;align-items:center;gap:18px;min-height:60px;padding:0 9px 0 28px;border-radius:999px;background:var(--verm);color:#fff;font:600 17px "Inter Tight",sans-serif;text-decoration:none;box-shadow:inset 0 1px 0 #ffffff2e,0 20px 40px -18px rgb(127 31 32/.6);transition:transform .25s cubic-bezier(.2,.8,.2,1)}
 .btn::after{content:"";width:44px;height:44px;border-radius:50%;flex:none;background:var(--marca) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23121212' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h13M13 6l6 6-6 6'/%3E%3C/svg%3E") center/20px no-repeat}
-.btn:hover{transform:translateY(-2px)}
+.btn:hover{transform:translateY(-2px);background:var(--verm2)}
 .btn small{display:block;font-weight:500;font-size:13px;opacity:.7;line-height:1.2}
 .btn span{display:block;line-height:1.2}
 .btn.light{background:#fff;color:var(--ink);box-shadow:0 20px 40px -20px rgb(0 0 0/.6)}
@@ -52,7 +52,7 @@ nav .marca i{font-style:normal;color:var(--soft);font-weight:400}
 nav .links{display:flex;gap:6px;margin-left:auto}
 nav .links a{padding:6px 12px;border-radius:999px;font-size:14px;color:var(--soft);text-decoration:none}
 nav .links a:hover{background:#f1f3f6;color:var(--ink)}
-nav .cta{display:inline-flex;align-items:center;gap:9px;min-height:40px;padding:0 18px;border-radius:999px;background:var(--ink);color:#fff;font-weight:600;font-size:15px;text-decoration:none}
+nav .cta{display:inline-flex;align-items:center;gap:9px;min-height:40px;padding:0 18px;border-radius:999px;background:var(--verm);color:#fff;font-weight:600;font-size:15px;text-decoration:none}
 nav .cta::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--marca)}
 
 /* janela */
@@ -77,8 +77,11 @@ nav .cta::before{content:"";width:7px;height:7px;border-radius:50%;background:va
 .hero{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(32px,5vw,70px);align-items:center;padding-block:clamp(48px,7vw,96px)}
 .autora{display:inline-flex;gap:10px;align-items:center;background:#ffffffcc;border-radius:999px;padding:6px 16px 6px 6px;font-size:14px;margin-bottom:24px}
 .autora i{width:30px;height:30px;border-radius:50%;background:var(--marca);display:grid;place-items:center;font-style:normal}
-.hero .sub{font-size:19px;line-height:1.6;margin:24px 0 30px;max-width:31em;color:#1f2a3c}
-.hero .trust{display:flex;flex-wrap:wrap;gap:6px 18px;margin:16px 0 0;font-size:14px;color:#2b3340}
+.hero .sub{font-size:19px;line-height:1.6;margin:24px 0 0;max-width:31em;color:#1f2a3c}
+.hero-cta{grid-column:1/-1;display:grid;justify-items:center;text-align:center;margin-top:clamp(10px,2vw,24px)}
+.btn.grande{min-height:76px;font-size:clamp(17px,1.8vw,21px);padding:0 12px 0 34px;gap:22px;max-width:100%}
+.btn.grande::after{width:54px;height:54px}
+.hero .trust{justify-content:center;display:flex;flex-wrap:wrap;gap:6px 18px;margin:16px 0 0;font-size:14px;color:#2b3340}
 .hero .trust span::before{content:"✓ ";font-weight:700}
 .mesa{position:relative;padding:30px 0 90px}
 .quiz{max-width:400px;margin-left:auto;rotate:1.2deg}
@@ -109,12 +112,14 @@ nav .cta::before{content:"";width:7px;height:7px;border-radius:50%;background:va
 .escolha{list-style:none;margin:0;padding:0;display:grid;gap:14px}
 .escolha li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:16px;align-items:start;border:1.5px solid var(--linha);border-radius:18px;padding:20px 22px}
 .escolha li::before{content:"";width:30px;height:30px;border-radius:8px;border:1.5px solid #c4cad4;margin-top:2px}
-.escolha b{display:block;font-size:22px;font-weight:500;letter-spacing:-.02em;text-decoration:line-through;text-decoration-thickness:2px;color:#8a909b}
+.escolha b{display:block;font-size:22px;font-weight:500;letter-spacing:-.02em;text-decoration:line-through;text-decoration-thickness:2px;color:var(--ink)}
 .escolha span{color:var(--soft);font-size:16px}
 .escolha li.sim{border-color:var(--ink);background:color-mix(in srgb,var(--marca) 22%,#fff)}
 .escolha li.sim::before{border:0;background:var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffe14d' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/18px no-repeat}
 .escolha li.sim b{text-decoration:none;color:var(--ink)}
 .escolha li.sim span{color:#2b3340}
+.lede.preto{color:var(--ink)}
+.escolha span{color:#2b3340!important}
 .adivinhei{margin:22px 0 0;font-size:22px;font-weight:500;letter-spacing:-.02em}
 .money{margin-top:28px;padding-left:18px;border-left:3px solid var(--marca);font-size:18px;max-width:30em}
 
@@ -258,9 +263,11 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   .passos{gap:28px}
   .preview,.faq h2{position:static}
   .quiz{margin:0 auto;rotate:0deg}
-  .mesa{padding:0 0 120px}
+  .mesa{padding:0 0 150px}
+  .btn.grande{font-size:16px;padding:12px 10px 12px 24px;line-height:1.3;text-align:left}
+  .btn.grande::after{width:46px;height:46px}
   .mesa .pola{display:none}
-  .mesa .note{left:auto;right:4%}
+  .mesa .note{left:auto;right:4%;bottom:0}
   .album{min-height:0;position:relative;top:0;padding-bottom:70px}
   .album .p1{position:relative;left:auto;margin:0 auto;width:min(300px,82%)}
   .album .note{top:auto;bottom:0;right:2%}
@@ -290,8 +297,6 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     <p class="autora"><i aria-hidden="true">✦</i>Bússola, por Isadora Diogo Lenz</p>
     <h1>Descubra o melhor negócio digital para você e deixe a <span class="hl">mascada</span> vir por todos os lados enquanto vive de perto a infância dos seus filhos.</h1>
     <p class="sub">A Bússola analisa a sua rotina, a sua rede de apoio, as suas habilidades e quanto você pode investir, e cruza tudo com 19 modelos de negócio digital pra revelar o caminho certo pra você começar.</p>
-    <a class="btn" href="#oferta" data-checkout><span>Quero a minha Bússola<small>R$ 27, resultado na hora</small></span></a>
-    <p class="trust"><span>Pagamento único</span><span>Sem mensalidade</span><span>Sem curso de 40 horas</span></p>
   </div>
   <div class="mesa" aria-hidden="true">
     <div class="pola"><span></span><small>terça, parquinho</small></div>
@@ -310,6 +315,10 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     </div>
     <div class="note"><div class="top"><span>Notas</span><span>21:40</span></div><span class="t">depois que dormirem:</span><p style="margin:8px 0 0">terminar a Bússola e ler o meu resultado com calma ☕</p></div>
   </div>
+  <div class="hero-cta">
+    <a class="btn grande" href="#oferta" data-checkout><span>Quero descobrir o negócio digital ideal para mim por R$27</span></a>
+    <p class="trust"><span>Pagamento único</span><span>Sem mensalidade</span><span>Sem curso de 40 horas</span></p>
+  </div>
 </div></header>
 
 <div class="faixa" aria-hidden="true"><div class="trilho">
@@ -323,9 +332,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 <section class="band"><div class="wrap ident">
   <div>
     <h2>Ninguém te contou essa parte, né?</h2>
-    <p class="lede">Faculdade, emprego estável, casar, ter filhos. O plano que te ensinaram funcionou direitinho até chegar justo na parte mais importante.</p>
-    <p class="lede" style="margin:0">Aí, de repente, só sobraram duas escolhas.</p>
-    <p class="money">Nós, mulheres que amamos uma chuva de money money, não deixamos de querer isso só porque viramos mães. E a gente valoriza demais a infância dos nossos filhos pra aceitar um trabalho que nos impeça de viver ela.</p>
+    <p class="lede preto">Faculdade, emprego estável, casar, ter filhos. O plano que te ensinaram funcionou direitinho até chegar justo na parte mais importante.</p>
+    <p class="lede preto" style="margin:0">Aí, de repente, só sobraram duas escolhas.</p>
   </div>
   <div>
     <ul class="escolha">
@@ -334,6 +342,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
       <li class="sim"><div><b>Você quer a terceira opção.</b><span>Manhãs tranquilas, buscar na escola, parquinho numa terça qualquer. E o seu dinheiro entrando.</span></div></li>
     </ul>
     <p class="adivinhei">Adivinhei?</p>
+    <p class="money">Nós, mulheres que amamos uma chuva de money money, não deixamos de querer isso só porque viramos mães. E a gente valoriza demais a infância dos nossos filhos pra aceitar um trabalho que nos impeça de viver ela.</p>
   </div>
 </div></section>
 
@@ -354,6 +363,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     <p>Você sabe que o digital é o caminho. Mas qual? Conteúdo, afiliado, infoproduto, serviço, canal dark? Tem um milhão de gurus falando de um milhão de coisas, e você não tem tempo pra testar todas.</p>
     <p>Com 45 minutos de soneca, duas horas depois que as crianças dormem ou quatro horas enquanto estão na escola, você não pode gastar o seu tempo no caminho errado. Muito menos escolher algo que não combina com você e largar no meio.</p>
     <p class="fecho">Direção é exatamente o que a Bússola entrega.</p>
+    <!-- BOTAO_DIRECAO: copy aguardando aprovação -->
   </div>
 </div></section>
 
@@ -422,20 +432,6 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
       </div>
     </div>
     <div class="note"><div class="top"><span>Notas</span><span>agora</span></div><span class="t">um trabalho, três rendas</span><p style="margin:8px 0 0">1 vídeo → afiliado + publi + guia</p></div>
-  </div>
-</div></section>
-
-<!-- 7. não é teste de personalidade -->
-<section class="band escuro"><div class="wrap">
-  <div class="horo-top">
-    <h2>Não é <span class="hl">horóscopo</span> profissional.</h2>
-    <p class="lede" style="margin:0">Teste de perfil te diz que você é "comunicativa" e te deixa exatamente onde estava. A Bússola te dá direção de negócio. E ela acerta porque:</p>
-  </div>
-  <div class="motivos">
-    <div><h3>Leva a maternidade a sério</h3><p>Como variável de negócio, não como obstáculo. Sem rede de apoio, ela não te indica um negócio cheio de reunião marcada. Casa barulhenta, nada de te mandar gravar vídeo falando.</p></div>
-    <div><h3>Não confunde gostar com saber</h3><p>Habilidade se treina. Ela mostra o que você já tem e o que falta, sem te obrigar a virar profissão algo de que você não gosta.</p></div>
-    <div><h3>Entrega uma operação, não uma lista</h3><p>Três fontes que aproveitam o mesmo esforço, porque tempo de mãe é curto e cada hora precisa ter mais de uma chance de virar dinheiro.</p></div>
-    <div><h3>Fala dos desafios</h3><p>Nada de dinheiro fácil. Cada caminho vem com o que ele pede de você, de verdade.</p></div>
   </div>
 </div></section>
 
