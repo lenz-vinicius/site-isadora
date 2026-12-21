@@ -45,10 +45,11 @@ applyTheme();
 setInterval(applyTheme, 60 * 1000);
 
 // ---------------------------------------------------------------- estado
-const EMPTY = () => ({ audio: {}, notes: {}, font: 'hand', lembretes: { manha: '07:00', noite: '21:00' } });
+const EMPTY = () => ({ audio: {}, notes: {}, font: 'hand', lembretes: { manha: '07:00', noite: '21:00' }, viva: { feitas: {}, notas: {} } });
 let user = null;      // { id, email }
 let S = EMPTY();      // estado da aluna
 let sb = null;        // cliente Supabase
+let A = { mude: true, viva: false }; // o que a pessoa comprou
 let saveTimer = null;
 
 // localStorage pode falhar (modo anônimo de alguns navegadores): nunca deixa o app quebrar
@@ -59,8 +60,9 @@ const LS = {
   del: (k) => { try { localStorage.removeItem(k); } catch { delete mem[k]; } },
 };
 const cacheKey = () => `msv_state_${user ? user.id : 'anon'}`;
+const fill = (st) => { st.viva = { feitas: {}, notas: {}, ...(st.viva || {}) }; return st; };
 function loadCache() {
-  try { return { ...EMPTY(), ...JSON.parse(LS.get(cacheKey()) || '{}') }; } catch { return EMPTY(); }
+  try { return fill({ ...EMPTY(), ...JSON.parse(LS.get(cacheKey()) || '{}') }); } catch { return EMPTY(); }
 }
 function persist(now = false) {
   S.updated = Date.now();
@@ -77,7 +79,7 @@ async function loadRemote() {
   const { data, error } = await sb.from('progresso').select('dados').eq('user_id', user.id).maybeSingle();
   if (error) { console.warn(error); return; }
   const local = loadCache();
-  const remote = data && data.dados ? { ...EMPTY(), ...data.dados } : null;
+  const remote = data && data.dados ? fill({ ...EMPTY(), ...data.dados }) : null;
   // fica a versão mais nova
   S = remote && (remote.updated || 0) >= (local.updated || 0) ? remote : local;
   if (!remote || (local.updated || 0) > (remote.updated || 0)) persist(true);
@@ -100,6 +102,12 @@ let pendingAuthType = null;
   if (err) sessionStorage.setItem('msv_auth_err', err);
 }
 
+async function loadAccess() {
+  if (DEMO) { A = { mude: true, viva: LS.get('msv_demo_viva') !== '0' }; return; }
+  const { data, error } = await sb.rpc('meus_acessos');
+  if (!error && data) A = { mude: !!data.mude, viva: !!data.viva };
+}
+
 async function initAuth() {
   if (DEMO) {
     const u = JSON.parse(LS.get('msv_demo_user') || 'null');
@@ -113,7 +121,7 @@ async function initAuth() {
   if (data.session) {
     user = { id: data.session.user.id, email: data.session.user.email };
     S = loadCache();
-    await loadRemote();
+    await Promise.all([loadRemote(), loadAccess()]);
   }
   if (pendingAuthType === 'invite' || pendingAuthType === 'recovery') location.hash = '#/nova-senha';
 }
@@ -123,13 +131,14 @@ async function signIn(email, senha) {
     user = { id: 'demo-' + email.toLowerCase(), email };
     LS.set('msv_demo_user', JSON.stringify(user));
     S = loadCache();
+    await loadAccess();
     return null;
   }
   const { data, error } = await sb.auth.signInWithPassword({ email, password: senha });
   if (error) return /invalid/i.test(error.message) ? 'E-mail ou senha não conferem.' : 'Não deu pra entrar agora. Tente de novo em instantes.';
   user = { id: data.user.id, email: data.user.email };
   S = loadCache();
-  await loadRemote();
+  await Promise.all([loadRemote(), loadAccess()]);
   return null;
 }
 async function signOut() {
@@ -161,6 +170,16 @@ function hello() {
   return `<span class="hello">${isNight() ? I.moon : I.sun}${t}</span>`;
 }
 function vivaCard() {
+  if (A.viva) {
+    const v = vivaNext();
+    return `<a class="feature" href="#/pratica/${v.next}" style="display:block;text-decoration:none;color:inherit">
+    <span class="leaf">${I.leaf}</span>
+    <span class="eyebrow">Viva Sua Vida · volta ${v.volta}</span>
+    <h3>Prática ${v.next} · ${esc(C.viva.praticas[v.next - 1])}</h3>
+    <p>${v.feitasVolta} de 21 nesta volta. Dê play e leve a prática pro seu dia.</p>
+    <span class="btn warm" style="margin-top:6px;height:44px;font-size:14px">Fazer a prática de hoje</span>
+  </a>`;
+  }
   return `<section class="feature">
     <span class="leaf">${I.leaf}</span>
     <span class="eyebrow">Viva Sua Vida · 21 práticas</span>
@@ -321,7 +340,7 @@ screens.inicio = () => {
 };
 
 screens.audios = () => {
-  const now = player.dataset.day ? +player.dataset.day : currentAudioDay();
+  const now = playingDay() || currentAudioDay();
   const items = C.dias.map((d) => {
     const done = audioDone(d.n);
     const isNow = d.n === now;
@@ -345,12 +364,12 @@ screens.audios = () => {
   </main>`;
 };
 screens.audios.bind = () => {
-  const start = player.dataset.day ? +player.dataset.day : currentAudioDay();
-  if (!player.dataset.day) loadAudio(start);
+  const start = playingDay() || currentAudioDay();
+  if (!playingDay()) loadAudio(start);
   updatePlayerUI();
   document.querySelectorAll('.item').forEach((b) => b.addEventListener('click', () => {
     const n = +b.dataset.day;
-    if (+player.dataset.day !== n) loadAudio(n);
+    if (playingDay() !== n) loadAudio(n);
     player.play().catch(() => {});
     render();
   }));
@@ -361,24 +380,31 @@ screens.audios.bind = () => {
   seek.addEventListener('input', () => { if (player.duration) player.currentTime = (seek.value / 1000) * player.duration; });
 };
 
-function audioSrc(n) { return CFG.AUDIO_PATH.replace('{nn}', String(n).padStart(2, '0')).replace('{n}', n); }
-function loadAudio(n) {
+const playingDay = () => (player.dataset.kind === 'dia' ? +player.dataset.day : 0);
+function audioSrc(n, kind = 'dia') {
+  const path = kind === 'pratica' ? (CFG.VIVA_AUDIO_PATH || 'audios/viva/pratica-{nn}.mp3') : CFG.AUDIO_PATH;
+  return path.replace('{nn}', String(n).padStart(2, '0')).replace('{n}', n);
+}
+const audioTitle = () => {
+  const n = +player.dataset.day || 1;
+  return player.dataset.kind === 'pratica' ? `Prática ${n} · ${C.viva.praticas[n - 1]}` : `Dia ${n} · ${C.dias[n - 1].titulo}`;
+};
+function loadAudio(n, kind = 'dia') {
   player.dataset.day = n;
+  player.dataset.kind = kind;
   player.dataset.missing = '';
-  player.src = audioSrc(n);
+  player.src = audioSrc(n, kind);
   fetch(player.src, { method: 'HEAD' }).then((r) => {
     if (!r.ok && +player.dataset.day === n) { player.dataset.missing = '1'; updatePlayerUI(); }
   }).catch(() => {});
-  const d = C.dias[n - 1];
   if ('mediaSession' in navigator) {
-    navigator.mediaSession.metadata = new MediaMetadata({ title: `Dia ${n} · ${d.titulo}`, artist: 'Mude Sua Vida', artwork: [{ src: 'icons/icon-512.png', sizes: '512x512', type: 'image/png' }] });
+    navigator.mediaSession.metadata = new MediaMetadata({ title: audioTitle(), artist: kind === 'pratica' ? 'Viva Sua Vida' : 'Mude Sua Vida', artwork: [{ src: 'icons/icon-512.png', sizes: '512x512', type: 'image/png' }] });
   }
 }
 const fmt = (s) => (isFinite(s) ? `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}` : '0:00');
 function updatePlayerUI() {
   const t = document.getElementById('pl-title'); if (!t) return;
-  const n = +player.dataset.day || 1;
-  t.textContent = `Dia ${n} · ${C.dias[n - 1].titulo}`;
+  t.textContent = audioTitle();
   const missing = player.dataset.missing === '1';
   const note = document.getElementById('pl-note');
   const seek = document.getElementById('pl-seek');
@@ -394,9 +420,11 @@ function updatePlayerUI() {
   if (ev === 'timeupdate' && player.duration && player.currentTime / player.duration > 0.9) markAudio();
   updatePlayerUI();
 }));
-player.addEventListener('ended', () => { markAudio(); toast('Áudio ouvido. Hoje à noite, o caderno te espera.'); });
+player.addEventListener('ended', () => {
+  if (player.dataset.kind === 'dia') { markAudio(); toast('Áudio ouvido. Hoje à noite, o caderno te espera.'); }
+});
 function markAudio() {
-  const n = +player.dataset.day;
+  const n = playingDay();
   if (!n || S.audio[n]) return;
   S.audio[n] = Date.now(); persist();
   if (route().name === 'audios') {
@@ -485,7 +513,101 @@ screens.caderno.bind = (arg) => {
   });
 };
 
-screens.viva = () => `${topBar({ back: '#/' })}
+// ---------------------------------------------------------------- Viva Sua Vida
+// Cada prática guarda quantas vezes foi feita. A volta é o menor número de vezes + 1:
+// quando as 21 foram feitas uma vez, começa a volta 2, e assim por diante.
+function vivaNext() {
+  const f = S.viva.feitas;
+  const cnt = (n) => (f[n] && f[n].n) || 0;
+  const min = Math.min(...C.viva.praticas.map((_, i) => cnt(i + 1)));
+  const next = C.viva.praticas.findIndex((_, i) => cnt(i + 1) === min) + 1;
+  const feitasVolta = C.viva.praticas.filter((_, i) => cnt(i + 1) > min).length;
+  return { volta: min + 1, next, feitasVolta, cnt };
+}
+
+screens.viva = () => (A.viva ? screens.vivaArea() : screens.vivaInfo());
+screens.vivaArea = () => {
+  const v = vivaNext();
+  const items = C.viva.praticas.map((t, i) => {
+    const n = i + 1;
+    const done = v.cnt(n) > v.volta - 1;
+    const isNow = n === v.next;
+    const dot = done ? `<span class="dot done">${I.check}</span>` : isNow ? `<span class="dot play">${I.playSm}</span>` : '<span class="dot"></span>';
+    const label = `Prática ${n}${done ? ' · feita' : isNow ? ' · hoje' : ''}`;
+    return `<a class="item ${isNow ? 'now' : ''}" href="#/pratica/${n}">${dot}<span class="txt"><small>${label}</small><b>${esc(t)}</b></span><span class="chev">${I.chev}</span></a>`;
+  }).join('');
+  return `${topBar(A.mude ? { back: '#/' } : {})}
+  <main class="screen">
+    <div class="pad" style="padding-top:8px">
+      <span class="eyebrow">Viva Sua Vida · volta ${v.volta}</span>
+      <h2 style="margin-top:4px">Suas 21 práticas</h2>
+      <p class="lead" style="font-size:14px;margin-top:6px">Escolha uma e dê play. ${v.feitasVolta} de 21 feitas nesta volta. Quando fizer as 21, começa a próxima volta: a prática é a mesma, mas você não é.</p>
+    </div>
+    <div class="list">${items}</div>
+  </main>`;
+};
+
+screens.pratica = (arg) => {
+  if (!A.viva) return screens.vivaInfo();
+  const n = Math.min(21, Math.max(1, +arg || vivaNext().next));
+  const t = (C.viva.textos || [])[n - 1] || {};
+  const v = vivaNext();
+  const vezes = v.cnt(n);
+  const nota = S.viva.notas[n] || '';
+  return `${topBar({ back: '#/viva' })}
+  <main class="screen">
+    <div class="pad" style="padding-top:8px">
+      <span class="eyebrow">Prática ${n} de 21${vezes ? ` · feita ${vezes === 1 ? '1 vez' : `${vezes} vezes`}` : ''}</span>
+      <h2 style="margin-top:4px">${esc(C.viva.praticas[n - 1])}</h2>
+      ${t.sub ? `<p class="lead" style="font-size:14px;margin-top:6px">${esc(t.sub)}</p>` : ''}
+    </div>
+    <div class="player" id="pl" style="position:static;margin:14px 20px 0">
+      <button class="play" id="pl-btn" aria-label="Tocar">${player.paused ? I.play : I.pause}</button>
+      <div class="meta">
+        <b id="pl-title"></b>
+        <input type="range" id="pl-seek" min="0" max="1000" value="0" aria-label="Posição do áudio">
+        <span class="note" id="pl-note" hidden></span>
+      </div>
+      <span class="time" id="pl-time">0:00</span>
+    </div>
+    ${t.leve ? `<section class="box"><div class="eyebrow">Leve pro seu dia</div><p>${esc(t.leve)}</p></section>` : ''}
+    ${vezes && t.volta ? `<section class="box"><div class="eyebrow">Pra quem já fez esta prática</div><p>${esc(t.volta)}</p></section>` : ''}
+    <section class="q">
+      <div class="num">Se quiser escrever</div>
+      <h3>${esc(t.pergunta || 'O que essa prática mostrou pra você hoje?')}</h3>
+      <label class="sr" for="vnota">Sua resposta</label>
+      <textarea class="paper" id="vnota" rows="4" placeholder="Escreva aqui…">${esc(nota)}</textarea>
+    </section>
+    <div class="actions row">
+      <button class="btn" id="fiz">Fiz a prática</button>
+      <a class="btn ghost" href="#/viva">Ver todas</a>
+    </div>
+    <div class="saved" id="saved" aria-live="polite"></div>
+  </main>`;
+};
+screens.pratica.bind = (arg) => {
+  if (!A.viva) return;
+  const n = Math.min(21, Math.max(1, +arg || vivaNext().next));
+  if (player.dataset.kind !== 'pratica' || +player.dataset.day !== n) { player.pause(); loadAudio(n, 'pratica'); }
+  updatePlayerUI();
+  document.getElementById('pl-btn').addEventListener('click', () => { if (player.paused) player.play().catch(() => {}); else player.pause(); });
+  const seek = document.getElementById('pl-seek');
+  seek.addEventListener('input', () => { if (player.duration) player.currentTime = (seek.value / 1000) * player.duration; });
+  const ta = document.getElementById('vnota'); const saved = document.getElementById('saved');
+  const grow = () => { ta.style.height = 'auto'; ta.style.height = Math.max(120, ta.scrollHeight + 6) + 'px'; };
+  grow();
+  ta.addEventListener('input', () => { grow(); S.viva.notas[n] = ta.value; saved.textContent = 'Salvando…'; persist().then(() => { saved.textContent = 'Salvo'; }); });
+  document.getElementById('fiz').addEventListener('click', async () => {
+    const f = S.viva.feitas[n] || { n: 0 };
+    S.viva.feitas[n] = { n: f.n + 1, at: Date.now() };
+    await persist(true);
+    const v = vivaNext();
+    toast(v.feitasVolta === 0 ? `Volta completa. Começa a volta ${v.volta}.` : 'Feita. Leve com você hoje.');
+    location.hash = '#/viva';
+  });
+};
+
+screens.vivaInfo = () => `${topBar(!user ? { back: '#/entrar' } : A.mude ? { back: '#/' } : {})}
   <main class="screen">
     <div class="pad" style="padding-top:8px">
       <span class="eyebrow">Viva Sua Vida</span>
@@ -501,7 +623,7 @@ screens.viva = () => `${topBar({ back: '#/' })}
     <ol class="practices">${C.viva.praticas.map((p) => `<li>${esc(p)}</li>`).join('')}</ol>
     <div class="pad" style="padding-top:20px">
       ${CFG.VIVA_URL
-        ? `<a class="btn full" href="${esc(CFG.VIVA_URL)}" target="_blank" rel="noopener">Quero o Viva Sua Vida</a>`
+        ? `<a class="btn full" href="${esc(CFG.VIVA_URL)}" target="_blank" rel="noopener">Assinar por R$19,90 por mês</a><p class="lead" style="text-align:center;margin-top:8px">Cancele quando quiser. Garantia de 7 dias.</p>`
         : '<button class="btn full" disabled>Em breve</button><p class="lead" style="text-align:center;margin-top:8px">Assim que abrir, você fica sabendo por aqui e por e-mail.</p>'}
     </div>
   </main>`;
@@ -570,11 +692,11 @@ function openMenu() {
   el.innerHTML = `<header class="top"><span class="brand">${logo(26)}<span>Mude Sua Vida</span></span>
     <button class="icon-btn" id="close-menu" aria-label="Fechar menu">${I.close}</button></header>
     <nav aria-label="Menu">
-      ${link('#/', 'Início', 'inicio')}
+      ${A.mude ? `${link('#/', 'Início', 'inicio')}
       ${link('#/audios', 'Áudios da manhã', 'audios')}
-      ${link(`#/caderno/${currentDay()}`, 'Caderno da noite', 'caderno')}
-      ${link('#/viva', 'Viva Sua Vida · 21 práticas', 'viva')}
-      ${link('#/lembretes', 'Lembretes', 'lembretes')}
+      ${link(`#/caderno/${currentDay()}`, 'Caderno da noite', 'caderno')}` : ''}
+      ${link('#/viva', A.viva ? 'Viva Sua Vida · suas práticas' : 'Viva Sua Vida · 21 práticas', 'viva')}
+      ${A.mude ? link('#/lembretes', 'Lembretes', 'lembretes') : ''}
       ${link('#/contato', 'Fale com a gente', 'contato')}
     </nav>
     <div class="menu-foot"><span>Dúvida ou problema com o acesso? Fale com a gente pelo WhatsApp ou e-mail.</span><button id="sair">Sair</button></div>`;
@@ -604,10 +726,11 @@ function route() {
 }
 function render() {
   let { name, arg } = route();
-  const publicScreens = ['entrar', 'nova-senha', 'primeiro-acesso'];
+  const publicScreens = ['entrar', 'nova-senha', 'primeiro-acesso', 'viva'];
   if (!user && !publicScreens.includes(name)) name = 'entrar';
   if (user && (name === 'entrar' || name === 'primeiro-acesso')) name = 'inicio';
-  if (!screens[name]) name = 'inicio';
+  if (!screens[name] || name === 'vivaArea' || name === 'vivaInfo') name = 'inicio';
+  if (user && !A.mude && ['inicio', 'audios', 'caderno', 'lembretes'].includes(name)) name = 'viva';
   document.body.dataset.font = S.font;
   const y = render.last === name + arg ? window.scrollY : 0;
   $app.innerHTML = screens[name](arg);
