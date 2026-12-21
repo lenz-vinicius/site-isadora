@@ -155,7 +155,7 @@ window.MSV_CONTENT = {
       { leve: "Repare nas frases que você fala sobre dinheiro, tempo e você mesma. Quando escapar uma antiga, fale de novo do jeito novo.", pergunta: "Que frases antigas escaparam hoje? Como você as reescreveria?" }, // 11
       { leve: "Quando a preocupação apertar, pergunte: isso está na minha mão? Se não, solte. Se sim, dê o próximo passo.", pergunta: "O que você soltou hoje? E o que você escolheu fazer com o que é seu?" }, // 12
       { leve: "Diga sim a uma coisa nova hoje: um convite, uma conversa, um caminho diferente.", pergunta: "A que você disse sim hoje? O que aconteceu depois?" }, // 13
-      null, // 14 · Sentimento: texto sendo refeito
+      { leve: "Quando vier um aperto, leve a mão até ele, agradeça ao corpo e pergunte: o que isso quer me mostrar?", pergunta: "Que sentimento apareceu hoje? Era intuição calma ou pensamento catastrófico? Pra que ele estava pedindo cuidado?" }, // 14
       { leve: "Faça hoje o menor passo da ideia que te inspira. Menos de dez minutos.", pergunta: "Que ideia acendeu? Qual passo você deu? Como o corpo ficou depois?" }, // 15
       { leve: "Faça um pedido claro a alguém hoje, sem se desculpar.", pergunta: "O que você pediu? Pra quem? Como foi pedir?" }, // 16
       { leve: "Dê alguma coisa hoje sem esperar nada em troca: tempo, atenção, um elogio, um valor.", pergunta: "O que você deu hoje? Como você se sentiu dando?" }, // 17
