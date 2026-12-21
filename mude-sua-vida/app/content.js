@@ -137,8 +137,32 @@ window.MSV_CONTENT = {
     ],
     praticas: [
       'Aqui e agora', 'Abundância na vida', 'Mãos abertas', 'Pensamentos', 'O fim da falta', 'O corpo abundante', 'Descanso',
-      'Intenção e consciência', 'Gratidão', 'O universo fala', 'As palavras', 'Controle', 'Sim para a vida', 'Atitude',
+      'Intenção e consciência', 'Gratidão', 'O universo fala', 'As palavras', 'Controle', 'Sim para a vida', 'Sentimento',
       'Inspiração', 'Pedir', 'Dar', 'Cuidar', 'Celebrar', 'Permitir', 'A intenção pro próximo ciclo',
+    ],
+    // depois do áudio: uma coisa pra levar pro dia e uma pergunta opcional (doc Viva Sua Vida · 21 práticas)
+    textos: [
+      { leve: "Três respirações com os pés no chão, sempre que lembrar.", pergunta: "O que estava acontecendo de bom no seu dia que você só viu quando parou?" }, // 1
+      { leve: "Ache cinco sinais de fartura ao longo do dia e nomeie cada um: “isso também é abundância”.", pergunta: "Em que área da sua vida você já é rica e quase nunca repara?" }, // 2
+      { leve: "Ao primeiro elogio, ajuda ou presente, responda só “obrigada”. Sem diminuir, sem devolver.", pergunta: "O que chegou até você hoje e o que você deu? Qual dos dois foi mais fácil?" }, // 3
+      { leve: "Quando um pensamento pesado aparecer, diga por dentro: “isso é uma nuvem”, e escolha o próximo pensamento.", pergunta: "Qual pensamento passou hoje e você não alimentou? Qual você escolheu no lugar?" }, // 4
+      { leve: "Toda vez que disser “não posso”, troque por “eu escolho”.", pergunta: "Que frase de falta apareceu hoje? Como ela ficou dita do jeito novo?" }, // 5
+      { leve: "Antes de qualquer conversa sobre dinheiro, volte pra essa postura: ombros baixos, peito aberto, respiração lenta.", pergunta: "Em que momento de hoje você lembrou do corpo abundante? O que mudou?" }, // 6
+      { leve: "Quinze minutos sem fazer nada, sem celular e sem culpa.", pergunta: "O que você sentiu quando parou?" }, // 7
+      { leve: "Escolha uma palavra pro dia. Três vezes, pare e pergunte: o que eu estou fazendo agora combina com ela?", pergunta: "Qual foi a sua palavra? Em que momento você saiu dela e como voltou?" }, // 8
+      { leve: "Antes de dormir, agradeça três coisas com detalhe. Uma delas ainda não aconteceu.", pergunta: "Escreva a sua gratidão adiantada como se fosse uma lembrança: o que aconteceu, onde, como você se sentiu." }, // 9
+      { leve: "Faça uma pergunta pra vida e fique atenta às respostas: coincidências, frases, vontades.", pergunta: "Que sinal apareceu hoje? O que ele pode estar te dizendo?" }, // 10
+      { leve: "Repare nas frases que você fala sobre dinheiro, tempo e você mesma. Quando escapar uma antiga, fale de novo do jeito novo.", pergunta: "Que frases antigas escaparam hoje? Como você as reescreveria?" }, // 11
+      { leve: "Quando a preocupação apertar, pergunte: isso está na minha mão? Se não, solte. Se sim, dê o próximo passo.", pergunta: "O que você soltou hoje? E o que você escolheu fazer com o que é seu?" }, // 12
+      { leve: "Diga sim a uma coisa nova hoje: um convite, uma conversa, um caminho diferente.", pergunta: "A que você disse sim hoje? O que aconteceu depois?" }, // 13
+      null, // 14 · Sentimento: texto sendo refeito
+      { leve: "Faça hoje o menor passo da ideia que te inspira. Menos de dez minutos.", pergunta: "Que ideia acendeu? Qual passo você deu? Como o corpo ficou depois?" }, // 15
+      { leve: "Faça um pedido claro a alguém hoje, sem se desculpar.", pergunta: "O que você pediu? Pra quem? Como foi pedir?" }, // 16
+      { leve: "Dê alguma coisa hoje sem esperar nada em troca: tempo, atenção, um elogio, um valor.", pergunta: "O que você deu hoje? Como você se sentiu dando?" }, // 17
+      { leve: "Escolha um lugar (dinheiro, corpo, espaço ou relações) e faça um cuidado pequeno por ele.", pergunta: "O que você cuidou hoje? Que diferença fez?" }, // 18
+      { leve: "Comemore uma conquista de verdade hoje: um brinde, uma música, uma mensagem contando pra alguém.", pergunta: "Liste as conquistas da semana, das pequenas às grandes. Qual você quase deixou passar?" }, // 19
+      { leve: "Quando algo bom chegar, não complete com um “mas”. Deixe ser bom.", pergunta: "Que coisa boa você ainda não permite que seja só boa? O que mudaria se você permitisse?" }, // 20
+      { leve: "Escreva a intenção da próxima volta e deixe num lugar onde você vai ver toda manhã.", pergunta: "O que mudou em você nessa volta? Qual é a sua intenção pras próximas 21 práticas?" }, // 21
     ],
   },
 };
