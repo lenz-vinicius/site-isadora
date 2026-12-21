@@ -623,7 +623,7 @@ screens.vivaInfo = () => `${topBar(!user ? { back: '#/entrar' } : A.mude ? { bac
     <ol class="practices">${C.viva.praticas.map((p) => `<li>${esc(p)}</li>`).join('')}</ol>
     <div class="pad" style="padding-top:20px">
       ${CFG.VIVA_URL
-        ? `<a class="btn full" href="${esc(CFG.VIVA_URL)}" target="_blank" rel="noopener">Assinar por R$19,90 por mês</a><p class="lead" style="text-align:center;margin-top:8px">Cancele quando quiser. Garantia de 7 dias.</p>`
+        ? `<a class="btn full" href="${esc(CFG.VIVA_URL)}" target="_blank" rel="noopener">Assinar por R$9,90 por mês</a><p class="lead" style="text-align:center;margin-top:8px">Cancele quando quiser. Garantia de 7 dias.</p>`
         : '<button class="btn full" disabled>Em breve</button><p class="lead" style="text-align:center;margin-top:8px">Assim que abrir, você fica sabendo por aqui e por e-mail.</p>'}
     </div>
   </main>`;
