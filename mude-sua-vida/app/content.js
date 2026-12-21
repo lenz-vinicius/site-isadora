@@ -129,13 +129,16 @@ window.MSV_CONTENT = {
   },
 
   viva: {
+    // títulos da Isadora (21/dez)
+    semanas: [
+      ['Semana 1 · Sentir', 'Entrar no estado de quem já tem, aqui e agora.'],
+      ['Semana 2 · Criar', 'Intenção, visualização, confiança.'],
+      ['Semana 3 · Fluir', 'Agir alinhada e deixar circular.'],
+    ],
     praticas: [
-      'A frase do automático', 'Carta pra sua vida', 'A menina de antes', 'Como eu me trato',
-      'As provas', 'Quem eu admiro', 'Mãos abertas', 'Daqui a um ano',
-      'Cinco minutos da vida que eu quero', 'A decisão que pesa', 'O caminho leve', 'As portas abertas',
-      'Quem já fez', 'Estou empolgada', 'O pior e o melhor', 'Gratidão com nome',
-      'O que eu quero medir', 'Cada hora com um destino', 'Feito, não perfeito', 'O que mudou',
-      'A frase que fica',
+      'Aqui e agora', 'Abundância na vida', 'Mãos abertas', 'Pensamentos', 'O fim da falta', 'O corpo abundante', 'Descanso',
+      'Intenção e consciência', 'Gratidão', 'O universo fala', 'As palavras', 'Controle', 'Sim para a vida', 'Atitude',
+      'Inspiração', 'Pedir', 'Dar', 'Cuidar', 'Celebrar', 'Permitir', 'A intenção pro próximo ciclo',
     ],
   },
 };

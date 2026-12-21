@@ -111,7 +111,7 @@ async function loadAccess() {
 async function initAuth() {
   if (DEMO) {
     const u = JSON.parse(LS.get('msv_demo_user') || 'null');
-    if (u) { user = u; S = loadCache(); }
+    if (u) { user = u; S = loadCache(); await loadAccess(); }
     return;
   }
   const { createClient } = await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');
@@ -186,6 +186,7 @@ function vivaCard() {
     <h3>E depois dos 9 dias?</h3>
     <p>Você descobriu o padrão que guiava as suas escolhas com dinheiro e abriu um caminho novo pra ele chegar até você. Caminho novo é como trilha no mato: quanto mais você passa, mais aberta ela fica.</p>
     <p>Viva Sua Vida são 21 práticas curtas. Você escolhe uma por dia e dá play. A cada ciclo de 21 dias, você vê o quanto mudou e a sua vida próspera fica mais firme.</p>
+    ${gratis() ? `<p><b style="color:var(--ink)">As ${gratis()} primeiras já estão abertas pra você.</b></p>` : ''}
     <a class="btn warm" href="#/viva" style="margin-top:6px;height:44px;font-size:14px">Conhecer as 21 práticas</a>
   </section>`;
 }
@@ -516,6 +517,24 @@ screens.caderno.bind = (arg) => {
 // ---------------------------------------------------------------- Viva Sua Vida
 // Cada prática guarda quantas vezes foi feita. A volta é o menor número de vezes + 1:
 // quando as 21 foram feitas uma vez, começa a volta 2, e assim por diante.
+// quem comprou os 9 dias ouve as primeiras práticas sem assinar (CFG.VIVA_GRATIS)
+const gratis = () => (A.mude ? (CFG.VIVA_GRATIS ?? 3) : 0);
+const canPractice = (n) => A.viva || n <= gratis();
+function practiceList(v, open) {
+  return C.viva.semanas.map(([t, sub], w) => {
+    const items = C.viva.praticas.slice(w * 7, w * 7 + 7).map((title, j) => {
+      const n = w * 7 + j + 1;
+      const ok = open(n);
+      const done = v && v.cnt(n) > v.volta - 1;
+      const isNow = v && n === v.next;
+      const dot = done ? `<span class="dot done">${I.check}</span>` : ok ? `<span class="dot play">${I.playSm}</span>` : '<span class="dot"></span>';
+      const label = `Prática ${n}${done ? ' · feita' : isNow ? ' · hoje' : ok && !A.viva ? ' · aberta pra você' : ''}`;
+      const inner = `${dot}<span class="txt"><small>${label}</small><b>${esc(title)}</b></span>`;
+      return ok ? `<a class="item ${isNow ? 'now' : ''}" href="#/pratica/${n}">${inner}<span class="chev">${I.chev}</span></a>` : `<div class="item" style="opacity:.75">${inner}</div>`;
+    }).join('');
+    return `<div class="pad" style="padding-top:18px"><div class="eyebrow">${esc(t)}</div><p class="lead" style="margin:2px 0 0">${esc(sub)}</p></div><div class="list">${items}</div>`;
+  }).join('');
+}
 function vivaNext() {
   const f = S.viva.feitas;
   const cnt = (n) => (f[n] && f[n].n) || 0;
@@ -528,14 +547,6 @@ function vivaNext() {
 screens.viva = () => (A.viva ? screens.vivaArea() : screens.vivaInfo());
 screens.vivaArea = () => {
   const v = vivaNext();
-  const items = C.viva.praticas.map((t, i) => {
-    const n = i + 1;
-    const done = v.cnt(n) > v.volta - 1;
-    const isNow = n === v.next;
-    const dot = done ? `<span class="dot done">${I.check}</span>` : isNow ? `<span class="dot play">${I.playSm}</span>` : '<span class="dot"></span>';
-    const label = `Prática ${n}${done ? ' · feita' : isNow ? ' · hoje' : ''}`;
-    return `<a class="item ${isNow ? 'now' : ''}" href="#/pratica/${n}">${dot}<span class="txt"><small>${label}</small><b>${esc(t)}</b></span><span class="chev">${I.chev}</span></a>`;
-  }).join('');
   return `${topBar(A.mude ? { back: '#/' } : {})}
   <main class="screen">
     <div class="pad" style="padding-top:8px">
@@ -543,13 +554,13 @@ screens.vivaArea = () => {
       <h2 style="margin-top:4px">Suas 21 práticas</h2>
       <p class="lead" style="font-size:14px;margin-top:6px">Escolha uma e dê play. ${v.feitasVolta} de 21 feitas nesta volta. Quando fizer as 21, começa a próxima volta: a prática é a mesma, mas você não é.</p>
     </div>
-    <div class="list">${items}</div>
+    ${practiceList(v, () => true)}
   </main>`;
 };
 
 screens.pratica = (arg) => {
-  if (!A.viva) return screens.vivaInfo();
   const n = Math.min(21, Math.max(1, +arg || vivaNext().next));
+  if (!canPractice(n)) return screens.vivaInfo();
   const t = (C.viva.textos || [])[n - 1] || {};
   const v = vivaNext();
   const vezes = v.cnt(n);
@@ -582,12 +593,14 @@ screens.pratica = (arg) => {
       <button class="btn" id="fiz">Fiz a prática</button>
       <a class="btn ghost" href="#/viva">Ver todas</a>
     </div>
+    ${!A.viva ? `<div class="pad" style="margin-top:14px"><p class="lead">As práticas 1 a ${gratis()} são um presente do Mude Sua Vida. As 21 ficam abertas pra quem assina o Viva Sua Vida.</p>` : '<div>'}
+    </div>
     <div class="saved" id="saved" aria-live="polite"></div>
   </main>`;
 };
 screens.pratica.bind = (arg) => {
-  if (!A.viva) return;
   const n = Math.min(21, Math.max(1, +arg || vivaNext().next));
+  if (!canPractice(n)) return;
   if (player.dataset.kind !== 'pratica' || +player.dataset.day !== n) { player.pause(); loadAudio(n, 'pratica'); }
   updatePlayerUI();
   document.getElementById('pl-btn').addEventListener('click', () => { if (player.paused) player.play().catch(() => {}); else player.pause(); });
@@ -619,8 +632,9 @@ screens.vivaInfo = () => `${topBar(!user ? { back: '#/entrar' } : A.mude ? { bac
       <p>A prosperidade não fica só no dinheiro. Ela vai pro jeito como você se trata, pras pessoas, pro tempo, pro corpo. Vira o jeito de viver.</p>
       <p><b style="color:var(--ink)">De manhã:</b> dê play. <b style="color:var(--ink)">Durante o dia:</b> leve a prática com você. <b style="color:var(--ink)">À noite, se quiser:</b> escreva.</p>
     </section>
-    <div class="pad" style="padding-top:20px"><h3>As 21 práticas</h3></div>
-    <ol class="practices">${C.viva.praticas.map((p) => `<li>${esc(p)}</li>`).join('')}</ol>
+    <div class="pad" style="padding-top:20px"><h3>As 21 práticas</h3>
+    ${user && gratis() ? `<p class="lead" style="margin-top:4px">As práticas 1 a ${gratis()} já estão abertas pra você. Dê play e sinta como é.</p>` : ''}</div>
+    ${practiceList(null, (n) => !!user && canPractice(n))}
     <div class="pad" style="padding-top:20px">
       ${CFG.VIVA_URL
         ? `<a class="btn full" href="${esc(CFG.VIVA_URL)}" target="_blank" rel="noopener">Assinar por R$9,90 por mês</a><p class="lead" style="text-align:center;margin-top:8px">Cancele quando quiser. Garantia de 7 dias.</p>`

@@ -14,6 +14,7 @@ window.MSV_CONFIG = {
 
   // Arquivos de áudio: audios/dia-01.mp3 ... audios/dia-09.mp3
   AUDIO_PATH: 'audios/dia-{nn}.mp3',
+  VIVA_GRATIS: 3, // práticas abertas pra quem comprou os 9 dias
   VIVA_AUDIO_PATH: 'audios/viva/pratica-{nn}.mp3',
 
   // Tema: de dia (das 6h às 18h) claro, fora disso escuro.
