@@ -421,6 +421,10 @@ h2{font-size:clamp(32px,3.8vw,48px);line-height:1.15}
 <footer><div class="wrap"><span>Bússola · Isadora Diogo Lenz</span><a href="/privacidade.html">Política de privacidade</a></div></footer>
 
 <script>
+// Link do checkout da Greenn (oferta "Bússola", R$ 27). Conferir em Produtos > Links antes de publicar.
+const CHECKOUT_BUSSOLA = "https://payfast.greenn.com.br/rze2rxe/offer/ZgoEdV";
+document.querySelectorAll("[data-checkout]").forEach(a => { a.href = CHECKOUT_BUSSOLA; });
+
 /* celular do topo: o quiz sendo respondido, em loop */
 (function(){
   const tela=document.getElementById("tela"), dedo=document.getElementById("dedo");
