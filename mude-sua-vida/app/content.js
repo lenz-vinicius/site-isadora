@@ -14,10 +14,10 @@ window.MSV_CONTENT = {
   dias: [
     {
       n: 1, titulo: 'A trava',
-      sub: 'A frase que decide, faz anos, o que pode acontecer com o seu dinheiro.',
+      sub: 'A frase que decide o que pode acontecer com o seu dinheiro.',
       perguntas: [
         ['A frase antiga', 'Complete 5 vezes, sem pensar: “Dinheiro é ___.”'],
-        ['Achar a trava', 'Escolha a frase que mais pesa e copie aqui. De quem você ouviu isso primeiro?'],
+        ['Achar a trava', 'Escolha a frase que mais pesa e copie aqui. Depois responda: se o dinheiro chegasse amanhã, o que ficaria difícil na sua vida? De onde vem cada uma dessas travas: da infância, de uma relação, de alguma coisa que você viveu?'],
         ['Ver o custo', 'O que essa frase já te fez evitar, adiar ou aceitar este ano? Dê um exemplo concreto.'],
         ['Reescrever', 'Reescreva a frase do jeito que você quer pensar daqui pra frente.',
           'No presente, específica e com um verbo de ação. Ex.: “Dinheiro é difícil” vira “Eu aprendo a fazer o dinheiro render, um mês de cada vez.”'],
