@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mude Sua Vida · Desafio de 9 dias de manifestação</title>
-<meta name="claude:search" content="Página de vendas em português do Mude Sua Vida, um desafio de 9 dias de manifestação explicada pela psicologia, com 9 áudios de ativação e um caderno de 9 noites, vendido a R$27. Fala com a mulher que sente aperto ao abrir o app do banco e que já tentou afirmação sem resultado. Mostra a trilha antiga e a nova, os 4 movimentos de cada noite, o mapa das 9 noites, a oferta, garantia de 7 dias e perguntas frequentes. Landing page, sales page.">
-<meta name="description" content="Desafio de 9 dias de manifestação explicada pela psicologia: 9 áudios de ativação e um caderno de 9 noites. R$27, com garantia de 7 dias.">
+<title>Mude Sua Vida · 9 dias para fazer o dinheiro encontrar o caminho até você</title>
+<meta name="claude:search" content="Página de vendas em português do Mude Sua Vida: 9 dias para fazer o dinheiro encontrar o caminho até você. Um áudio de manhã e um caderno à noite, tudo num app no celular, por R$27. Mostra o que é a trava, como é um dia por dentro, os 9 dias um por um, a oferta, a garantia de 7 dias e perguntas frequentes. Landing page, sales page.">
+<meta name="description" content="9 dias para fazer o dinheiro encontrar o caminho até você. Um áudio de manhã, o caderno à noite, tudo no celular. R$27, com garantia de 7 dias.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -42,7 +42,7 @@ nav .logo{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:22px;colo
 .mid-cta{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:36px;text-align:center}
 .mid-cta span{font-size:14px;color:var(--soft)}
 .mid-cta.left{align-items:flex-start;margin-top:20px}
-.cta-strip{padding:0 max(5vw,16px) clamp(44px,6vw,80px);margin-top:calc(-1 * clamp(20px,3vw,48px))}
+.cta-strip{display:flow-root;padding:0 max(5vw,16px) clamp(44px,6vw,80px);margin-top:calc(-1 * clamp(20px,3vw,48px))}
 .timer{position:sticky;top:0;z-index:6;display:none;align-items:center;justify-content:center;gap:10px;padding:10px 16px;background:var(--cta);color:var(--ctaink);font-weight:700;font-size:15px;text-align:center}
 .timer.on{display:flex}.timer b{font-variant-numeric:tabular-nums;font-size:18px;background:color-mix(in srgb,#000 18%,transparent);padding:2px 10px;border-radius:8px}
 .was{text-decoration:line-through;opacity:.55;font-weight:500;margin-right:.25em}
@@ -96,18 +96,11 @@ nav .btn{min-height:44px;padding:8px 18px;font-size:15px}
 :root[data-theme=dark] .step .hand,:root[data-theme=dark] .chat .q{color:#e9c9a6}
 :root[data-theme=light] .step .hand,:root[data-theme=light] .chat .q{color:#5b3a22}
 .two{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:start}
-.map{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:6px}
-.cell{aspect-ratio:1;border-radius:12px;display:flex;flex-direction:column;justify-content:space-between;padding:8px;font-size:12px;font-weight:600;color:#fffaf3;background:var(--c)}
-.cell b{font-family:Fraunces,Georgia,serif;font-weight:500;font-size:clamp(18px,2.2vw,26px);line-height:1}
-.cell.hl{color:#2b221c}
-.legend{list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 20px}
-.legend li{display:flex;gap:10px;align-items:baseline;font-size:15px}
-.legend i{flex:none;width:14px;height:14px;border-radius:4px;background:var(--c);transform:translateY(2px)}
-.legend span{color:var(--soft)}
-.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:24px}
-.fact{border-left:3px solid var(--cta);padding-left:14px}
-.fact b{display:block;font-family:Fraunces,Georgia,serif;font-weight:500;font-size:32px;line-height:1.1;color:var(--cta)}
-.fact span{font-size:15px;color:var(--soft)}
+.days{list-style:none;padding:0;margin:28px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.days li{background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:18px 20px}
+.days b{font-size:14px;color:var(--cta)}
+.days h3{margin:4px 0 8px}
+.days p{margin:0;font-size:16px;color:var(--soft)}
 .stack-box{border:1px solid var(--rule);border-radius:22px;overflow:hidden;background:var(--card);box-shadow:0 20px 40px -28px rgba(80,50,20,.45)}
 .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;padding:16px 22px;border-bottom:1px solid var(--rule);align-items:baseline}
 .row .what{font-weight:600}
@@ -135,9 +128,9 @@ footer{padding:32px max(5vw,16px);font-size:14px;color:var(--soft);display:grid;
 footer .refs{font-size:12.5px;line-height:1.55}
 footer .refs b{color:var(--ink)}
 .sample{font-size:13px;color:var(--soft);padding:0 max(5vw,16px) 24px;margin:0}
-@media(max-width:900px){.steps,.sci{grid-template-columns:repeat(2,minmax(0,1fr))}.two,.wants{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.steps,.sci,.days{grid-template-columns:repeat(2,minmax(0,1fr))}.two,.wants{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){.hero .wrap,.final .wrap{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.vs,.facts,.legend,.pains,.steps,.sci{grid-template-columns:minmax(0,1fr)}.guar{grid-template-columns:minmax(0,1fr)}.seal{width:88px;height:88px}.row{padding:14px 16px}.total{padding:18px 16px}.cell{padding:5px;font-size:10px;border-radius:8px}.btn{white-space:normal;text-align:center}}
+@media(max-width:600px){.vs,.pains,.steps,.sci,.days{grid-template-columns:minmax(0,1fr)}.guar{grid-template-columns:minmax(0,1fr)}.seal{width:88px;height:88px}.row{padding:14px 16px}.total{padding:18px 16px}.btn{white-space:normal;text-align:center}}
 .under{font-size:14px;color:var(--soft);margin:10px 0 0;max-width:46ch}
 .startline{margin-top:20px;font-size:16px;font-weight:600;color:var(--ink)}
 .startline span{font-weight:400;color:var(--soft)}
@@ -162,15 +155,15 @@ footer .refs b{color:var(--ink)}
 <header class="hero band" id="topo">
   <div class="wrap">
     <div>
-      <span class="eyebrow">Mude Sua Vida · Desafio de 9 dias de manifestação</span>
-      <h1>Me dá 9 noites. Você para de repetir a vida antiga e começa a viver como quem já chegou.</h1>
-      <p class="lead">Manifestação explicada pela psicologia, sem frase mágica e sem disciplina de ferro. De manhã, 5 minutos de áudio guiado. À noite, 5 minutos no caderno. É um experimento de 9 noites: você faz e observa o que muda.</p>
-      <p class="fast"><span aria-hidden="true">✦</span><span><b>Na primeira noite</b> você já enxerga a trilha antiga que decide a sua vida no automático.</span></p>
+      <span class="eyebrow">Mude Sua Vida</span>
+      <h1>9 dias para fazer o dinheiro encontrar o caminho até você.</h1>
+      <p class="lead">De manhã, você ouve um áudio de uns 5 minutos. À noite, escreve 10 minutos no caderno. Tudo no celular, já pronto, sem planilha e sem precisar ser disciplinada.</p>
+      <p class="fast"><span aria-hidden="true">✦</span><span><b>Já no Dia 1</b> você acha a frase que decide, faz anos, o que pode acontecer com o seu dinheiro.</span></p>
       <div class="cta-row">
-        <a class="btn" href="#oferta">Quero começar as 9 noites por R$27</a>
+        <a class="btn" href="#oferta">Quero os 9 dias por R$27</a>
       </div>
-      <p class="under">Valor simbólico, de propósito: é o seu compromisso com você, sem pesar no seu bolso.</p>
-      <p class="startline">Comece hoje. Em 9 noites, você é outra. <span>Garantia de 7 dias.</span></p>
+      <p class="under">Menos que um delivery de sábado. Você paga uma vez só.</p>
+      <p class="startline">Comece hoje mesmo. <span>Garantia de 7 dias.</span></p>
     </div>
     <div class="note" aria-label="Caderno com a primeira pergunta do desafio escrita à mão">
       <svg viewBox="0 0 500 400" role="img" aria-hidden="true">
@@ -182,7 +175,7 @@ footer .refs b{color:var(--ink)}
         <g clip-path="url(#pg)">
           <g stroke="#ecdfca" stroke-width="1.2" id="lines"></g>
           <rect x="20" y="14" width="460" height="44" fill="#fffaf1"/>
-          <text x="66" y="46" font-family="Instrument Sans,sans-serif" font-size="14" fill="#9b8670">Dia 2 · a lente do dinheiro</text>
+          <text x="66" y="46" font-family="Instrument Sans,sans-serif" font-size="14" fill="#9b8670">Dia 1 · A trava</text>
           <text x="450" y="46" text-anchor="end" font-family="Fraunces,Georgia,serif" font-size="14" fill="#b08a63">Mude Sua Vida</text>
         </g>
         <g class="reveal" font-family="Caveat,cursive" font-weight="700" fill="#5b3a22">
@@ -193,8 +186,8 @@ footer .refs b{color:var(--ink)}
         <g class="reveal2" font-family="Caveat,cursive" font-weight="500" fill="#7a5032">
           <text x="68" y="214" font-size="28">Dinheiro é difícil.</text>
           <text x="68" y="252" font-size="28">Tem que trabalhar muito pra ter.</text>
-          <text x="68" y="290" font-size="28">Dinheiro não dá em árvore.</text>
-          <text x="68" y="328" font-size="28">Dinheiro é algo que eu evito.</text>
+          <text x="68" y="290" font-size="28">Dinheiro some da minha mão.</text>
+          <text x="68" y="328" font-size="28">Dinheiro muda as pessoas.</text>
         </g>
         <g transform="translate(440 316) rotate(38)">
           <rect x="-7" y="-92" width="14" height="96" rx="3" fill="#b07a45"/>
@@ -208,68 +201,77 @@ footer .refs b{color:var(--ink)}
   </div>
 </header>
 
-<section class="band" id="ciencia">
+<section class="band" id="trava">
   <div class="wrap">
-    <span class="eyebrow">Por que a sua vida está como está</span>
-    <h2>Você já manifesta todo dia. Só que no automático.</h2>
-    <p class="lead">O seu cérebro não decide do zero. Ele usa caminhos que já conhece, e cada vez que um caminho é percorrido, ele fica mais fácil, como uma trilha no mato. Pesquisadores da Universidade de Cambridge mostraram que a sua relação com dinheiro começa a se formar por volta dos 7 anos. Manifestar é abrir uma trilha nova até ela ficar mais fácil que a antiga.</p>
+    <span class="eyebrow">Por que o dinheiro não chega, ou não fica</span>
+    <h2>Tem uma frase decidindo por você. A gente chama de trava.</h2>
+    <p class="lead">Às vezes ela vem de casa. Pesquisadores da Universidade de Cambridge apontam que boa parte dos nossos hábitos com dinheiro já está se formando por volta dos 7 anos. Mas muita trava nasce depois, já adulta, e bem mais quieta: é o medo do que você pode perder se o dinheiro vier.</p>
+    <ul class="pains">
+      <li>"Se eu ganhar mais que o meu marido, vai dar problema em casa."</li>
+      <li>"Se eu tiver dinheiro, a família toda vai vir me pedir."</li>
+      <li>"Como é que eu vou ter mais do que os meus pais tiveram?"</li>
+      <li>"As minhas amigas vão achar que eu mudei."</li>
+      <li>"Pra ganhar bem, tem que se matar de trabalhar."</li>
+      <li>"Da última vez que entrou dinheiro, deu tudo errado."</li>
+    </ul>
+    <p class="closer">Pensou "ah, comigo não é assim"? Pode ser aí que mora a sua.</p>
     <div class="vs">
       <div class="chat">
-        <div class="who">A trilha antiga</div>
-        <div class="q hand">"Eu sou péssima com dinheiro. Isso não é pra mim."</div>
-        <div class="a">Herdada. Repetida tantas vezes que parece verdade.</div>
+        <div class="who">A frase antiga</div>
+        <div class="q hand">"Dinheiro é difícil."</div>
+        <div class="a">Repetida tantas vezes que parece verdade.</div>
       </div>
       <div class="chat good">
-        <div class="who">A trilha nova</div>
-        <div class="q hand">"Eu estou me tornando a mulher que recebe e sabe cuidar do que chega."</div>
-        <div class="a">Escolhida por você. Ouvida de manhã, escrita à noite, provada com uma ação por dia.</div>
+        <div class="who">A frase nova</div>
+        <div class="q hand">"O dinheiro encontra o caminho até mim, e eu cuido do que chega."</div>
+        <div class="a">Escolhida por você. Ouvida de manhã, escrita à noite e provada com uma ação pequena por dia.</div>
       </div>
     </div>
-    <div class="mid-cta"><a class="btn" href="#oferta">Quero abrir a trilha nova por R$27</a><span>Acesso na hora. Garantia de 7 dias.</span></div>
+    <div class="mid-cta"><a class="btn" href="#oferta">Quero achar a minha trava por R$27</a><span>É o que você faz no Dia 1. Garantia de 7 dias.</span></div>
   </div>
 </section>
 
 <section class="band" id="pra-quem" style="background:var(--sand)">
   <div class="wrap">
-    <h2>Se você se reconhece em uma dessas, a trilha antiga está decidindo por você.</h2>
+    <h2>É pra você se já se pegou fazendo uma dessas.</h2>
     <ul class="pains">
-      <li>Sente um aperto no peito quando abre o app do banco.</li>
-      <li>Começa animada e, quando a motivação cai, conclui que "não era pra você".</li>
-      <li>Já fez afirmação, quadro dos sonhos e lei da atração, e nada saiu do papel.</li>
-      <li>Vê a vida dos outros e pensa: "o que eu tô fazendo de errado?"</li>
-      <li>Cresceu ouvindo que "dinheiro não dá em árvore" e que "isso não é pra gente".</li>
-      <li>Ainda discute na cabeça com alguém que nem está mais na sua vida.</li>
+      <li>Abre o app do banco prendendo a respiração. Ou nem abre.</li>
+      <li>Fala o seu preço e já emenda um desconto.</li>
+      <li>Sabe que merece um aumento e não pede.</li>
+      <li>Recebe, e o dinheiro some antes de você ver pra onde foi.</li>
+      <li>Escuta um elogio e responde "imagina, foi baratinho".</li>
+      <li>Vai pra cama fazendo conta.</li>
     </ul>
-    <div class="mid-cta"><a class="btn" href="#oferta">Quero fazer a primeira noite hoje</a><span>9 noites, 10 minutos por dia. R$27.</span></div>
+    <div class="mid-cta"><a class="btn" href="#oferta">Quero começar hoje</a><span>Serve pra quem tem salário e pra quem trabalha por conta.</span></div>
   </div>
 </section>
 
 <section class="band">
   <div class="wrap wants">
     <div>
-      <h2>E você quer outra vida. De preferência, pra já.</h2>
-      <p class="lead">Sentir que as coisas fluem e que você está no caminho certo. Sem esperar mais um ano inteiro.</p>
+      <h2>Imagina o dinheiro deixando de ser um peso.</h2>
+      <p class="lead">Dinheiro é energia que flui: ele vem, passa e volta. Os 9 dias servem pra você parar de fechar a porta.</p>
     </div>
     <ul>
-      <li>Comprar sem culpa.</li>
-      <li>Viajar e presentear quem você ama.</li>
-      <li>Liberdade sem se matar de trabalhar.</li>
-      <li>Ser a mulher que os outros olham e pensam: "como ela consegue?"</li>
-      <li class="key">Ser a mulher que tem e cuida, não a que corre atrás.</li>
+      <li>Olhar o saldo com calma, como quem olha a hora.</li>
+      <li>Comprar uma coisa boa sem culpa.</li>
+      <li>Dar o seu preço sem pedir desculpa.</li>
+      <li>Presentear quem você ama sem fazer conta.</li>
+      <li class="key">Receber e dizer só "obrigada".</li>
     </ul>
   </div>
 </section>
-<div class="cta-strip"><div class="wrap"><div class="mid-cta"><a class="btn" href="#oferta">Quero essa vida. Começar por R$27</a><span>9 noites, 10 minutos por dia.</span></div></div></div>
+<div class="cta-strip"><div class="wrap"><div class="mid-cta"><a class="btn" href="#oferta">Quero isso pra mim por R$27</a><span>Um áudio de manhã, o caderno à noite.</span></div></div></div>
 
 <section class="band" style="background:var(--sand)">
   <div class="wrap">
     <h2>Por que dessa vez vai ser diferente</h2>
     <div class="objs">
-      <div class="obj"><div class="said">"Já fiz afirmação e não funcionou."</div><p>Frase que o cérebro não acredita não muda nada. Aqui o decreto é crível ("eu estou me tornando") e cada dia termina com uma ação na vida real. A identidade nova nasce das provas, não da frase.</p></div>
-      <div class="obj"><div class="said">"Não tenho tempo."</div><p>5 minutos de áudio de manhã e 5 minutos de caderno à noite. Dá pra ouvir antes de pegar o celular.</p></div>
-      <div class="obj"><div class="said">"Não sou disciplinada."</div><p>São só 9 noites, e tudo já vem pronto: o áudio guia e o caderno pergunta. Pulou uma noite? Volta de onde parou. Constância é voltar rápido.</p></div>
-      <div class="obj"><div class="said">"Manifestação é coisa de mágica."</div><p>Aqui não. Cada noite parte de psicologia, de hábitos e de como o cérebro aprende. A visualização mostra o endereço, e a ação pequena de cada dia é o caminho.</p></div>
-      <div class="obj"><div class="said">"E se eu não sentir nada?"</div><p>Na primeira noite você já enxerga a trilha antiga. E se em 7 dias você não sentir diferença, devolvemos os seus R$27.</p></div>
+      <div class="obj"><div class="said">"Já fiz afirmação e não funcionou."</div><p>Acreditar na marra não funciona mesmo. Aqui você acha a frase antiga primeiro, escreve a nova do seu jeito e junta provas da sua própria vida. E todo dia tem uma ação pequena pra fazer de verdade.</p></div>
+      <div class="obj"><div class="said">"Não tenho tempo."</div><p>São uns 5 minutos de manhã e 10 à noite. Dá pra ouvir ainda na cama. Se o seu dia só tem um horário livre, faça os dois juntos.</p></div>
+      <div class="obj"><div class="said">"Eu sempre largo no meio."</div><p>São só 9 dias, e você recebe lembrete de manhã e de noite. Perdeu um dia? Amanhã você continua de onde parou.</p></div>
+      <div class="obj"><div class="said">"Isso é papo de doida."</div><p>Parece mesmo. Só que tem extrato, saldo e um destino pra cada real no meio. Você trabalha a energia e a conta do banco na mesma semana.</p></div>
+      <div class="obj"><div class="said">"E se eu não sentir nada?"</div><p>Se em 7 dias você não sentir diferença, devolvemos os seus R$27.</p></div>
     </div>
     <div class="mid-cta"><a class="btn" href="#oferta">Começar hoje, sem risco</a><span>Se em 7 dias não sentir diferença, o dinheiro volta.</span></div>
   </div>
@@ -277,50 +279,40 @@ footer .refs b{color:var(--ink)}
 
 <section class="band" id="metodo">
   <div class="wrap">
-    <h2>Cada noite tem quatro movimentos.</h2>
-    <p class="lead">O áudio leva a ideia pro corpo, o caderno leva pro papel e a ação leva pra vida real. Este é o Dia 6, "Quem eu já sou":</p>
+    <h2>Como é um dia por dentro</h2>
+    <p class="lead">Este é o Dia 7, "O caminho até você":</p>
     <div class="steps">
-      <div class="step"><span class="tag">1. Ouvir</span><span class="hand">"A mulher que você quer ser não é um sonho distante. Ela é um conjunto de comportamentos."</span><p>De manhã, 5 minutos de áudio guiado.</p></div>
-      <div class="step"><span class="tag">2. Visualizar</span><span class="hand">Olha pra ela. Como ela se senta? O que ela faz logo de manhã? Agora entra nela.</span><p>Você sente antes da prova chegar.</p></div>
-      <div class="step"><span class="tag">3. Escrever</span><span class="hand">A mulher que vive essa vida é alguém que… Três comportamentos que dá pra ver.</span><p>À noite, 5 minutos no caderno.</p></div>
-      <div class="step"><span class="tag">4. Votar</span><span class="hand">Faça a menor ação de hoje e marque um X. É o seu primeiro voto.</span><p>Cada ação é um voto na mulher que você está se tornando.</p></div>
+      <div class="step"><span class="tag">De manhã, você ouve</span><span class="hand">"Imagina que a sua vida é uma casa, e o dinheiro está lá fora, procurando o caminho até você."</span><p>Um áudio de uns 5 minutos. É só dar play.</p></div>
+      <div class="step"><span class="tag">Durante o dia, você faz</span><span class="hand">Dê o primeiro passo do caminho mais simples. Uma mensagem, um preço, um aviso.</span><p>Uma ação pequena, que cabe no seu dia.</p></div>
+      <div class="step"><span class="tag">À noite, você escreve</span><span class="hand">Qual seria o jeito mais fácil, quase preguiçoso, de abrir essa porta?</span><p>10 minutos no caderno, com as perguntas prontas.</p></div>
+      <div class="step"><span class="tag">Antes de dormir, você lê</span><span class="hand">"O meu caminho pode ser leve. Fácil também vale."</span><p>As frases do dia, pra dormir com elas.</p></div>
     </div>
-    <div class="mid-cta"><a class="btn" href="#oferta">Quero começar hoje à noite</a><span>Acesso na hora. Começa assim que o pagamento cai.</span></div>
+    <div class="mid-cta"><a class="btn" href="#oferta">Quero começar por R$27</a><span>O acesso abre assim que o pagamento é confirmado.</span></div>
   </div>
 </section>
 
 <section class="band" id="dias" style="background:var(--sand)">
-  <div class="wrap two">
-    <div>
-      <h2>9 noites, 3 movimentos</h2>
-      <p class="lead">Nas noites 1 a 3 você limpa o caminho. Nas noites 4 a 6 você cria a mulher que já chegou. Nas noites 7 a 9 você prepara o espaço e segura a manifestação até ela aparecer.</p>
-      <div class="facts">
-        <div class="fact"><b>9</b><span>áudios de ativação, de 4 a 5 minutos</span></div>
-        <div class="fact"><b>10 min</b><span>por dia, entre áudio e caderno</span></div>
-        <div class="fact"><b>9</b><span>ações pequenas, uma por noite</span></div>
-      </div>
-    </div>
-    <div>
-      <div class="map" id="map" aria-label="Mapa das 9 noites do desafio"></div>
-      <ul class="legend" id="legend"></ul>
-    </div>
+  <div class="wrap">
+    <h2>Os 9 dias, um por um</h2>
+    <p class="lead">Primeiro você enxerga o que trava. Depois aprende a receber e a cuidar do que chega. No fim, abre caminho e escolhe a sua frase nova.</p>
+    <ol class="days" id="days"></ol>
   </div>
 </section>
-<div class="cta-strip" style="background:var(--sand)"><div class="wrap"><div class="mid-cta"><a class="btn" href="#oferta">Quero as 9 noites por R$27</a><span>Menos que um delivery de sábado.</span></div></div></div>
+<div class="cta-strip" style="background:var(--sand)"><div class="wrap"><div class="mid-cta"><a class="btn" href="#oferta">Quero os 9 dias por R$27</a><span>Menos que um delivery de sábado.</span></div></div></div>
 
 <section class="band" id="oferta">
   <div class="wrap two">
     <div class="pricecopy">
       <h2>Tudo o que você recebe hoje</h2>
-      <p><b>R$27. Menos que um delivery de sábado.</b> O valor é simbólico de propósito: ele serve pra você se comprometer com o desafio, sem pesar na sua vida financeira.</p>
-      <p>Dinheiro é energia de movimento. Todo mês você manda dinheiro pro que te distrai, pro que te consola, pro que some sem você ver. Hoje você manda R$27 pra abrir a trilha da vida que você quer.</p>
-      <p class="strong">Quem paga, aparece. E quem aparece por 9 noites, sai outra.</p>
+      <p><b>R$27, uma vez só.</b> A gente quis um preço que coubesse no bolso de quem mais precisa disso. E que fosse pago, porque o que é de graça fica pra depois.</p>
+      <p>Todo mês sai dinheiro pro que te distrai, pro que te consola e pro que some sem você ver. Hoje R$27 vão pra você.</p>
+      <p class="strong">Os 9 dias são o começo. O que você aprende neles fica.</p>
     </div>
     <div class="stack-box">
       <div id="stack"></div>
       <div class="total">
-        <div><div style="font-size:15px;font-weight:600">Tudo isso, hoje, por</div><div class="big">R$27</div><small>R$3 por noite. Menos que o café que você toma sem perceber.</small></div>
-        <a class="btn" href="#checkout" id="buy">Quero as 9 noites por R$27</a>
+        <div><div style="font-size:15px;font-weight:600">Tudo isso, hoje, por</div><div class="big">R$27</div><small>R$3 por dia. Pagamento único, sem mensalidade.</small></div>
+        <a class="btn" href="#checkout" id="buy">Quero os 9 dias por R$27</a>
       </div>
     </div>
   </div>
@@ -336,7 +328,7 @@ footer .refs b{color:var(--ink)}
     </svg>
     <div>
       <h2 style="font-size:clamp(26px,3vw,36px)">Garantia de 7 dias: sentiu, ou o dinheiro volta.</h2>
-      <p class="lead">O risco é todo nosso. Comece hoje e faça os primeiros dias. Se em 7 dias nada mudar pra você, é só pedir o reembolso, sem perguntas. Você não perde nada, nem os R$27.</p>
+      <p class="lead">Comece hoje e faça os primeiros dias. Se em 7 dias você não sentir diferença, é só pedir o reembolso, sem perguntas. Os R$27 voltam pra você.</p>
     </div>
   </div>
 </section>
@@ -351,16 +343,17 @@ footer .refs b{color:var(--ink)}
 <section class="final band">
   <div class="wrap">
     <div>
-      <p class="big">A vida que você quer já é sua. Você só está indo buscar.</p>
-      <p>9 noites de manifestação explicada pela psicologia. 9 áudios e um caderno. R$27, com garantia de 7 dias.</p>
+      <p class="big">O dinheiro já está procurando o caminho. Abre a porta.</p>
+      <p>9 áudios da manhã e o caderno da noite, no seu celular. R$27, com garantia de 7 dias.</p>
     </div>
+    <a class="btn" href="#oferta">Quero os 9 dias por R$27</a>
   </div>
 </section>
 
 <footer>
-  <span><b>Mude Sua Vida</b> · Desafio de 9 dias de manifestação</span>
+  <span><b>Mude Sua Vida</b> · 9 dias para fazer o dinheiro encontrar o caminho até você</span>
   <span>Conteúdo educativo de autoconhecimento. Não é aconselhamento financeiro, não substitui terapia e não promete ganhos. Se você estiver em sofrimento emocional, ligue 188 (CVV).</span>
-  <p class="refs"><b>Referências:</b> Whitebread & Bingham (2013), Universidade de Cambridge · Knutson et al. (2007), Neuron · Clear, J. (2018), Hábitos Atômicos.</p>
+  <p class="refs"><b>Referência:</b> Whitebread & Bingham (2013), Habit Formation and Learning in Young Children, Universidade de Cambridge.</p>
 </footer>
 
 
@@ -370,29 +363,36 @@ footer .refs b{color:var(--ink)}
   let l='';for(let y=100;y<386;y+=38)l+=`<line x1="20" y1="${y+4}" x2="480" y2="${y+4}"/>`;
   g.innerHTML=l;
 
-  const groups=[
-    {name:'Limpar',sub:'Noites 1 a 3 · trilha antiga, lente do dinheiro, soltar',days:[1,2,3],c:'#9a5524'},
-    {name:'Criar',sub:'Noites 4 a 6 · a palavra, a vida que eu quero, quem eu já sou',days:[4,5,6],c:'#5f7340'},
-    {name:'Receber',sub:'Noites 7 a 9 · o espaço, confiar no intervalo, já é meu',days:[7,8,9],c:'#f3d2c3',hl:true}
+  const dias=[
+    ['A trava','A frase que decide, faz anos, o que pode acontecer com o seu dinheiro.'],
+    ['A carta','Se o dinheiro fosse uma pessoa, como estaria a relação de vocês?'],
+    ['Gente rica é…','O que você pensa de quem tem dinheiro, e o que isso faz com o seu.'],
+    ['As provas','O que, na sua vida, já prova que você sabe cuidar de mais dinheiro.'],
+    ['Receber','O dinheiro já chega até você todo dia. Você recebe?'],
+    ['Cada real com um destino','Quanto do seu dinheiro tem um lugar pra ir?'],
+    ['O caminho até você','Por onde o dinheiro entraria na sua vida hoje?'],
+    ['Medo vira empolgação','E se o frio na barriga for empolgação, e não medo?'],
+    ['A sua frase nova','Olha quem você era no Dia 1. Agora olha quem você está virando.']
   ];
-  document.getElementById('map').innerHTML=groups.flatMap(gr=>gr.days.map(d=>`<div class="cell${gr.hl?' hl':''}" style="--c:${gr.c}" title="${gr.name}"><b>${d}</b><span></span></div>`)).join('');
-  document.getElementById('legend').innerHTML=groups.map(gr=>`<li><i style="--c:${gr.c}"></i><div><b>${gr.name}</b> <span>${gr.sub}</span></div></li>`).join('');
+  document.getElementById('days').innerHTML=dias.map((d,i)=>`<li><b>Dia ${i+1}</b><h3>${d[0]}</h3><p>${d[1]}</p></li>`).join('');
 
   const stack=[
-    ['9 áudios de ativação','Um por manhã, de 4 a 5 minutos: respiração, a ideia do dia, visualização e decreto.','',''],
-    ['O caderno das 9 noites','21 páginas pra imprimir ou usar no celular: as perguntas de cada noite, a ação do dia e o decreto pra ler em voz alta.','',''],
-    ['A carta de dezembro de 2027','O exercício final: a mulher que você vai ser escreve pra você de hoje.','','']
+    ['9 áudios da manhã','Um por dia, de 3 a 6 minutos, com voz calma. Pode repetir quantas vezes quiser.','',''],
+    ['O caderno da noite','As perguntas de cada dia, a ação e as frases pra ler antes de dormir. Você escreve no celular, e ele guarda tudo.','',''],
+    ['Lembretes de manhã e de noite','Você escolhe os horários e o celular avisa.','',''],
+    ['As 3 primeiras práticas do Viva Sua Vida','Áudios curtos pra continuar depois do Dia 9. Já vêm abertas pra você.','','Bônus']
   ];
   document.getElementById('stack').innerHTML=stack.map(s=>`<div class="row"><div class="what">${s[0]}<span class="why">${s[1]}</span>${s[3]?`<span class="tag2">${s[3]}</span>`:''}</div><div class="val" style="text-decoration:none;color:var(--matcha);font-weight:700">✓</div></div>`).join('');
 
   const faq=[
-    ['O que é manifestação aqui?','É treinar o seu cérebro pra sair da trilha antiga e agir como a mulher que já tem a vida que você quer. Sem frase mágica: cada noite junta psicologia, visualização, um decreto crível e uma ação na vida real.'],
-    ['Em quanto tempo eu sinto diferença?','Na primeira noite você já enxerga a trilha antiga que decide no automático. Em 9 noites, você termina com uma identidade nova e as primeiras provas dela.'],
-    ['Funciona se eu não for disciplinada?','Foi feito pra isso. São só 9 noites, o áudio guia e o caderno pergunta. Pulou uma? Volta de onde parou.'],
-    ['Por que não é de graça?','Porque o que é de graça a gente deixa pra depois. Pagar é você dizendo pra si mesma que dessa vez vai até o fim.'],
-    ['Vou ganhar mais dinheiro?','O desafio trabalha a sua relação com dinheiro, as suas palavras e a sua identidade. Não prometemos valores: o que você faz com a trilha nova é com você.'],
-    ['Como recebo o material?','O acesso chega no seu e-mail logo depois do pagamento, e você começa na mesma noite.'],
-    ['E se eu não gostar?','Você tem a Garantia de 7 dias. Pede o reembolso e recebe os R$27 de volta, sem perguntas.']
+    ['Preciso acreditar em energia pra funcionar?','Não. Se você acredita, vai se sentir em casa. Se não acredita, encare como 9 dias prestando atenção no jeito como você pensa e age com dinheiro.'],
+    ['Em quanto tempo eu sinto diferença?','No Dia 1 você já acha a sua trava. No Dia 9 você relê o que escreveu no começo e compara com a sua frase nova.'],
+    ['Serve pra quem tem salário fixo?','Serve. Os exemplos falam de salário, aumento, cliente, venda e dinheiro guardado. Você usa os que são seus.'],
+    ['Preciso fazer o áudio de manhã e o caderno à noite?','É o jeito que a gente recomenda, porque as ideias amadurecem durante o dia. Se na sua rotina não der, faça junto. Do jeito que der.'],
+    ['Vou ganhar mais dinheiro?','A gente não promete valor nenhum. Os 9 dias trabalham o jeito como você pensa, recebe e cuida do dinheiro, com uma ação por dia. O que você faz com isso é seu.'],
+    ['Como eu recebo?','É tudo num app que abre no navegador do celular, sem baixar nada da loja. Depois que o pagamento é confirmado, você entra com o e-mail da compra e cria a sua senha.'],
+    ['Tem mensalidade?','Não. O Mude Sua Vida é uma compra só. Depois dos 9 dias, quem quiser continuar pode assinar o Viva Sua Vida, com 21 práticas, por R$9,90 por mês. É opcional e nada é cobrado sozinho.'],
+    ['E se eu não gostar?','Você tem 7 dias de garantia. Pede o reembolso e recebe os R$27 de volta, sem perguntas.']
   ];
   document.getElementById('faq').innerHTML=faq.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
 
