@@ -12,10 +12,10 @@
 <style>
 /* VOICE occasion: a sales page for a woman drawn to energy talk who grew up hearing it was nonsense; warm, calm, backed by science
    IDEA a cream notebook on a linen table at golden hour, written in brown ink
-   PICTURE the notebook page with the Dia 1 prompt being handwritten
+   PICTURE a phone playing a short silent video of the app, morning audio then night notebook
    COLOUR off-white and sand paper, deep caramel for every call to action, matcha green for science, a touch of dusty pink
    TYPE Fraunces for headlines, Instrument Sans for reading, Caveat only for handwriting
-   LAYOUT laptop: hero headline left, notebook right; phone: headline, notebook, button */
+   LAYOUT laptop: hero headline left, phone video right; phone: headline, button, phone video */
 :root{color-scheme:light dark;
   --bg:light-dark(#fbf7f0,#1b1511);--ink:light-dark(#2b221c,#f3eadf);--soft:light-dark(#6a5b4f,#c3b3a3);
   --sand:light-dark(#f1e7d8,#251d17);--card:light-dark(#fffdf9,#2a2119);--rule:light-dark(#e3d6c3,#3a2f26);
@@ -61,12 +61,10 @@ nav .btn{min-height:44px;padding:8px 18px;font-size:15px}
 .price b{font-family:Fraunces,Georgia,serif;font-size:30px;font-weight:600;color:var(--ink)}
 .meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:18px;font-size:15px;color:var(--soft)}
 .meta span::before{content:"✓ ";color:var(--matcha);font-weight:700}
-.note{position:relative;aspect-ratio:5/4;width:100%}
-.note svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.reveal{animation:write 2.6s .4s ease-out both}
-.reveal2{animation:write 2.2s 2.6s ease-out both}
-@keyframes write{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
-@media(prefers-reduced-motion:reduce){.reveal,.reveal2{animation:none}html{scroll-behavior:auto}}
+.fone{width:min(300px,78vw);margin:0 auto;border-radius:46px;background:#1d1310;padding:10px;box-shadow:0 40px 70px -36px rgba(60,30,15,.6)}
+.fone video{display:block;width:100%;height:auto;aspect-ratio:640/1362;border-radius:36px;background:#fbe9d6}
+.fone-nota{margin:16px 0 0;text-align:center;font-size:14px;color:var(--soft)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .pains{list-style:none;padding:0;margin:28px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .pains li{background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:18px 20px;font-size:18px;line-height:1.4}
 .pains li small{display:block;margin-top:8px;font-size:14px;color:var(--matcha);line-height:1.45}
@@ -165,38 +163,9 @@ footer .refs b{color:var(--ink)}
       <p class="under">Valor simbólico, de propósito: é o seu compromisso com você, sem pesar no seu bolso.</p>
       <p class="startline">Comece hoje mesmo. <span>Garantia de 7 dias.</span></p>
     </div>
-    <div class="note" aria-label="Caderno com a primeira pergunta do desafio escrita à mão">
-      <svg viewBox="0 0 500 400" role="img" aria-hidden="true">
-        <defs>
-          <clipPath id="pg"><rect x="20" y="14" width="460" height="372" rx="12"/></clipPath>
-        </defs>
-        <rect x="32" y="28" width="460" height="372" rx="12" fill="#8a5a30" opacity=".18"/>
-        <rect x="20" y="14" width="460" height="372" rx="12" fill="#fffaf1" stroke="#e6d7bf"/>
-        <g clip-path="url(#pg)">
-          <g stroke="#ecdfca" stroke-width="1.2" id="lines"></g>
-          <rect x="20" y="14" width="460" height="44" fill="#fffaf1"/>
-          <text x="66" y="46" font-family="Instrument Sans,sans-serif" font-size="14" fill="#9b8670">Dia 1 · A trava</text>
-          <text x="450" y="46" text-anchor="end" font-family="Fraunces,Georgia,serif" font-size="14" fill="#b08a63">Mude Sua Vida</text>
-        </g>
-        <g class="reveal" font-family="Caveat,cursive" font-weight="700" fill="#5b3a22">
-          <text x="66" y="100" font-size="34">Complete, sem pensar:</text>
-          <text x="66" y="138" font-size="34">"Dinheiro é ___."</text>
-        </g>
-        <rect x="64" y="194" width="190" height="26" rx="6" fill="#f3d2c3" class="reveal2"/>
-        <g class="reveal2" font-family="Caveat,cursive" font-weight="500" fill="#7a5032">
-          <text x="68" y="214" font-size="28">Dinheiro é difícil.</text>
-          <text x="68" y="252" font-size="28">Tem que trabalhar muito pra ter.</text>
-          <text x="68" y="290" font-size="28">Dinheiro some da minha mão.</text>
-          <text x="68" y="328" font-size="28">Dinheiro muda as pessoas.</text>
-        </g>
-        <g transform="translate(440 316) rotate(38)">
-          <rect x="-7" y="-92" width="14" height="96" rx="3" fill="#b07a45"/>
-          <rect x="-7" y="-92" width="5" height="96" rx="2" fill="#d1a173"/>
-          <rect x="-7" y="-104" width="14" height="14" rx="3" fill="#5b3a22"/>
-          <path d="M-7 4 L7 4 L0 22 Z" fill="#efe2cc"/>
-          <path d="M-2.5 15 L2.5 15 L0 22 Z" fill="#5b3a22"/>
-        </g>
-      </svg>
+    <div>
+      <div class="fone"><video id="app-video" src="app-por-dentro.mp4" poster="app-por-dentro.jpg" width="640" height="1362" autoplay muted loop playsinline preload="metadata" aria-label="O app por dentro: de manhã, a pessoa dá play no áudio do Dia 7. À noite, escreve no caderno, marca a ação do dia e guarda."></video></div>
+      <p class="fone-nota">O app por dentro, no Dia 7. As respostas são um exemplo.</p>
     </div>
   </div>
 </header>
@@ -359,9 +328,8 @@ footer .refs b{color:var(--ink)}
 
 <script>
 {
-  const g=document.getElementById('lines');
-  let l='';for(let y=100;y<386;y+=38)l+=`<line x1="20" y1="${y+4}" x2="480" y2="${y+4}"/>`;
-  g.innerHTML=l;
+  const video=document.getElementById('app-video');
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){video.autoplay=false;video.pause();video.controls=true;}
 
   const dias=[
     ['A trava','A frase que decide, faz anos, o que pode acontecer com o seu dinheiro.'],
