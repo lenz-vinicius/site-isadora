@@ -319,7 +319,7 @@ screens.inicio = () => {
   <main class="screen">
     <div class="pad">${hello()}<h1 style="margin-top:4px">${all ? 'Você fez os 9 dias.' : 'O que você quer fazer agora?'}</h1></div>
     <div class="choices">
-      <a class="choice ${night ? '' : 'hot'}" href="#/audios">${I.phones}<small>Manhã</small><strong>Áudios</strong><em>Dia ${an} · 5 min</em></a>
+      <a class="choice ${night ? '' : 'hot'}" href="#/audios">${I.phones}<small>Manhã</small><strong>Áudios</strong><em>Dia ${an} · ouvir</em></a>
       <a class="choice ${night ? 'hot' : ''}" href="#/caderno/${n}">${I.pen}<small>Noite</small><strong>Caderno</strong><em>Dia ${n} · escrever</em></a>
     </div>
     <div class="journey">
