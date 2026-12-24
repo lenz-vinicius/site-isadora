@@ -209,7 +209,7 @@ screens.entrar = () => {
     <form class="form" id="login-form" novalidate>
       ${err ? `<div class="msg err">O link expirou ou já foi usado. Peça um novo em “Esqueci minha senha”.</div>` : ''}
       <div id="login-msg"></div>
-      <label for="em">E-mail da compra</label>
+      <label for="em">E-mail</label>
       <input id="em" name="email" type="email" autocomplete="email" inputmode="email" placeholder="voce@email.com" required>
       <label for="pw">Senha</label>
       <input id="pw" name="senha" type="password" autocomplete="current-password" placeholder="••••••••" required>
@@ -235,10 +235,21 @@ screens.entrar.bind = () => {
   });
   document.getElementById('forgot').addEventListener('click', async () => {
     const email = f.email.value.trim();
-    if (!email) { msg.innerHTML = '<div class="msg">Escreva o e-mail da compra no campo acima e toque de novo em “Esqueci minha senha”.</div>'; f.email.focus(); return; }
+    if (!email) { msg.innerHTML = '<div class="msg">Escreva o seu e-mail no campo acima e toque de novo em “Esqueci minha senha”.</div>'; f.email.focus(); return; }
     if (DEMO) { msg.innerHTML = '<div class="msg">No modo de teste não tem e-mail. Quando o app estiver no ar, chega um link no seu e-mail.</div>'; return; }
-    await sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + location.pathname });
-    msg.innerHTML = '<div class="msg">Se esse e-mail tiver uma compra, chega um link em alguns minutos pra você criar uma senha nova. Olhe também o spam.</div>';
+    const btn = document.getElementById('forgot'); btn.disabled = true;
+    let ok = true;
+    try {
+      const r = await fetch(`${CFG.SUPABASE_URL}/functions/v1/acesso/esqueci`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json', apikey: CFG.SUPABASE_ANON_KEY },
+        body: JSON.stringify({ email }),
+      });
+      ok = r.ok;
+    } catch { ok = false; }
+    btn.disabled = false;
+    msg.innerHTML = ok
+      ? '<div class="msg">Se esse e-mail tiver conta, chega em 1 minuto um e-mail de “Mude Sua Vida” com o botão “Criar senha nova”. Olhe também o spam e a aba Promoções.</div>'
+      : '<div class="msg err">Não deu pra enviar agora. Confira o e-mail e tente de novo em instantes.</div>';
   });
 };
 
@@ -351,7 +362,7 @@ screens.desbloquear.bind = () => {
 screens['nova-senha'] = () => `<main class="login">
   <div class="login-hero">
     <span class="brand">${logo(41)}<span>Mude Sua Vida</span></span>
-    <p>Crie a sua senha. É com ela e com o e-mail da compra que você entra daqui pra frente.</p>
+    <p>Crie a sua senha nova. É com ela e com o seu e-mail que você entra daqui pra frente.</p>
   </div>
   <form class="form" id="pw-form">
     <div id="pw-msg"></div>
