@@ -25,6 +25,7 @@ const I = {
   leaf: '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V11"/><path d="M12 14c0-5 3-8 8-8 0 5-3 8-8 8z"/><path d="M12 17c0-4-2.5-6.5-7-6.5 0 4 2.5 6.5 7 6.5z"/></svg>',
   bell: '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>',
   wpp: '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l1.7-5A8.5 8.5 0 1 1 8 19.3z"/></svg>',
+  lock: '<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',
   mail: '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>',
 };
 const logo = (s) => `<svg class="logo" aria-hidden="true" width="${s}" height="${s}" viewBox="0 0 34 34"><circle class="halo" cx="17" cy="17" r="15"/><path class="sun" d="M8 22a9 9 0 0 1 18 0z"/><path class="hz" d="M4 22h26" stroke-width="1.8" stroke-linecap="round"/></svg>`;
@@ -90,7 +91,10 @@ const dayDone = (n) => !!(S.notes[n] && S.notes[n].done);
 const audioDone = (n) => !!S.audio[n];
 const doneCount = () => C.dias.filter((d) => dayDone(d.n)).length;
 const currentDay = () => (C.dias.find((d) => !dayDone(d.n)) || C.dias[8]).n;
-const currentAudioDay = () => (C.dias.find((d) => !audioDone(d.n)) || C.dias[currentDay() - 1]).n;
+// conta grátis: só o áudio do Dia 1. Quem comprou os 9 dias (A.mude) abre tudo.
+const locked = () => !A.mude;
+const dayOpen = (n) => !locked() || n === 1;
+const currentAudioDay = () => locked() ? 1 : (C.dias.find((d) => !audioDone(d.n)) || C.dias[currentDay() - 1]).n;
 document.body.dataset.font = S.font;
 
 // ---------------------------------------------------------------- auth
@@ -103,7 +107,7 @@ let pendingAuthType = null;
 }
 
 async function loadAccess() {
-  if (DEMO) { A = { mude: true, viva: LS.get('msv_demo_viva') !== '0' }; return; }
+  if (DEMO) { A = { mude: LS.get('msv_demo_mude') !== '0', viva: LS.get('msv_demo_viva') !== '0' }; return; }
   const { data, error } = await sb.rpc('meus_acessos');
   if (!error && data) A = { mude: !!data.mude, viva: !!data.viva };
 }
@@ -211,6 +215,7 @@ screens.entrar = () => {
       <input id="pw" name="senha" type="password" autocomplete="current-password" placeholder="••••••••" required>
       <button class="btn full" type="submit">Entrar</button>
       <a class="btn ghost full" href="#/primeiro-acesso" style="margin-top:8px">Primeiro acesso? Criar minha senha</a>
+      <a class="btn warm full" href="#/experimente" style="margin-top:8px">Ainda não comprou? Ouça o Dia 1 grátis</a>
       <button class="link-btn" type="button" id="forgot">Esqueci minha senha</button>
       ${DEMO ? '<p class="demo-note">Modo de teste: qualquer e-mail e senha entram, e tudo fica salvo só neste aparelho.</p>' : ''}
     </form>
@@ -237,31 +242,48 @@ screens.entrar.bind = () => {
   });
 };
 
-screens['primeiro-acesso'] = () => `<main class="login">
+const CONTA = {
+  'primeiro-acesso': {
+    hero: 'Primeiro acesso: use o e-mail da sua compra e crie uma senha.',
+    label: 'E-mail da compra', botao: 'Criar senha e entrar', depois: '#/', ok: 'Senha criada. Bem-vinda!',
+    nota: '',
+  },
+  experimente: {
+    hero: 'Experimente grátis. Crie a sua conta e ouça agora o áudio do Dia 1.',
+    label: 'Seu e-mail', botao: 'Criar conta e ouvir o Dia 1', depois: '#/audios', ok: 'Conta criada. Dê play no Dia 1.',
+    nota: 'Se depois quiser os 9 dias, compre com este mesmo e-mail: assim o acesso abre sozinho.',
+  },
+};
+function contaScreen(modo) {
+  const c = CONTA[modo];
+  return `<main class="login">
   <div class="login-hero">
     <span class="brand">${logo(41)}<span>Mude Sua Vida</span></span>
-    <p>Primeiro acesso: use o e-mail da sua compra e crie uma senha.</p>
+    <p>${esc(c.hero)}</p>
   </div>
   <form class="form" id="first-form" novalidate>
     <div id="first-msg"></div>
-    <label for="fe">E-mail da compra</label>
+    <label for="fe">${esc(c.label)}</label>
     <input id="fe" type="email" autocomplete="email" inputmode="email" placeholder="voce@email.com" required>
     <label for="fp">Crie uma senha</label>
     <input id="fp" type="password" autocomplete="new-password" minlength="6" placeholder="Pelo menos 6 letras ou números" required>
-    <button class="btn full" type="submit">Criar senha e entrar</button>
-    <a class="link-btn" href="#/entrar" style="text-align:center">Já tenho senha</a>
+    ${c.nota ? `<p class="lead" style="margin:2px 0 6px">${esc(c.nota)}</p>` : ''}
+    <button class="btn full" type="submit">${esc(c.botao)}</button>
+    <a class="link-btn" href="#/entrar" style="text-align:center">Já tenho conta</a>
   </form>
 </main>`;
-screens['primeiro-acesso'].bind = () => {
+}
+function contaBind(modo) {
+  const c = CONTA[modo];
   const f = document.getElementById('first-form');
   const m = document.getElementById('first-msg');
   f.addEventListener('submit', async (e) => {
     e.preventDefault();
     const email = document.getElementById('fe').value.trim();
     const senha = document.getElementById('fp').value;
-    if (!email || senha.length < 6) { m.innerHTML = '<div class="msg err">Escreva o e-mail da compra e uma senha com pelo menos 6 caracteres.</div>'; return; }
+    if (!email || senha.length < 6) { m.innerHTML = '<div class="msg err">Escreva o seu e-mail e uma senha com pelo menos 6 caracteres.</div>'; return; }
     const b = f.querySelector('[type=submit]'); b.disabled = true; b.textContent = 'Criando…';
-    let er = null;
+    let er = null; let existe = false;
     if (!DEMO) {
       try {
         const r = await fetch(`${CFG.SUPABASE_URL}/functions/v1/acesso/primeiro`, {
@@ -269,13 +291,60 @@ screens['primeiro-acesso'].bind = () => {
           body: JSON.stringify({ email, senha }),
         });
         const j = await r.json().catch(() => ({}));
-        if (!r.ok) er = j.erro || 'Não deu pra criar agora. Tente de novo em instantes.';
+        if (!r.ok) { er = j.erro || 'Não deu pra criar agora. Tente de novo em instantes.'; existe = !!j.existe; }
       } catch { er = 'Sem conexão. Confira a internet e tente de novo.'; }
     }
+    if (existe) {
+      // já tem conta (grátis ou não): tenta entrar com a senha digitada
+      const er2 = await signIn(email, senha);
+      if (!er2) { toast('Você já tinha conta. Entramos com ela.'); location.hash = c.depois; return; }
+      m.innerHTML = `<div class="msg err">${esc(er)}</div><a class="btn ghost full" href="#/entrar" style="margin-bottom:8px">Entrar com a minha senha</a>`;
+      b.disabled = false; b.textContent = c.botao; return;
+    }
     if (!er) er = await signIn(email, senha);
-    if (er) { m.innerHTML = `<div class="msg err">${esc(er)}</div>`; b.disabled = false; b.textContent = 'Criar senha e entrar'; return; }
-    toast('Senha criada. Bem-vinda!');
-    location.hash = '#/';
+    if (er) { m.innerHTML = `<div class="msg err">${esc(er)}</div>`; b.disabled = false; b.textContent = c.botao; return; }
+    toast(c.ok);
+    location.hash = c.depois;
+  });
+}
+screens['primeiro-acesso'] = () => contaScreen('primeiro-acesso');
+screens['primeiro-acesso'].bind = () => contaBind('primeiro-acesso');
+screens.experimente = () => contaScreen('experimente');
+screens.experimente.bind = () => contaBind('experimente');
+
+// ---------------------------------------------------------------- desbloquear (conta grátis)
+function unlockBox() {
+  return `<a class="box" href="#/desbloquear" style="display:flex;gap:12px;align-items:center;text-decoration:none;border-color:var(--accent)">
+    <span style="color:var(--accent)">${I.lock}</span>
+    <span style="flex:1"><b style="color:var(--ink);display:block">Desbloqueie os 9 dias</b>Os 9 áudios e o caderno da noite. R$${esc(CFG.MUDE_PRECO || '27')}, uma vez só.</span>
+    ${I.chev}
+  </a>`;
+}
+screens.desbloquear = () => `${topBar({ back: '#/' })}
+  <main class="screen">
+    <div class="pad" style="padding-top:8px">
+      <span class="eyebrow">Mude Sua Vida</span>
+      <h2 style="margin-top:4px">9 dias para fazer o dinheiro encontrar o caminho até você</h2>
+    </div>
+    <section class="box">
+      <p>O áudio do Dia 1 é seu. Desbloqueando, você recebe:</p>
+      <p>• Os 9 áudios da manhã<br>• O caderno da noite, que guarda tudo o que você escreve<br>• Lembretes de manhã e de noite${gratisViva() ? `<br>• As 3 primeiras práticas do Viva Sua Vida` : ''}</p>
+      <p><b style="color:var(--ink)">R$${esc(CFG.MUDE_PRECO || '27')}, pagamento único.</b> Garantia de 7 dias.</p>
+    </section>
+    <div class="pad" style="padding-top:16px">
+      <a class="btn full" href="${esc(CFG.MUDE_URL)}" target="_blank" rel="noopener">Desbloquear por R$${esc(CFG.MUDE_PRECO || '27')}</a>
+      <div class="msg" style="margin-top:12px">Pague com o mesmo e-mail da sua conta: <b>${esc(user && user.email)}</b>. Assim os 9 dias abrem sozinhos, em até 2 minutos.</div>
+      <button class="btn ghost full" id="ja-paguei" style="margin-top:12px">Já paguei</button>
+      <div id="pg-msg" aria-live="polite"></div>
+    </div>
+  </main>`;
+screens.desbloquear.bind = () => {
+  document.getElementById('ja-paguei').addEventListener('click', async (e) => {
+    const b = e.currentTarget; b.disabled = true; b.textContent = 'Conferindo…';
+    await loadAccess();
+    if (A.mude) { toast('Pronto, os 9 dias estão abertos.'); location.hash = '#/'; return; }
+    b.disabled = false; b.textContent = 'Já paguei';
+    document.getElementById('pg-msg').innerHTML = '<div class="msg err" style="margin-top:12px">Ainda não chegou. Espere 1 ou 2 minutos e toque de novo. Se pagou com outro e-mail, toque em Sair no menu e crie a senha em “Primeiro acesso” com o e-mail da compra.</div>';
   });
 };
 
@@ -319,9 +388,10 @@ screens.inicio = () => {
   <main class="screen">
     <div class="pad">${hello()}<h1 style="margin-top:4px">${all ? 'Você fez os 9 dias.' : 'O que você quer fazer agora?'}</h1></div>
     <div class="choices">
-      <a class="choice ${night ? '' : 'hot'}" href="#/audios">${I.phones}<small>Manhã</small><strong>Áudios</strong><em>Dia ${an} · ouvir</em></a>
-      <a class="choice ${night ? 'hot' : ''}" href="#/caderno/${n}">${I.pen}<small>Noite</small><strong>Caderno</strong><em>Dia ${n} · escrever</em></a>
+      <a class="choice ${night && !locked() ? '' : 'hot'}" href="#/audios">${I.phones}<small>Manhã</small><strong>Áudios</strong><em>Dia ${an} · ${locked() ? 'grátis' : 'ouvir'}</em></a>
+      <a class="choice ${night && !locked() ? 'hot' : ''}" href="${locked() ? '#/desbloquear' : `#/caderno/${n}`}">${I.pen}<small>Noite</small><strong>Caderno</strong><em>${locked() ? 'bloqueado' : `Dia ${n} · escrever`}</em></a>
     </div>
+    ${locked() ? unlockBox() : ''}
     <div class="journey">
       <div class="journey-top"><span>Sua jornada</span><span>${doneCount()} de 9 feitos</span></div>
       <div class="bars" role="img" aria-label="${doneCount()} de 9 dias feitos">${bars()}</div>
@@ -345,14 +415,16 @@ screens.audios = () => {
   const items = C.dias.map((d) => {
     const done = audioDone(d.n);
     const isNow = d.n === now;
+    if (!dayOpen(d.n)) return `<a class="item" href="#/desbloquear"><span class="dot">${I.lock}</span><span class="txt"><small>Dia ${d.n} · bloqueado</small><b>${esc(d.titulo)}</b></span><span class="chev">${I.chev}</span></a>`;
     const dot = done ? `<span class="dot done">${I.check}</span>` : isNow ? `<span class="dot play">${I.playSm}</span>` : '<span class="dot"></span>';
-    const label = `Dia ${d.n}${done ? ' · ouvido' : isNow ? ' · agora' : ''}`;
+    const label = `Dia ${d.n}${done ? ' · ouvido' : isNow ? ' · agora' : locked() ? ' · grátis' : ''}`;
     return `<button class="item ${isNow ? 'now' : ''}" data-day="${d.n}">${dot}<span class="txt"><small>${label}</small><b>${esc(d.titulo)}</b></span><span class="chev">${I.chev}</span></button>`;
   }).join('');
   return `${topBar()}
   <main class="screen">
     <div class="pad"><h2>Áudios da manhã</h2><p class="lead">Os que você já ouviu ficam marcados. Pode ouvir de novo quando quiser.</p></div>
     <div class="list">${items}</div>
+    ${locked() ? unlockBox() : ''}
     <div class="player" id="pl">
       <button class="play" id="pl-btn" aria-label="Tocar">${player.paused ? I.play : I.pause}</button>
       <div class="meta">
@@ -365,10 +437,10 @@ screens.audios = () => {
   </main>`;
 };
 screens.audios.bind = () => {
-  const start = playingDay() || currentAudioDay();
-  if (!playingDay()) loadAudio(start);
+  const start = (dayOpen(playingDay()) && playingDay()) || currentAudioDay();
+  if (playingDay() !== start) { player.pause(); loadAudio(start); }
   updatePlayerUI();
-  document.querySelectorAll('.item').forEach((b) => b.addEventListener('click', () => {
+  document.querySelectorAll('button.item').forEach((b) => b.addEventListener('click', () => {
     const n = +b.dataset.day;
     if (playingDay() !== n) loadAudio(n);
     player.play().catch(() => {});
@@ -435,6 +507,7 @@ function markAudio() {
 }
 
 screens.caderno = (arg) => {
+  if (locked()) return screens.desbloquear();
   const n = Math.min(9, Math.max(1, +arg || currentDay()));
   const d = C.dias[n - 1];
   const nt = note(n);
@@ -484,6 +557,7 @@ screens.caderno = (arg) => {
   </main>`;
 };
 screens.caderno.bind = (arg) => {
+  if (locked()) return screens.desbloquear.bind();
   const n = Math.min(9, Math.max(1, +arg || currentDay()));
   const nt = note(n);
   const saved = document.getElementById('saved');
@@ -519,6 +593,7 @@ screens.caderno.bind = (arg) => {
 // quando as 21 foram feitas uma vez, começa a volta 2, e assim por diante.
 // quem comprou os 9 dias ouve as primeiras práticas sem assinar (CFG.VIVA_GRATIS)
 const gratis = () => (A.mude ? (CFG.VIVA_GRATIS ?? 3) : 0);
+const gratisViva = () => CFG.VIVA_GRATIS ?? 3;
 const canPractice = (n) => A.viva || n <= gratis();
 function practiceList(v, open) {
   return C.viva.semanas.map(([t, sub], w) => {
@@ -547,7 +622,7 @@ function vivaNext() {
 screens.viva = () => (A.viva ? screens.vivaArea() : screens.vivaInfo());
 screens.vivaArea = () => {
   const v = vivaNext();
-  return `${topBar(A.mude ? { back: '#/' } : {})}
+  return `${topBar({ back: '#/' })}
   <main class="screen">
     <div class="pad" style="padding-top:8px">
       <span class="eyebrow">Viva Sua Vida · volta ${v.volta}</span>
@@ -620,7 +695,7 @@ screens.pratica.bind = (arg) => {
   });
 };
 
-screens.vivaInfo = () => `${topBar(!user ? { back: '#/entrar' } : A.mude ? { back: '#/' } : {})}
+screens.vivaInfo = () => `${topBar(!user ? { back: '#/entrar' } : { back: '#/' })}
   <main class="screen">
     <div class="pad" style="padding-top:8px">
       <span class="eyebrow">Viva Sua Vida</span>
@@ -706,11 +781,11 @@ function openMenu() {
   el.innerHTML = `<header class="top"><span class="brand">${logo(26)}<span>Mude Sua Vida</span></span>
     <button class="icon-btn" id="close-menu" aria-label="Fechar menu">${I.close}</button></header>
     <nav aria-label="Menu">
-      ${A.mude ? `${link('#/', 'Início', 'inicio')}
+      ${link('#/', 'Início', 'inicio')}
       ${link('#/audios', 'Áudios da manhã', 'audios')}
-      ${link(`#/caderno/${currentDay()}`, 'Caderno da noite', 'caderno')}` : ''}
+      ${locked() ? link('#/desbloquear', 'Desbloquear os 9 dias', 'desbloquear') : link(`#/caderno/${currentDay()}`, 'Caderno da noite', 'caderno')}
       ${link('#/viva', A.viva ? 'Viva Sua Vida · suas práticas' : 'Viva Sua Vida · 21 práticas', 'viva')}
-      ${A.mude ? link('#/lembretes', 'Lembretes', 'lembretes') : ''}
+      ${link('#/lembretes', 'Lembretes', 'lembretes')}
       ${link('#/contato', 'Fale com a gente', 'contato')}
     </nav>
     <div class="menu-foot"><span>Dúvida ou problema com o acesso? Fale com a gente pelo WhatsApp ou e-mail.</span><button id="sair">Sair</button></div>`;
@@ -740,11 +815,12 @@ function route() {
 }
 function render() {
   let { name, arg } = route();
-  const publicScreens = ['entrar', 'nova-senha', 'primeiro-acesso', 'viva'];
+  const publicScreens = ['entrar', 'nova-senha', 'primeiro-acesso', 'experimente', 'viva'];
   if (!user && !publicScreens.includes(name)) name = 'entrar';
   if (user && (name === 'entrar' || name === 'primeiro-acesso')) name = 'inicio';
+  if (user && name === 'experimente') name = 'audios';
   if (!screens[name] || name === 'vivaArea' || name === 'vivaInfo') name = 'inicio';
-  if (user && !A.mude && ['inicio', 'audios', 'caderno', 'lembretes'].includes(name)) name = 'viva';
+  if (name === 'desbloquear' && !locked()) name = 'inicio';
   document.body.dataset.font = S.font;
   const y = render.last === name + arg ? window.scrollY : 0;
   $app.innerHTML = screens[name](arg);
@@ -754,6 +830,14 @@ function render() {
   render.last = name + arg;
 }
 window.addEventListener('hashchange', render);
+
+// voltou pro app (ex.: depois de pagar): confere de novo o que ela comprou
+document.addEventListener('visibilitychange', async () => {
+  if (document.visibilityState !== 'visible' || !user) return;
+  const antes = JSON.stringify(A);
+  await loadAccess();
+  if (JSON.stringify(A) !== antes) { if (A.mude && route().name === 'desbloquear') location.hash = '#/'; else render(); }
+});
 
 // quando virar a hora (dia ↔ noite), a tela inicial se atualiza
 let lastNight = isNight();

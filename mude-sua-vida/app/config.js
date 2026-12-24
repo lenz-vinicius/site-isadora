@@ -10,7 +10,9 @@ window.MSV_CONFIG = {
   EMAIL: '',               // ex.: contato@seudominio.com.br
 
   // Link de compra / assinatura do Viva Sua Vida (Greenn). Vazio = "em breve".
-  VIVA_URL: 'https://payfast.greenn.com.br/r6eja8s/offer/lTDvZz',
+  MUDE_URL: 'https://payfast.greenn.com.br/auevr7b/offer/saSB6B', // checkout dos 9 dias (desbloquear)
+  MUDE_PRECO: '27',
+  VIVA_URL: 'https://payfast.greenn.com.br/88kz7qs/offer/eLkrrW',
 
   // Arquivos de áudio: audios/dia-01.mp3 ... audios/dia-09.mp3
   AUDIO_PATH: 'audios/dia-{nn}.mp3',
