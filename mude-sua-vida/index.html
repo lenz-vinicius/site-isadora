@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mude Sua Vida · 9 dias para fazer o dinheiro encontrar o caminho até você</title>
-<meta name="claude:search" content="Página de vendas em português do Mude Sua Vida: 9 dias para fazer o dinheiro encontrar o caminho até você. Um áudio de manhã e um caderno à noite, tudo num app no celular, por R$27. Mostra o app por dentro, o que é a trava, a oferta, a garantia de 7 dias e perguntas frequentes. Landing page, sales page.">
+<meta name="claude:search" content="Página de vendas em português do Mude Sua Vida: 9 dias para fazer o dinheiro encontrar o caminho até você. Um áudio de manhã e um caderno à noite, tudo num app no celular, por R$27. Mostra o app por dentro, um player com o áudio do Dia 1 grátis, o que é a trava, a oferta, a garantia de 7 dias e perguntas frequentes. Landing page, sales page.">
 <meta name="description" content="9 dias para fazer o dinheiro encontrar o caminho até você. Um áudio de manhã, o caderno à noite, tudo no celular. R$27, com garantia de 7 dias.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -113,6 +113,24 @@ summary::after{content:"+";font-size:24px;line-height:1;color:var(--cta)}
 details[open] summary::after{content:"–"}
 details p{color:var(--soft);max-width:70ch}
 summary:focus-visible{outline:3px solid var(--matcha);outline-offset:4px;border-radius:6px}
+.ouvir{display:inline-flex;align-items:center;min-height:44px;color:var(--cta);font-weight:600;text-underline-offset:4px}
+#dia-1{background:var(--sand)}
+#dia-1 .wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,4vw,56px);align-items:start}
+.player{display:flex;align-items:center;gap:16px;margin-top:22px;padding:18px;background:var(--card);border:1px solid var(--rule);border-radius:22px;box-shadow:0 20px 40px -28px rgba(80,50,20,.45)}
+.player button{flex:none;width:64px;height:64px;border:0;border-radius:50%;background:var(--cta);color:var(--ctaink);cursor:pointer;display:grid;place-items:center}
+.player button:focus-visible{outline:3px solid var(--cta);outline-offset:3px}
+.player svg{width:30px;height:30px;fill:currentColor}
+.player .i-pause,.player.tocando .i-play{display:none}.player.tocando .i-pause{display:inline}
+.player .faixa{flex:1}
+.player input{display:block;width:100%;height:28px;margin:2px 0 0;accent-color:var(--cta);cursor:pointer}
+.player .tempo{display:flex;justify-content:space-between;font-size:14px;color:var(--soft);font-variant-numeric:tabular-nums}
+.d1-erro{margin-top:12px;font-size:15px}
+.trancado ul{list-style:none;padding:0;margin:16px 0 22px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.trancado li{display:flex;align-items:center;gap:10px;padding:11px 12px;border:1px solid var(--rule);border-radius:14px;color:var(--soft);font-size:15px;line-height:1.3}
+.trancado li.larga{grid-column:1/-1}
+.trancado small{display:block;font-size:13px}
+.trancado svg{flex:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+@media(max-width:760px){#dia-1 .wrap{grid-template-columns:minmax(0,1fr)}}
 #trava{background:light-dark(#edcabd,#4a3029)}
 #trava .lead{color:light-dark(#54402f,#e6d3c6);margin-bottom:18px}
 #trava .lead:last-child{margin-bottom:0}
@@ -157,6 +175,7 @@ footer .refs b{color:var(--ink)}
       <p class="lead">Um mergulho profundo nas suas crenças, objetivos e ambições. Você vai finalmente encontrar aquilo que tem impedido o dinheiro de fluir com naturalidade e facilidade para você. A sua vida mais abundante começa agora.</p>
       <div class="cta-row">
         <a class="btn" href="#oferta">Quero os 9 dias por R$27</a>
+        <a class="ouvir" href="#dia-1">Ouvir o Dia 1 grátis</a>
       </div>
       <p class="under">Valor simbólico, de propósito: é o seu compromisso com você, sem pesar no seu bolso.</p>
       <p class="startline">Comece hoje mesmo. <span>Garantia de 7 dias.</span></p>
@@ -167,6 +186,41 @@ footer .refs b{color:var(--ink)}
     </div>
   </div>
 </header>
+
+<section class="band" id="dia-1">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Dia 1 grátis</span>
+      <h2>Ouve o Dia 1 agora.</h2>
+      <p class="lead">São 4 minutos. Coloca o fone, dá o play e começa a achar a sua trava.</p>
+      <div class="player">
+        <button type="button" id="d1-play" aria-label="Ouvir o Dia 1"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 5.5v13l11-6.5z"/><path class="i-pause" d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg></button>
+        <div class="faixa">
+          <b>Dia 1 · A trava</b>
+          <input type="range" id="d1-barra" min="0" max="250" value="0" step="1" aria-label="Posição do áudio">
+          <span class="tempo"><span id="d1-agora">0:00</span><span id="d1-total">4:10</span></span>
+        </div>
+        <audio id="d1-audio" src="app/audios/dia-01.mp3" preload="none"></audio>
+      </div>
+      <p class="d1-erro" id="d1-erro" role="alert" hidden>O áudio não abriu. Confere a internet e toca no play de novo.</p>
+    </div>
+    <div class="trancado">
+      <h3>O resto você desbloqueia por R$27</h3>
+      <ul>
+        <li class="larga"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span><small>Dia 1, à noite</small>O caderno da trava</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span><small>Dia 2</small>A carta</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span><small>Dia 3</small>Gente rica é…</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span><small>Dia 4</small>As provas</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span><small>Dia 5</small>Receber</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span><small>Dia 6</small>Cada real com um destino</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span><small>Dia 7</small>O caminho até você</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span><small>Dia 8</small>Medo vira empolgação</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span><small>Dia 9</small>A sua frase nova</span></li>
+      </ul>
+      <a class="btn" href="#oferta">Desbloquear os 9 dias</a>
+    </div>
+  </div>
+</section>
 
 <section class="band" id="trava">
   <div class="wrap">
@@ -284,6 +338,22 @@ footer .refs b{color:var(--ink)}
   const video=document.getElementById('app-video');
   if(matchMedia('(prefers-reduced-motion: reduce)').matches){video.autoplay=false;video.pause();video.controls=true;}
 
+  const au=document.getElementById('d1-audio'),pl=au.closest('.player'),bt=document.getElementById('d1-play'),
+    ba=document.getElementById('d1-barra'),ag=document.getElementById('d1-agora'),er=document.getElementById('d1-erro');
+  const mmss=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+  let pos=0;                                   // posição escolhida antes de o áudio carregar
+  const falhou=()=>{er.hidden=false;pl.classList.remove('tocando');};
+  bt.onclick=()=>{
+    if(!au.paused){au.pause();return;}
+    er.hidden=true; if(au.error) au.load();
+    au.play().catch(e=>{if(e.name!=='AbortError') falhou();});
+  };
+  au.onplay=()=>{pl.classList.add('tocando');bt.setAttribute('aria-label','Pausar o Dia 1');};
+  au.onpause=()=>{pl.classList.remove('tocando');bt.setAttribute('aria-label','Ouvir o Dia 1');};
+  au.onerror=falhou;
+  au.onloadedmetadata=()=>{ba.max=Math.floor(au.duration);document.getElementById('d1-total').textContent=mmss(au.duration);if(pos) au.currentTime=pos;};
+  au.ontimeupdate=()=>{ba.value=au.currentTime;ag.textContent=mmss(au.currentTime);};
+  ba.oninput=()=>{pos=Number(ba.value);ag.textContent=mmss(pos);if(au.readyState) au.currentTime=pos;};
 
   const stack=[
     ['9 áudios da manhã','Um por dia, de 3 a 6 minutos, com voz calma. Pode repetir quantas vezes quiser.','',''],
