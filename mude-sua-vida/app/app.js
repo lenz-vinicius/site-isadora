@@ -215,7 +215,7 @@ screens.entrar = () => {
       <input id="pw" name="senha" type="password" autocomplete="current-password" placeholder="••••••••" required>
       <button class="btn full" type="submit">Entrar</button>
       <a class="btn ghost full" href="#/primeiro-acesso" style="margin-top:8px">Primeiro acesso? Criar minha senha</a>
-      <a class="btn warm full" href="#/experimente" style="margin-top:8px">Ainda não comprou? Ouça o Dia 1 grátis</a>
+      <a class="btn warm full" href="#/experimente" style="margin-top:8px">Experimente grátis</a>
       <button class="link-btn" type="button" id="forgot">Esqueci minha senha</button>
       ${DEMO ? '<p class="demo-note">Modo de teste: qualquer e-mail e senha entram, e tudo fica salvo só neste aparelho.</p>' : ''}
     </form>
