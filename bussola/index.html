@@ -194,6 +194,23 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
   .hero .btn{width:100%}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.cena,.dedo,.prog i{transition:none}}
+
+/* Seção do Mapa da Mina (time de agentes), no visual da parte 2 do manual do Mapa */
+.mapa-sec{background:var(--blubg)}
+.mapa-sec .intro{max-width:40em;margin:0 auto}
+.mapa-sec .intro p{font-size:18px;margin:0 0 18px}
+.mapa-sec .intro p:first-of-type{font-size:20px;color:var(--soft)}
+.mapa-sec h3.time{font-family:"Source Serif 4",Georgia,serif;font-style:italic;font-weight:600;font-size:clamp(26px,3vw,34px);color:var(--blu);text-align:center;margin:clamp(48px,6vw,72px) 0 24px;letter-spacing:-.01em}
+.gerente{max-width:980px;margin:0 auto 34px;background:#fff;border:1.5px solid var(--linha);border-left:5px solid #E5432E;border-radius:16px;padding:22px 26px;font-size:17px}
+.gerente b,.esp b{color:#E5432E;font-weight:700}
+.esp-tit{max-width:980px;margin:0 auto 16px;font-size:17px}
+.esp{list-style:none;margin:0 auto;padding:0;max-width:980px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.esp li{background:#fff;border:1.5px solid var(--linha);border-radius:14px;padding:16px 20px;font-size:16px;line-height:1.5}
+.mapa-sec .fecho-mapa{max-width:40em;margin:clamp(40px,5vw,60px) auto 0;text-align:center}
+.mapa-sec .fecho-mapa p{font-size:18px;margin:0 0 14px}
+.mapa-sec .fecho-mapa p.forte{font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:clamp(22px,2.4vw,28px);line-height:1.25;color:var(--ink)}
+.mapa-sec .fecho-mapa .btn{margin-top:18px}
+@media (max-width:760px){.esp{grid-template-columns:minmax(0,1fr)}.gerente{padding:18px 20px}}
 </style>
 <style>
 /* Estética Tomate (escolhida 19/12): títulos vermelho-tomate, selecionados em azul, creme alternado */
@@ -355,6 +372,38 @@ h2{font-size:clamp(32px,3.8vw,48px);line-height:1.15}
     <div class="item"><span class="n">08</span><h3>As outras possibilidades do caminho</h3><p>Pra você conhecer e trocar se o coração pedir.</p></div>
     <div class="item"><span class="n">09</span><h3>"Tinha outro negócio em mente?"</h3><p>Você escolhe o que imaginava e vê quais respostas suas levaram a Bússola pra outro lado.</p></div>
     <div class="item"><span class="n">10</span><h3>Os meus princípios pra você não travar</h3><p>A armadilha da estudante, constância de verdade, IA em tudo e copy pra revisar o que a IA escreve.</p></div>
+  </div>
+</div></section>
+
+<!-- 6b. Mapa da Mina -->
+<section class="band mapa-sec" id="mapa"><div class="wrap">
+  <h2 class="centro">A Bússola te mostra o caminho. O Mapa da Mina <em>caminha com você</em>.</h2>
+  <div class="intro" style="margin-top:30px">
+    <p>Descobrir o seu negócio é o primeiro passo. Depois vem a parte em que a maioria trava: fazer.</p>
+    <p>O Mapa da Mina é um time de agentes de inteligência artificial treinado com as respostas que você deu na Bússola e com as habilidades específicas para fazer as tarefas das 3 fontes de renda que ela escolheu pra você. Eles colocam a mão na massa, você revisa e decide.</p>
+  </div>
+  <h3 class="time">O seu time</h3>
+  <div class="gerente"><b>Gerente da Mina.</b> É com ela que você conversa. Ela sabe o seu tempo de cada semana, escolhe a próxima tarefa, chama o especialista certo, faz as suas 3 fontes andarem juntas e te mostra quanto falta pra cada conquista.</div>
+  <p class="esp-tit"><b>Os especialistas</b> (você recebe só os que as suas fontes usam):</p>
+  <ul class="esp">
+    <li><b>Entrevistadora:</b> te entrevista, uma pergunta por vez, e transforma o que você sabe numa oferta: pra quem vender, qual problema resolver, qual produto criar e por quanto.</li>
+    <li><b>Criadora de produto:</b> monta o seu produto (guia, checklist, modelo, aula) e os complementos que fazem cada compra valer mais.</li>
+    <li><b>Copy:</b> escreve tudo que vende: página de vendas, legendas, a mensagem que chega pra quem comenta, propostas. E te explica o porquê, pra você aprender a revisar.</li>
+    <li><b>Roteirista:</b> escreve os roteiros dos seus vídeos e Stories, de um jeito que cada vídeo sirva a mais de uma fonte de renda.</li>
+    <li><b>Curadora de afiliados:</b> lista o que você já usa, descobre o que tem programa de afiliados e escreve as recomendações.</li>
+    <li><b>Comercial:</b> monta a sua apresentação pras marcas, a lista de marcas, as mensagens, a tabela de preço e as propostas.</li>
+    <li><b>Distribuidora:</b> te guia, passo a passo, a ligar o link automático, agendar os posts e montar a sua reserva de conteúdo.</li>
+    <li><b>Analista:</b> lê os números que você colar e diz, em 3 linhas, o que funcionou e o que fazer na próxima semana.</li>
+    <li><b>Produtora de IA:</b> pra quem não aparece: cenas, imagens e narração feitas com IA.</li>
+    <li><b>Tráfego:</b> pra quem quer anunciar: planeja os anúncios do seu produto pra ele chegar em mais gente, com decisão por número.</li>
+    <li><b>Arquiteta de solução:</b> pra quem presta serviço: desenha e ajuda a montar a solução do cliente (automação, assistente, site).</li>
+    <li><b>Treinadora de venda:</b> ensaia com você a conversa de venda e o jeito de falar o preço, antes do cliente de verdade.</li>
+  </ul>
+  <div class="fecho-mapa">
+    <p class="forte">Você escolhe, revisa, grava e conversa com as pessoas. O resto, o time faz.</p>
+    <p>Você instala uma vez, no ChatGPT ou no Claude, com o passo a passo, e a partir daí é só conversar. Não precisa saber nada de IA.</p>
+    <p>O Mapa é opcional e nasce das suas respostas, por isso a Bússola vem primeiro.</p>
+    <a class="btn grande" href="#oferta" data-checkout>Quero começar pela Bússola</a>
   </div>
 </div></section>
 
