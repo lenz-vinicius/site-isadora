@@ -278,7 +278,7 @@ h2{font-size:clamp(32px,3.8vw,48px);line-height:1.15}
         <div class="prog"><i style="width:45%"></i></div>
         <p class="cont">A sua rotina de verdade</p>
         <p class="perg">E como esse tempo aparece?</p>
-        <div class="ops"><span>Picadinho, ao longo do dia</span><span>Num bloco, à noite</span><span data-alvo>Enquanto as crianças estão na escola</span><span>Varia muito de semana pra semana</span></div>
+        <div class="ops"><span>Picadinho, ao longo do dia</span><span data-alvo>Num bloco, à noite</span><span>Enquanto as crianças estão na escola</span><span>Varia muito de semana pra semana</span></div>
         <div class="cont-btn">Continuar</div>
       </div>
       <div class="cena" data-c="2">
@@ -292,7 +292,7 @@ h2{font-size:clamp(32px,3.8vw,48px);line-height:1.15}
         <div class="calc"><div class="n">21</div><p>formas de ganhar dinheiro<br>cruzadas com as suas respostas</p><div class="prog"><i style="width:0%"></i></div></div>
       </div>
       <div class="cena res on" data-c="4">
-        <div class="rola" id="rola"><img src="res1.jpg" width="585" height="6766" alt=""><img src="res2.jpg" width="585" height="6765" alt=""><img src="res3.jpg" width="585" height="6766" alt=""><img src="res4.jpg" width="585" height="1053" alt=""></div>
+        <div class="rola" id="rola"><img src="res1.jpg" width="585" height="6766" alt=""><img src="res2.jpg" width="585" height="6765" alt=""><img src="res3.jpg" width="585" height="6766" alt=""><img src="res4.jpg" width="585" height="1487" alt=""></div>
       </div>
       <div class="dedo" id="dedo"></div>
     </div>
@@ -509,7 +509,9 @@ document.querySelectorAll("[data-checkout]").forEach(a => { a.href = CHECKOUT_BU
       await esperar(80); barra.style.transition="width 1.6s ease"; barra.style.width="100%"; await esperar(1900);
       mostrar(4); await esperar(700);
       const fim=Math.max(0, rola.offsetHeight - res.clientHeight);
-      rola.style.transition=""; rola.style.transform="translateY(-"+fim+"px)"; await esperar(17500);
+      const r4=rola.querySelector("img:last-child").offsetTop, a1=Math.min(r4,fim);
+      rola.style.transition="transform 14.2s linear"; rola.style.transform="translateY(-"+a1+"px)"; await esperar(14200+2200);
+      rola.style.transition="transform 1.4s ease-in-out"; rola.style.transform="translateY(-"+fim+"px)"; await esperar(1400+3200);
     }
   }
   loop();
