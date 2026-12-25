@@ -79,7 +79,7 @@ nav .ir{display:inline-flex;align-items:center;justify-content:center;text-align
 .calc .prog{max-width:180px;margin:0 auto}
 .dica{font-size:11.5px;color:var(--soft);line-height:1.4;margin:-6px 0 14px}
 .res{inset:86px 0 0;overflow:hidden;background:#fff;z-index:1}
-.rola{padding:0;transition:transform 12.3s linear}.rola img{display:block;width:100%;height:auto}.cena.res{inset:78px 0 0;overflow:hidden}
+.rola{padding:0;transition:transform 14.4s linear}.rola img{display:block;width:100%;height:auto}.cena.res{inset:78px 0 0;overflow:hidden}
 .res .eyebrow{font-size:11.5px;color:var(--soft);margin:4px 0 2px}
 .res .cam{font-size:25px;font-weight:800;letter-spacing:-.035em;line-height:1.05;margin:0 0 14px}
 .res .tese{background:var(--azulbg);border-radius:14px;padding:13px 14px;margin-bottom:18px}
@@ -262,32 +262,37 @@ h2{font-size:clamp(32px,3.8vw,48px);line-height:1.15}
     <p class="nota">Pagamento único. Sem mensalidade. Sem curso de 40 horas.</p>
   </div>
   <div>
-  <div class="fone" aria-label="Um exemplo completo do resultado da Bússola, rolando no celular" role="img">
+  <div class="fone" aria-label="Três perguntas do quiz sendo respondidas e um exemplo completo do resultado da Bússola, rolando no celular" role="img">
     <div class="tela" id="tela">
       <div class="ilha"></div>
       <div class="topo"><span>21:40</span><span>●●● ◼</span></div>
       <div class="app"><i></i>bússola</div>
-      <div class="cena" data-c="0" hidden>
-        <div class="prog"><i style="width:35%"></i></div>
+      <div class="cena" data-c="0">
+        <div class="prog"><i style="width:30%"></i></div>
         <p class="cont">Aparecer ou não aparecer</p>
-        <p class="perg">Se amanhã você tivesse que gravar um vídeo falando pra câmera e postar, você...</p>
-        <p class="dica">Não tem resposta certa. Isso só muda o formato do seu negócio.</p>
-        <div class="ops"><span>Gravava tranquila, já faço ou faria fácil</span><span data-alvo>Ia sentir um frio na barriga, mas topava</span><span>Só se não precisasse mostrar o rosto</span><span>Prefiro mil vezes ficar nos bastidores</span></div>
+        <p class="perg">Mostrar a sua rotina, sua casa e seus filhos na internet:</p>
+        <div class="ops"><span>Tranquilo, com os meus limites</span><span data-alvo>Eu apareço, mas casa e filhos ficam de fora</span><span>Quero zero exposição pessoal</span></div>
         <div class="cont-btn">Continuar</div>
       </div>
-      <div class="cena" data-c="1" hidden>
-        <div class="prog"><i style="width:60%"></i></div>
-        <p class="cont">A sua rotina</p>
-        <p class="perg">Quanto tempo por semana dá pra dedicar de verdade?</p>
-        <p class="dica">Conta só o tempo que existe, não o que você queria ter.</p>
-        <div class="ops"><span>Até 5 horas</span><span data-alvo>De 5 a 10 horas</span><span>De 10 a 20 horas</span><span>Mais de 20 horas</span></div>
+      <div class="cena" data-c="1">
+        <div class="prog"><i style="width:45%"></i></div>
+        <p class="cont">A sua rotina de verdade</p>
+        <p class="perg">E como esse tempo aparece?</p>
+        <div class="ops"><span>Picadinho, ao longo do dia</span><span>Num bloco, à noite</span><span data-alvo>Enquanto as crianças estão na escola</span><span>Varia muito de semana pra semana</span></div>
         <div class="cont-btn">Continuar</div>
       </div>
-      <div class="cena" data-c="2" hidden>
+      <div class="cena" data-c="2">
+        <div class="prog"><i style="width:52%"></i></div>
+        <p class="cont">A sua rotina de verdade</p>
+        <p class="perg">Se você precisar de um tempo livre, tem alguém que assume as crianças?</p>
+        <div class="ops"><span>Sim, a qualquer momento (companheiro ou companheira, família, babá)</span><span data-alvo>Em alguns horários combinados</span><span>Não, praticamente sou eu o tempo todo</span></div>
+        <div class="cont-btn">Continuar</div>
+      </div>
+      <div class="cena" data-c="3">
         <div class="calc"><div class="n">21</div><p>formas de ganhar dinheiro<br>cruzadas com as suas respostas</p><div class="prog"><i style="width:0%"></i></div></div>
       </div>
-      <div class="cena res on" data-c="3">
-        <div class="rola" id="rola"><img src="res1.jpg" width="585" height="6099" alt=""><img src="res2.jpg" width="585" height="6099" alt=""><img src="res3.jpg" width="585" height="6098" alt=""></div>
+      <div class="cena res on" data-c="4">
+        <div class="rola" id="rola"><img src="res1.jpg" width="585" height="6766" alt=""><img src="res2.jpg" width="585" height="6765" alt=""><img src="res3.jpg" width="585" height="6766" alt=""><img src="res4.jpg" width="585" height="1053" alt=""></div>
       </div>
       <div class="dedo" id="dedo"></div>
     </div>
@@ -494,14 +499,17 @@ document.querySelectorAll("[data-checkout]").forEach(a => { a.href = CHECKOUT_BU
     const b=c.querySelector(".cont-btn"); b.classList.add("ativo"); await esperar(500); await tocar(b); await esperar(250);
   }
   async function loop(){
-    const rola=document.getElementById("rola"); dedo.style.display="none";
+    const rola=document.getElementById("rola"), res=cenas[4], barra=cenas[3].querySelector(".prog i");
     await Promise.all([...rola.querySelectorAll("img")].map(i=>i.complete?1:new Promise(r=>{i.onload=i.onerror=r})));
     for(;;){
-      rola.style.transition="none"; rola.style.transform="translateY(0)"; await esperar(600);
-      const fim=Math.max(0, rola.offsetHeight - cenas[3].clientHeight);
-      rola.style.transition=""; rola.style.transform="translateY(-"+fim+"px)"; await esperar(13000);
-      cenas[3].classList.remove("on"); await esperar(400);
-      rola.style.transition="none"; rola.style.transform="translateY(0)"; cenas[3].classList.add("on");
+      limpar(); setTimeout(()=>{ rola.style.transition="none"; rola.style.transform="translateY(0)"; }, 600);
+      dedo.style.display=""; dedo.style.left="70%"; dedo.style.top="110%";
+      for(let i=0;i<3;i++) await pergunta(i);
+      dedo.style.display="none"; barra.style.transition="none"; barra.style.width="0%"; mostrar(3);
+      await esperar(80); barra.style.transition="width 1.6s ease"; barra.style.width="100%"; await esperar(1900);
+      mostrar(4); await esperar(700);
+      const fim=Math.max(0, rola.offsetHeight - res.clientHeight);
+      rola.style.transition=""; rola.style.transform="translateY(-"+fim+"px)"; await esperar(17500);
     }
   }
   loop();
