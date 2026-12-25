@@ -244,6 +244,16 @@ nav .marca i{background:#E5432E}nav .ir{background:#E5432E}
 h2{font-size:clamp(32px,3.8vw,48px);line-height:1.15}
 .fim h2{font-size:clamp(32px,4.6vw,56px)}
 </style>
+<!-- Pixel da Meta, só da Bússola. A compra (Purchase) é enviada pela Greenn, não por esta página. -->
+<script>
+const PIXEL_META = "";
+if (PIXEL_META) {
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', PIXEL_META);
+  fbq('track', 'PageView');
+  fbq('track', 'ViewContent', {content_name: 'Bússola', content_ids: ['hhpe2jg'], content_type: 'product', value: 27, currency: 'BRL'});
+}
+</script>
 </head>
 <body>
 
@@ -478,7 +488,10 @@ h2{font-size:clamp(32px,3.8vw,48px);line-height:1.15}
 <script>
 // Link do checkout da Greenn (oferta "Bússola", R$ 27). Conferir em Produtos > Links antes de publicar.
 const CHECKOUT_BUSSOLA = "https://payfast.greenn.com.br/hhpe2jg/offer/aidk6c";
-document.querySelectorAll("[data-checkout]").forEach(a => { a.href = CHECKOUT_BUSSOLA; });
+// Leva pro checkout as marcas do anúncio (utm e fbclid), pra Greenn registrar de onde veio a venda.
+const origem = new URLSearchParams(location.search), checkout = new URL(CHECKOUT_BUSSOLA);
+origem.forEach((v, k) => { if (/^(utm_\w+|fbclid|src|sck)$/.test(k)) checkout.searchParams.set(k, v); });
+document.querySelectorAll("[data-checkout]").forEach(a => { a.href = checkout.href; });
 
 /* celular do topo: o quiz sendo respondido, em loop */
 (function(){
