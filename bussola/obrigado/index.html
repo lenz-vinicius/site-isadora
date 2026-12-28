@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Sua Bússola está paga · Isadora Diogo Lenz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,600;1,8..60,600&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1B1B1B;--tomate:#E5432E;--tomate2:#C9321F;--azul:#3F63A8;--azulbg:#E6ECF7;--creme:#FBF5E9}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:18px/1.55 "Hanken Grotesk",Helvetica,Arial,sans-serif}
+h1{margin:0 0 16px;font:600 clamp(36px,6vw,58px)/1.06 "Source Serif 4",Georgia,serif;letter-spacing:-.02em;color:var(--tomate);text-wrap:balance}
+em{color:var(--azul)}
+p{margin:0 0 16px}
+.pago{background:var(--creme);padding:14px 24px;text-align:center;font-weight:600;font-size:16px}
+main{max-width:1040px;margin:0 auto;padding:clamp(28px,5vw,64px) 24px 64px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(28px,5vw,64px);align-items:center}
+.garantia{color:var(--azul);font-weight:700}
+.foto{display:block;width:100%;height:auto;border-radius:24px}
+.oferta{background:var(--azulbg);border-radius:20px;padding:24px;margin-top:24px}
+.preco{font-size:19px;margin-bottom:6px}.preco s{color:#5c5c5c}.preco b{font:600 46px/1 "Source Serif 4",Georgia,serif;color:var(--tomate);margin-left:8px}
+.btn{display:flex;align-items:center;justify-content:center;min-height:62px;padding:12px 24px;border-radius:999px;background:var(--tomate);color:#fff;font-weight:700;font-size:19px;text-align:center;text-decoration:none}
+.btn:hover{background:var(--tomate2)}
+.senha{display:block;padding:14px 0 0;text-align:center;color:var(--ink);font-size:17px}
+:focus-visible{outline:3px solid var(--azul);outline-offset:3px}
+@media(max-width:760px){main{grid-template-columns:minmax(0,1fr)}.foto{order:2}}
+</style>
+</head>
+<body>
+<div class="pago">Sua Bússola está paga. O acesso já foi pro seu e-mail.</div>
+<main>
+  <div>
+    <h1>Você quer só a resposta, ou quer <em>fazer acontecer?</em></h1>
+    <p class="garantia">7 dias de garantia: não gostou, devolvo o seu dinheiro.</p>
+    <p>Eu já deixei, várias vezes, as dúvidas me paralisarem. A Bússola te dá a direção. Só que depois vem a parte em que a maioria trava: fazer.</p>
+    <p>O Mapa da Mina é o time de IA que faz com você. Todo dia você pergunta qual é a sua tarefa, ele escreve e monta, você revisa. Cabe no tempo que você tem.</p>
+    <div class="oferta">
+      <p class="preco"><s>R$ 197</s><b>R$ 147</b></p>
+      <p><strong>É a última vez que ele aparece por esse valor.</strong> Dentro da Bússola, custa R$ 197.</p>
+      <a class="btn" id="mapa" href="https://payfast.greenn.com.br/8t5tb9z/offer/j8e0o0">Eu quero fazer acontecer</a>
+      <a class="senha" id="senha" href="https://bussola-quiz.isadora-diogo.workers.dev/criar/">Agora não, ou já levei o Mapa. Quero criar a minha senha</a>
+    </div>
+  </div>
+  <img class="foto" src="isa.jpg" width="720" height="720" alt="Isadora Diogo Lenz">
+</main>
+<script>
+// A Greenn traz os dados da compra no endereço. "Criar senha" recebe tudo (o e-mail já entra preenchido);
+// o checkout do Mapa recebe só as marcas do anúncio. Sem pixel aqui: a compra é avisada à Meta pela Greenn.
+const veio = new URLSearchParams(location.search);
+const senha = document.getElementById("senha"), mapa = document.getElementById("mapa");
+senha.href += location.search;
+const checkout = new URL(mapa.href);
+veio.forEach((v, k) => { if (/^(utm_\w+|fbclid|src|sck)$/.test(k)) checkout.searchParams.set(k, v); });
+mapa.href = checkout.href;
+</script>
+</body>
+</html>
