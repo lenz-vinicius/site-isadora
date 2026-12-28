@@ -487,7 +487,8 @@ if (PIXEL_META) {
 
 <script>
 // Link do checkout da Greenn (oferta "Bússola", R$ 27). Conferir em Produtos > Links antes de publicar.
-const CHECKOUT_BUSSOLA = "https://payfast.greenn.com.br/hhpe2jg/offer/aidk6c";
+// Checkout com o tema da Bússola e o order bump do Mapa por R$ 147. Pra voltar ao antigo: apagar do "?" até o fim do link.
+const CHECKOUT_BUSSOLA = "https://payfast.greenn.com.br/hhpe2jg/offer/aidk6c?ch_id=146995&b_id_1=8t5tb9z&b_offer_1=j8e0o0";
 // Leva pro checkout as marcas do anúncio (utm e fbclid), pra Greenn registrar de onde veio a venda.
 const origem = new URLSearchParams(location.search), checkout = new URL(CHECKOUT_BUSSOLA);
 origem.forEach((v, k) => { if (/^(utm_\w+|fbclid|src|sck)$/.test(k)) checkout.searchParams.set(k, v); });
