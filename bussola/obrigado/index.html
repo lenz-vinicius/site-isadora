@@ -47,13 +47,21 @@ main{max-width:1040px;margin:0 auto;padding:clamp(28px,5vw,64px) 24px 64px;displ
 </main>
 <script>
 // A Greenn traz os dados da compra no endereço. "Criar senha" recebe tudo (o e-mail já entra preenchido);
-// o checkout do Mapa recebe só as marcas do anúncio. Sem pixel aqui: a compra é avisada à Meta pela Greenn.
+// o checkout do Mapa recebe só as marcas do anúncio. A compra é avisada à Meta pela Greenn, não por esta página.
 const veio = new URLSearchParams(location.search);
 const senha = document.getElementById("senha"), mapa = document.getElementById("mapa");
 senha.href += location.search;
 const checkout = new URL(mapa.href);
 veio.forEach((v, k) => { if (/^(utm_\w+|fbclid|src|sck)$/.test(k)) checkout.searchParams.set(k, v); });
 mapa.href = checkout.href;
+
+// Pixel da Meta: só avisa que a página foi vista (público "Visitou obrigado").
+// O endereço chega com o e-mail da compradora, então ele é limpo ANTES de o pixel carregar.
+history.replaceState(null, "", location.pathname);
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('set', 'autoConfig', false, '2965018470544969'); // sem leitura automática de botões e campos
+fbq('init', '2965018470544969'); // "Bússola - Isadora Diogo"
+fbq('track', 'PageView');
 </script>
 </body>
 </html>
