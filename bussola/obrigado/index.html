@@ -33,6 +33,14 @@ main{max-width:1120px;margin:0 auto;padding:20px 24px 40px;display:grid;grid-tem
 .total{margin:34px 0 0;text-align:center;text-wrap:balance;font-size:12px;line-height:1.45;color:#6f665f}
 .btn{display:block;padding:19px 22px;background:var(--tinta);color:#fff;font-weight:600;font-size:18px;line-height:1.25;text-align:center;text-decoration:none;transition:background .15s}
 .btn:hover{background:#3a2f29}
+h2{margin:30px 0 6px;font-weight:700;font-size:23px;line-height:1.2;letter-spacing:-.035em;text-wrap:balance}
+.passos{list-style:none;counter-reset:p;margin:0 0 24px;padding:0}.passos li{counter-increment:p;position:relative;padding:14px 0 14px 40px;border-bottom:1px solid var(--fio)}.passos li::before{content:counter(p);position:absolute;left:0;top:9px;font:italic 400 30px/1.1 Playfair,Georgia,serif}
+.exemplo{margin:34px 0 30px;padding:20px 16px 18px;background:var(--cartao);filter:drop-shadow(0 1px 1px rgba(35,20,10,.3)) drop-shadow(0 6px 9px rgba(35,20,10,.12));font-size:15.5px;line-height:1.42}
+.exemplo p{margin:0}.exemplo .selo{margin-bottom:18px;font-size:14px;line-height:1.4;color:var(--suave)}.selo b{display:inline-block;margin-right:6px;padding:3px 9px;background:var(--verde);color:#fff;transform:rotate(-1.5deg)}
+.exemplo .ela{width:fit-content;max-width:82%;margin:0 0 14px auto;padding:10px 14px;background:var(--tinta);color:#fff;border-radius:16px 16px 3px 16px}
+.time{display:grid;grid-template-columns:38px 1fr;gap:10px;margin-bottom:14px}.time:last-child{margin-bottom:0}.time img{width:38px;height:38px;object-fit:cover;object-position:50% 0;border-radius:50%;background:#efe9df}
+.time>p,.entrega{padding:10px 14px;background:#f3eee5;border-radius:3px 16px 16px 16px}.time b{display:block;font-size:14px}
+.entrega p{margin:10px 0!important;padding-left:12px;border-left:2px solid var(--azul)}.entrega .titulo{font-weight:700}
 .zap{margin:22px 0 0;text-align:center;font-size:15px}.zap a{color:inherit}
 .senha{display:block;padding:18px 0 2px;text-align:center;text-wrap:balance;color:var(--tinta);font-size:16px;line-height:1.4;text-decoration:underline;text-decoration-color:var(--azul);text-decoration-thickness:2px;text-underline-offset:4px}
 :focus-visible{outline:3px solid var(--azul);outline-offset:3px}
@@ -47,7 +55,7 @@ main{max-width:1120px;margin:0 auto;padding:20px 24px 40px;display:grid;grid-tem
 <main>
   <!-- Primeira tela do celular: o que ela ganha, a parcela, quanto custa depois e o botão. A explicação vem embaixo. -->
   <div class="abre">
-    <h1>Você quer <b>só a resposta,</b> ou quer <em>fazer acontecer?</em></h1>
+    <h1>A resposta <b>já é sua.</b> Agora é <em>fazer acontecer.</em></h1>
     <div class="oferta">
       <img class="capinha" src="capa.webp" width="1200" height="1600" alt="Capa do Meu Time de IA, com os 13 agentes">
       <p class="nome">Meu Time de IA</p>
@@ -62,7 +70,24 @@ main{max-width:1120px;margin:0 auto;padding:20px 24px 40px;display:grid;grid-tem
   <img class="foto" src="capa.webp" width="1200" height="1600" alt="Capa do Meu Time de IA, com os 13 agentes">
   <div class="resto">
     <p>Eu já deixei, várias vezes, as dúvidas me paralisarem. A Bússola te dá a direção. Só que depois vem a parte em que a maioria trava: fazer.</p>
-    <p>Com o Meu Time de IA, você não faz sozinha. Todo dia você pergunta qual é a sua tarefa, ele escreve e monta, você revisa. Cabe no tempo que você tem.</p>
+    <h2>Com o Meu Time de IA, funciona assim:</h2>
+    <ol class="passos">
+      <li><b>Você faz a Bússola.</b> O seu time nasce das suas respostas. Não precisa saber agora qual é o seu negócio.</li>
+      <li><b>Instala uma vez.</b> Pelo computador, com passo a passo, no ChatGPT ou no Claude. Pra uso intenso, conte com o plano pago da IA, à parte.</li>
+      <li><b>Todo dia, pergunta qual é a sua tarefa.</b> O time adianta o que dá trabalho, e você decide o que vai pro ar.</li>
+    </ol>
+    <!-- Exemplo inventado, montado com as instruções reais da Gerente e da Roteirista. Marina é a mesma mãe do exemplo da página de vendas. A palavra "Exemplo" não pode sair. -->
+    <section class="exemplo" aria-label="Exemplo de uma tarefa do Meu Time de IA">
+      <p class="selo"><b>Exemplo</b> Marina é uma fisioterapeuta e mãe inventada, pra você ver como o time trabalha.</p>
+      <p class="ela">Qual é a minha tarefa de hoje?</p>
+      <div class="time"><img src="../marca/agente-gerente.webp" width="400" height="430" alt="" loading="lazy"><p><b>Gerente</b>Oi, Marina! Hoje é aprovar o roteiro do seu próximo vídeo. Leva uns 10 minutos, dá pra fazer depois que as crianças dormirem.</p></div>
+      <div class="time"><img src="../marca/agente-roteirista.webp" width="400" height="430" alt="" loading="lazy"><p><b>Roteirista</b>Me conta: que erro você cometia na primeira avaliação de uma paciente?</p></div>
+      <p class="ela">Eu já saía examinando. Hoje eu começo perguntando o que fez ela marcar a consulta.</p>
+      <div class="time"><img src="../marca/agente-roteirista.webp" width="400" height="430" alt="" loading="lazy"><div class="entrega"><b>Roteirista</b>Pronto, é só ler e gravar:
+        <p class="titulo">Na tela: “O erro da minha primeira avaliação”</p>
+        <p>“Examinar antes de perguntar. Esse era o meu erro. Eu já saía examinando, e a paciente nem tinha me contado por que estava ali. Hoje eu começo com uma pergunta: o que te fez marcar essa consulta? Se você também atende, comenta AVALIAÇÃO.”</p>
+        Quer mudar alguma palavra pro seu jeito?</div></div>
+    </section>
     <p><b>7 dias de garantia:</b> não gostou, devolvo o seu dinheiro.</p>
     <a class="btn" data-time href="https://payfast.greenn.com.br/8t5tb9z/offer/j8e0o0?ch_id=147042">Eu quero fazer acontecer</a>
     <a class="senha" data-senha href="https://bussola-quiz.isadora-diogo.workers.dev/criar/">Quero só criar a minha senha</a>
