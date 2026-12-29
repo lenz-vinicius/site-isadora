@@ -14,60 +14,66 @@
 :root{--papel:#fcfbf8;--cartao:#fffefb;--tinta:#1b1512;--suave:#5b524c;--verde:#3C7358;--azul:#2B4C9B;--fio:rgba(27,21,18,.15)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--papel) url(papel.webp) 0 0/350px;color:var(--tinta);font:400 17px/1.52 "Inter Tight",Helvetica,Arial,sans-serif;letter-spacing:-.008em;-webkit-font-smoothing:antialiased;overflow-x:clip}
-h1{margin:0 0 22px;font-weight:400;font-size:clamp(39px,10.9vw,50px);letter-spacing:-.045em;line-height:1.06;text-wrap:balance}
+h1{margin:0 0 16px;font-weight:400;font-size:clamp(32px,9vw,50px);letter-spacing:-.045em;line-height:1.06;text-wrap:balance}
 h1 b{font-weight:700;letter-spacing:-.05em}
 h1 em{font-family:Playfair,"Playfair Display",Georgia,serif;font-style:italic;font-stretch:87.5%;font-variation-settings:"opsz" 120;letter-spacing:-.03em;font-size:1.2em;line-height:.9}
 p{margin:0 0 17px}
-.pago{padding:14px 24px;text-align:center;text-wrap:balance;font-weight:600;font-size:16px;border-bottom:1px solid var(--fio)}
+.pago{padding:9px 24px;text-align:center;text-wrap:balance;font-weight:600;font-size:16px;border-bottom:1px solid var(--fio)}
 .pago::before{content:"";display:inline-block;width:.42em;height:.8em;margin:0 .6em .05em 0;border:solid var(--verde);border-width:0 .17em .17em 0;transform:rotate(42deg)}
-main{max-width:1120px;margin:0 auto;padding:30px 28px 64px;display:grid;grid-template-columns:minmax(0,1fr)}
+main{max-width:1120px;margin:0 auto;padding:20px 24px 40px;display:grid;grid-template-columns:minmax(0,1fr)}
 @media(max-width:520px){.q{display:block}}
-.garantia{font-weight:700}
-.foto{display:block;width:min(270px,76%);height:auto;margin:6px auto 30px;transform:rotate(-1.6deg);filter:drop-shadow(0 .6px .6px rgba(35,20,10,.45)) drop-shadow(0 5px 7px rgba(35,20,10,.2))}
-.oferta{background:var(--cartao);padding:24px 22px;margin-top:26px;filter:drop-shadow(0 1px 1px rgba(35,20,10,.3)) drop-shadow(0 6px 9px rgba(35,20,10,.12))}
+.foto{display:block;width:min(270px,76%);height:auto;margin:44px auto 34px;transform:rotate(-1.6deg);filter:drop-shadow(0 .6px .6px rgba(35,20,10,.45)) drop-shadow(0 5px 7px rgba(35,20,10,.2))}
+.oferta{background:var(--cartao);padding:18px 20px 14px;filter:drop-shadow(0 1px 1px rgba(35,20,10,.3)) drop-shadow(0 6px 9px rgba(35,20,10,.12))}
 .nome{margin:0 0 6px;font-weight:700;font-size:21px;letter-spacing:-.03em}
-.preco{margin-bottom:6px;font-size:23px;letter-spacing:-.03em;line-height:1.1}.preco s{display:block;margin-bottom:5px;font-size:16px;letter-spacing:0;color:var(--suave)}.preco b{font-weight:700;font-size:54px;line-height:1;letter-spacing:-.045em;white-space:nowrap}
-.total{margin-bottom:16px;font-size:14px;line-height:1.4;color:#6f665f}
+.ganha{margin:0 0 12px;font-size:16px;line-height:1.38}
+.preco{margin-bottom:5px;font-size:23px;letter-spacing:-.03em;line-height:1}.preco b{font-weight:700;font-size:54px;line-height:1;letter-spacing:-.045em;white-space:nowrap}
+.depois{margin-bottom:13px;font-weight:700}
+.garantia{margin:10px 0 0;text-align:center;font-size:15px}
+.total{margin:34px 0 0;text-align:center;text-wrap:balance;font-size:12px;line-height:1.45;color:#6f665f}
 .btn{display:block;padding:19px 22px;background:var(--tinta);color:#fff;font-weight:600;font-size:18px;line-height:1.25;text-align:center;text-decoration:none;transition:background .15s}
 .btn:hover{background:#3a2f29}
 .zap{margin:22px 0 0;text-align:center;font-size:15px}.zap a{color:inherit}
 .senha{display:block;padding:18px 0 2px;text-align:center;text-wrap:balance;color:var(--tinta);font-size:16px;line-height:1.4;text-decoration:underline;text-decoration-color:var(--azul);text-decoration-thickness:2px;text-underline-offset:4px}
 :focus-visible{outline:3px solid var(--azul);outline-offset:3px}
-@media(min-width:861px){main{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:72px;padding-top:60px;grid-template-rows:auto 1fr}.foto{grid-column:2;grid-row:1/3;align-self:center;justify-self:center;width:430px;max-width:100%;margin:0}.abre,.resto{grid-column:1}}
+@media(min-width:861px){main{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:72px;padding-top:44px}.oferta{padding:26px 28px 20px}.foto{grid-column:2;grid-row:1/3;align-self:start;justify-self:center;width:430px;max-width:100%;margin:0}.abre,.resto{grid-column:1}.resto{margin-top:44px}}
 </style>
 </head>
 <body>
 <div class="pago">Sua Bússola está paga. <span class="q">O acesso já foi pro seu e-mail.</span></div>
 <main>
+  <!-- Primeira tela do celular: o que ela ganha, a parcela, quanto custa depois e o botão. A explicação vem embaixo. -->
   <div class="abre">
     <h1>Você quer <b>só a resposta,</b> ou quer <em>fazer acontecer?</em></h1>
+    <div class="oferta">
+      <p class="nome">Meu Time de IA</p>
+      <p class="ganha">13 agentes de IA que já chegam sabendo da sua rotina. Eles escrevem e montam, você revisa.</p>
+      <p class="preco">12x de <b>R$ 15,11</b></p>
+      <p class="depois">Depois daqui, ele custa R$ 197.</p>
+      <a class="btn" data-time href="https://payfast.greenn.com.br/8t5tb9z/offer/j8e0o0?ch_id=147042">Eu quero fazer acontecer</a>
+      <p class="garantia">7 dias de garantia</p>
+    </div>
+    <a class="senha" data-senha href="https://bussola-quiz.isadora-diogo.workers.dev/criar/">Agora não, ou já comprei o Meu Time de IA. Quero criar a minha senha</a>
   </div>
   <img class="foto" src="capa.webp" width="1200" height="1600" alt="Capa do Meu Time de IA, com os 13 agentes">
   <div class="resto">
-    <p class="garantia">7 dias de garantia: não gostou, devolvo o seu dinheiro.</p>
     <p>Eu já deixei, várias vezes, as dúvidas me paralisarem. A Bússola te dá a direção. Só que depois vem a parte em que a maioria trava: fazer.</p>
     <p>Com o Meu Time de IA, você não faz sozinha. Todo dia você pergunta qual é a sua tarefa, ele escreve e monta, você revisa. Cabe no tempo que você tem.</p>
-    <div class="oferta">
-      <p class="nome">Meu Time de IA</p>
-      <!-- Parcela conferida em venda real na Greenn (R$ 147 em 12x = R$ 181,37). O total à vista e o parcelado ficam escritos por causa do Decreto 5.903/2006. Se o preço mudar, refazer as contas. -->
-      <p class="preco"><s>12x de R$ 20,25</s>12x de <b>R$ 15,11</b></p>
-      <p class="total">Total em 12x: R$ 181,37, com juros de 3,39% ao mês. À vista: R$ 147.</p>
-      <p><strong>É a última vez que ele aparece por esse valor.</strong> Dentro da Bússola, custa R$ 197.</p>
-      <a class="btn" id="mapa" href="https://payfast.greenn.com.br/8t5tb9z/offer/j8e0o0?ch_id=147042">Eu quero fazer acontecer</a>
-      <a class="senha" id="senha" href="https://bussola-quiz.isadora-diogo.workers.dev/criar/">Agora não, ou já comprei o Meu Time de IA. Quero criar a minha senha</a>
-    </div>
+    <p><b>7 dias de garantia:</b> não gostou, devolvo o seu dinheiro.</p>
+    <a class="btn" data-time href="https://payfast.greenn.com.br/8t5tb9z/offer/j8e0o0?ch_id=147042">Eu quero fazer acontecer</a>
+    <a class="senha" data-senha href="https://bussola-quiz.isadora-diogo.workers.dev/criar/">Quero só criar a minha senha</a>
     <p class="zap"><a href="https://wa.me/552731900696">WhatsApp: (27) 3190-0696</a></p>
+    <!-- Conferido em venda real na Greenn (R$ 147 em 12x = R$ 181,37). O Decreto 5.903/2006 pede o total à vista, o parcelado e os juros na página: pode ficar pequeno, não pode sair. Se o preço mudar, refazer as contas. -->
+    <p class="total">Meu Time de IA: R$ 147 à vista ou 12x de R$ 15,11 no cartão, total de R$ 181,37, com juros de 3,39% ao mês.</p>
   </div>
 </main>
 <script>
 // A Greenn traz os dados da compra no endereço. "Criar senha" recebe tudo (o e-mail já entra preenchido);
 // o checkout do Mapa recebe só as marcas do anúncio. A compra é avisada à Meta pela Greenn, não por esta página.
 const veio = new URLSearchParams(location.search);
-const senha = document.getElementById("senha"), mapa = document.getElementById("mapa");
-senha.href += location.search;
-const checkout = new URL(mapa.href);
+document.querySelectorAll("[data-senha]").forEach(a => { a.href += location.search; });
+const botoes = document.querySelectorAll("[data-time]"), checkout = new URL(botoes[0].href);
 veio.forEach((v, k) => { if (/^(utm_\w+|fbclid|src|sck)$/.test(k)) checkout.searchParams.set(k, v); });
-mapa.href = checkout.href;
+botoes.forEach(a => { a.href = checkout.href; });
 
 // Pixel da Meta: só avisa que a página foi vista (público "Visitou obrigado").
 // O endereço chega com o e-mail da compradora, então ele é limpo ANTES de o pixel carregar.
