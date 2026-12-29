@@ -164,6 +164,7 @@ header,.fim{overflow-x:clip}
 .preco .v small{font-size:.32em;font-weight:400;letter-spacing:-.03em;vertical-align:1.35em;margin-right:7px}
 .preco .u{margin:8px 0 0;font-size:23px;transform-origin:50% 50%}
 .garantia{text-align:center;font-size:15px;margin:14px 0 0}
+.fala{margin:0 0 34px;padding:24px 22px}.fala p{margin:0;font-size:21px;line-height:1.35;letter-spacing:-.02em}.fala small{display:block;margin-top:14px;font-size:15px;color:var(--suave)}
 
 /* 9. perguntas */
 details{border-bottom:1px solid var(--fio)}
@@ -295,7 +296,7 @@ if (PIXEL_META) {
     </ul>
     <p class="adivinhei letra-isa">Adivinhei?</p>
     <p>Nós, mulheres que amamos uma chuva de money money, não deixamos de querer isso só porque viramos mães. E a gente valoriza demais a infância dos nossos filhos pra aceitar um trabalho que nos impeça de viver ela.</p>
-    <a class="btn" href="#oferta" data-checkout>Quero a terceira opção</a>
+    <a class="btn" href="#caixa">Quero a terceira opção</a>
   </div>
 </div></section>
 
@@ -306,7 +307,7 @@ if (PIXEL_META) {
     <p>Você sabe que o digital é o caminho. Mas qual? Conteúdo, afiliado, infoproduto, serviço, canal dark? Tem um milhão de gurus falando de um milhão de coisas, e você não tem tempo pra testar todas.</p>
     <p>Com 45 minutos de soneca, duas horas depois que as crianças dormem ou quatro horas enquanto estão na escola, você não pode gastar o seu tempo no caminho errado. Muito menos escolher algo que não combina com você e largar no meio.</p>
     <p class="fecho letra-isa">Direção é exatamente o que a Bússola entrega.</p>
-    <a class="btn" href="#oferta" data-checkout>Me mostra o meu caminho</a>
+    <a class="btn" href="#caixa">Me mostra o meu caminho</a>
   </div>
 </div></section>
 
@@ -405,7 +406,7 @@ if (PIXEL_META) {
     <p class="forte">Eles fazem o trabalho pesado para que você gaste o seu precioso tempo só com o que realmente importa.</p>
     <p>Você instala uma vez, no ChatGPT ou no Claude, com o passo a passo, e a partir daí é só conversar. <span class="letra-isa">Não precisa saber nada de IA.</span></p>
     <p><b>O Meu Time de IA é opcional</b> e vendido à parte. Ele nasce das suas respostas, por isso a Bússola vem primeiro.</p>
-    <a class="btn grande" href="#oferta" data-checkout>Quero começar pela Bússola</a>
+    <a class="btn grande" href="#caixa">Quero começar pela Bússola</a>
   </div>
   </div>
 </div></section>
@@ -430,10 +431,14 @@ if (PIXEL_META) {
   </div>
 </div></section>
 
+<!-- Fala de cliente: só tirar do comentário com a frase exata dela e a autorização por escrito. Sem nome completo nem telefone. Entra dentro de .oferta, logo antes de .caixa.
+<figure class="fala cartao"><p>"FRASE EXATA DA CLIENTE"</p><small>Cliente da Bússola, mãe de X</small></figure>
+-->
+
 <!-- 8. oferta -->
 <section class="band cinza" id="oferta"><div class="wrap oferta">
   <div><h2><b>A sua</b> <em>Bússola</em></h2><img class="paginas" src="marca/paginas.webp" width="880" height="1400" alt="" loading="lazy"></div>
-  <div class="caixa cartao">
+  <div class="caixa cartao" id="caixa">
     <ul class="incl">
       <li>Quiz completo, em cerca de 10 minutos</li>
       <li>O seu grande caminho e o porquê</li>
