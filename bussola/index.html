@@ -6,11 +6,12 @@
 <title>Bússola · Isadora Diogo Lenz</title>
 <meta name="description" content="Descubra em 10 minutos o negócio digital que cabe na sua vida de mãe. A Bússola é um quiz que cruza a sua rotina, a sua rede de apoio, as suas habilidades e o quanto você pode investir com 21 formas de ganhar dinheiro na internet.">
 <meta name="theme-color" content="#fcfbf8">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400..700&family=Playfair:ital,opsz,wdth,wght@1,5..1200,87.5,400&display=swap" rel="stylesheet">
+<link rel="preload" href="marca/InterTight.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="marca/Playfair-Italic.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 /* Marca da Bússola (29/12/2026): papel branco, objeto real recortado, letra fina + negrito + itálica serifada. */
+@font-face{font-family:"Inter Tight";src:url(marca/InterTight.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:Playfair;src:url(marca/Playfair-Italic.woff2) format("woff2");font-style:italic;font-weight:400;font-stretch:87.5%;font-display:swap}
 @font-face{font-family:"Letra da Isa";src:url(marca/LetraDaIsa.woff2) format("woff2");font-display:swap}
 :root{--papel:#fcfbf8;--cartao:#fffefb;--tinta:#1b1512;--suave:#5b524c;--vinho:#8E1822;--verde:#3C7358;--azul:#2B4C9B;--fio:rgba(27,21,18,.15);--serif:Playfair,"Playfair Display",Georgia,serif}
 *{box-sizing:border-box;min-width:0}
@@ -58,32 +59,23 @@ header,.fim{overflow-x:clip}
 .hero .btn{clear:both}
 .hero .lado{margin-top:64px}
 
-/* celular animado */
-.fone{width:min(318px,84vw);aspect-ratio:9/18.5;margin:0 auto;border-radius:48px;background:#15110f;padding:10px;filter:drop-shadow(0 1px 1px rgba(35,20,10,.4)) drop-shadow(0 10px 14px rgba(35,20,10,.2))}
-.tela{position:relative;height:100%;border-radius:38px;background:var(--papel);overflow:hidden;font-size:14px}
-.tela .topo{display:flex;justify-content:space-between;align-items:center;padding:16px 22px 0;font-size:12px;font-weight:600}
-.tela .topo svg{height:11px;width:auto}
-.tela .ilha{position:absolute;top:10px;left:50%;translate:-50% 0;width:88px;height:24px;border-radius:20px;background:#15110f}
-.tela .app{padding:20px 22px 0;font-size:16px;font-weight:700;letter-spacing:-.05em}
-.cena{position:absolute;inset:86px 20px 22px;display:flex;flex-direction:column;opacity:0;transition:opacity .45s ease}
-.cena.on{opacity:1}
-.prog{height:3px;background:var(--fio);overflow:hidden;margin-bottom:10px}
-.prog i{display:block;height:100%;background:var(--tinta);transition:width .6s ease}
-.cont{font-size:12px;color:var(--suave);margin-bottom:14px}
-.perg{font-size:22px;font-weight:700;letter-spacing:-.035em;line-height:1.2;margin-bottom:16px}
-.ops{display:grid;gap:11px}
-.ops span{display:block;background:var(--cartao);padding:14px 14px;font-size:15px;line-height:1.3;box-shadow:0 1px 2px rgba(30,15,5,.35);transition:background .25s,color .25s}
-.ops span.sel{background:var(--verde);color:#fff;font-weight:600}
-.cont-btn{margin-top:22px;text-align:center;background:#eae7e1;color:#8d857e;padding:13px;font-weight:600;font-size:14px;transition:background .25s,color .25s}
-.cont-btn.ativo{background:var(--tinta);color:#fff}
-.dedo{position:absolute;width:26px;height:26px;border-radius:50%;background:rgb(27 21 18/.2);border:2px solid #fff;box-shadow:0 2px 8px rgb(0 0 0/.25);pointer-events:none;transition:left .7s cubic-bezier(.4,.1,.2,1),top .7s cubic-bezier(.4,.1,.2,1),transform .15s;z-index:3;left:70%;top:110%}
-.dedo.toque{transform:scale(.75)}
-.calc{margin:auto 0;text-align:center}
-.calc .n{font-size:84px;font-weight:700;letter-spacing:-.07em;line-height:1}
-.calc p{font-size:15px;line-height:1.35;margin:8px 0 20px}
-.calc .prog{max-width:180px;margin:0 auto}
-.cena.res{inset:52px 0 0;overflow:hidden;background:var(--papel);z-index:1}
+/* celular com a amostra do resultado */
+.veja{font-size:23px;line-height:1.3;text-align:center;transform-origin:50% 50%;text-wrap:balance;margin:0 0 6px}
+.como{text-align:center;font-size:15px;line-height:1.4;color:var(--suave);margin:0 auto 22px;max-width:28em;text-wrap:balance}
+.no-mouse{display:none}
+.fone{width:min(306px,80vw);height:560px;margin:0 auto;border-radius:46px;background:#15110f;padding:9px;filter:drop-shadow(0 1px 1px rgba(35,20,10,.4)) drop-shadow(0 10px 14px rgba(35,20,10,.2))}
+.tela{position:relative;height:100%;border-radius:37px;background:var(--papel);overflow:hidden}
+.barra{position:absolute;z-index:2;inset:0 0 auto;height:46px;display:flex;justify-content:space-between;align-items:center;padding:0 22px;font-size:12px;font-weight:600;background:var(--papel)}
+.barra i{position:absolute;top:10px;left:50%;translate:-50% 0;width:84px;height:24px;border-radius:20px;background:#15110f}
+.barra svg{height:11px;width:auto}
+.rola{position:absolute;inset:46px 0 0;overflow:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.rola::-webkit-scrollbar{display:none}
 .rola img{display:block;width:100%;height:auto}
+.aberta .rola{overflow-y:auto}
+.abrir{position:absolute;inset:0;z-index:3;width:100%;border:0;padding:0 0 26px;display:flex;align-items:flex-end;justify-content:center;cursor:pointer;font:600 16px/1.2 "Inter Tight",Helvetica,Arial,sans-serif;color:#fff;background:linear-gradient(rgba(252,251,248,0) 68%,rgba(252,251,248,.96) 92%)}
+.abrir span{background:var(--tinta);padding:12px 20px}
+.aberta .abrir{display:none}
+@media(hover:hover) and (pointer:fine){.no-toque,.abrir{display:none}.no-mouse{display:inline}.rola{overflow-y:auto;scrollbar-width:thin}}
 .fone-nota{text-align:center;font-size:14px;line-height:1.4;color:var(--suave);max-width:24em;margin:20px auto 0}
 
 /* 2. identificação */
@@ -95,10 +87,10 @@ header,.fim{overflow-x:clip}
 .escolha li.sim{border:0;margin-top:34px;padding:24px 22px;display:flow-root}
 .escolha li.sim b.etiqueta{width:fit-content;font-size:20px;letter-spacing:-.025em;margin:0 0 14px -4px}
 .escolha .objeto{float:right;width:112px;margin:-2px -8px -66px 16px;transform:rotate(5deg)}
-.adivinhei{font-size:30px;margin:78px 0 10px}
+.adivinhei{font-size:34px;margin:78px 0 10px}
 
 /* 3. problema */
-.fecho{font-size:24px;line-height:1.2;font-weight:700;letter-spacing:-.04em;margin:30px 0 26px;text-wrap:balance}
+.fecho{font-size:24px;margin:30px 0 28px;text-wrap:balance}
 
 /* 4. conheça */
 .passos{counter-reset:p;margin-top:30px}
@@ -131,6 +123,8 @@ header,.fim{overflow-x:clip}
 .fecho-mapa{margin-top:44px}
 .fecho-mapa .forte{font-size:26px;line-height:1.18;letter-spacing:-.04em;text-wrap:pretty}
 .fecho-mapa .btn{margin-top:26px}
+.fecho-mapa p>.letra-isa{display:block;font-size:21.5px;margin-top:12px}
+.item p .letra-isa{display:inline-block;font-size:21px;line-height:1.2}
 .oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 
 /* 7. quem criou */
@@ -144,10 +138,10 @@ header,.fim{overflow-x:clip}
 .caixa{padding:14px 22px 26px}
 .incl li{position:relative;padding:12px 0 12px 22px;border-bottom:1px solid var(--fio)}
 .incl li::before{content:"";position:absolute;left:0;top:20px;width:8px;height:8px;background:var(--tinta);clip-path:polygon(8% 0,100% 12%,90% 100%,0 86%)}
-.preco{text-align:center;padding:30px 0 22px}
+.preco{text-align:center;padding:30px 0 26px}
 .preco .v{font-size:92px;font-weight:700;letter-spacing:-.07em;line-height:.95}
 .preco .v small{font-size:.32em;font-weight:400;letter-spacing:-.03em;vertical-align:1.35em;margin-right:7px}
-.preco .u{margin:8px 0 0}
+.preco .u{margin:8px 0 0;font-size:23px;transform-origin:50% 50%}
 .garantia{text-align:center;font-size:15px;margin:14px 0 0}
 
 /* 9. perguntas */
@@ -174,7 +168,7 @@ footer .wrap>*{display:block;width:fit-content;margin-bottom:4px}
   .btn{display:inline-block;padding:20px 34px;max-width:420px}
   nav .wrap{height:76px}nav .links{display:flex}nav .ir{margin-left:0}
   .hero,.dois{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:0 90px;align-items:start}
-  .hero{align-items:center;padding-block:44px 84px}
+  .hero{align-items:start;padding-block:36px 84px}.hero>div:first-child{padding-top:34px}.fone{height:510px}
   .hero .bussola{width:250px;margin:-8px 0 10px 26px}
   .hero .sub{font-size:19px;margin:30px 0 30px}
   .hero .lado{margin:0}
@@ -207,7 +201,7 @@ footer .wrap>*{display:block;width:fit-content;margin-bottom:4px}
   .fim h2{font-size:60px}.fim .objeto{width:420px;margin:0}
   footer .wrap{display:flex;gap:24px}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.cena,.dedo,.prog i{transition:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
 </style>
 <!-- Pixel da Meta, só da Bússola. A compra (Purchase) é enviada pela Greenn, não por esta página. -->
 <script>
@@ -232,45 +226,19 @@ if (PIXEL_META) {
 <header id="topo"><div class="wrap hero">
   <div>
     <h1 class="titulo">Descubra em 10 minutos o <b>negócio digital</b> que cabe na <em>sua vida de mãe</em>.</h1>
-    <img class="objeto bussola" src="marca/bussola.webp" width="860" height="779" alt="">
+    <img class="objeto bussola" src="marca/bussola-p.webp" width="560" height="507" alt="" fetchpriority="high">
     <p class="sub">A Bússola é um quiz que cruza a sua rotina, a sua rede de apoio, as suas habilidades e o quanto você pode investir, e te mostra 3 fontes de renda dentro do mesmo negócio digital.</p>
     <a class="btn grande" href="#oferta" data-checkout>Quero descobrir o negócio digital ideal para mim por R$27</a>
     <p class="nota"><b>7 dias de garantia.</b> Pagamento único. Sem mensalidade. Sem curso de 40 horas.</p>
   </div>
   <div class="lado">
-  <div class="fone" aria-label="Três perguntas do quiz sendo respondidas e um exemplo completo do resultado da Bússola, rolando no celular" role="img">
+  <p class="veja letra-isa">Veja como é o resultado que você vai receber</p>
+  <p class="como"><span class="no-toque">(toque no celular e role pra ver uma amostra)</span><span class="no-mouse">(pode rolar o mouse dentro do celular pra ver uma amostra)</span></p>
+  <div class="fone">
     <div class="tela" id="tela">
-      <div class="ilha"></div>
-      <div class="topo"><span>21:40</span><svg viewBox="0 0 66 13" fill="currentColor" aria-hidden="true"><rect x="0" y="8" width="3" height="5" rx="1"/><rect x="5" y="5.5" width="3" height="7.5" rx="1"/><rect x="10" y="3" width="3" height="10" rx="1"/><rect x="15" y="0" width="3" height="13" rx="1"/><path d="M31 13l2.6-3.2a4 4 0 0 0-5.2 0zM26.3 7.2l1.3 1.6a5.4 5.4 0 0 1 6.8 0l1.3-1.6a7.5 7.5 0 0 0-9.4 0zM23.8 4.1l1.3 1.6a9.4 9.4 0 0 1 11.8 0l1.3-1.6a11.5 11.5 0 0 0-14.4 0z"/><rect x="43.5" y=".5" width="19" height="12" rx="3.5" fill="none" stroke="currentColor" opacity=".5"/><rect x="45" y="2" width="14" height="9" rx="2"/><rect x="64" y="4.5" width="1.6" height="4" rx=".8" opacity=".5"/></svg></div>
-      <div class="app">bússola</div>
-      <div class="cena" data-c="0">
-        <div class="prog"><i style="width:30%"></i></div>
-        <p class="cont">Aparecer ou não aparecer</p>
-        <p class="perg">Mostrar a sua rotina, sua casa e seus filhos na internet:</p>
-        <div class="ops"><span>Tranquilo, com os meus limites</span><span data-alvo>Eu apareço, mas casa e filhos ficam de fora</span><span>Quero zero exposição pessoal</span></div>
-        <div class="cont-btn">Continuar</div>
-      </div>
-      <div class="cena" data-c="1">
-        <div class="prog"><i style="width:45%"></i></div>
-        <p class="cont">A sua rotina de verdade</p>
-        <p class="perg">E como esse tempo aparece?</p>
-        <div class="ops"><span>Picadinho, ao longo do dia</span><span data-alvo>Num bloco, à noite</span><span>Enquanto as crianças estão na escola</span><span>Varia muito de semana pra semana</span></div>
-        <div class="cont-btn">Continuar</div>
-      </div>
-      <div class="cena" data-c="2">
-        <div class="prog"><i style="width:52%"></i></div>
-        <p class="cont">A sua rotina de verdade</p>
-        <p class="perg">Se você precisar de um tempo livre, tem alguém que assume as crianças?</p>
-        <div class="ops"><span>Sim, a qualquer momento (companheiro ou companheira, família, babá)</span><span data-alvo>Em alguns horários combinados</span><span>Não, praticamente sou eu o tempo todo</span></div>
-        <div class="cont-btn">Continuar</div>
-      </div>
-      <div class="cena" data-c="3">
-        <div class="calc"><div class="n">21</div><p>formas de ganhar dinheiro<br>cruzadas com as suas respostas</p><div class="prog"><i style="width:0%"></i></div></div>
-      </div>
-      <div class="cena res on" data-c="4">
-        <div class="rola" id="rola"><img src="marca/res1.webp" width="585" height="4742" alt=""><img src="marca/res2.webp" width="585" height="3922" alt=""><img src="marca/res3.webp" width="585" height="4640" alt=""><img src="marca/res4.webp" width="585" height="5866" alt=""><img src="marca/res5.webp" width="585" height="1500" alt=""></div>
-      </div>
-      <div class="dedo" id="dedo"></div>
+      <div class="barra"><span>21:40</span><i></i><svg viewBox="0 0 66 13" fill="currentColor" aria-hidden="true"><rect x="0" y="8" width="3" height="5" rx="1"/><rect x="5" y="5.5" width="3" height="7.5" rx="1"/><rect x="10" y="3" width="3" height="10" rx="1"/><rect x="15" y="0" width="3" height="13" rx="1"/><path d="M31 13l2.6-3.2a4 4 0 0 0-5.2 0zM26.3 7.2l1.3 1.6a5.4 5.4 0 0 1 6.8 0l1.3-1.6a7.5 7.5 0 0 0-9.4 0zM23.8 4.1l1.3 1.6a9.4 9.4 0 0 1 11.8 0l1.3-1.6a11.5 11.5 0 0 0-14.4 0z"/><rect x="43.5" y=".5" width="19" height="12" rx="3.5" fill="none" stroke="currentColor" opacity=".5"/><rect x="45" y="2" width="14" height="9" rx="2"/><rect x="64" y="4.5" width="1.6" height="4" rx=".8" opacity=".5"/></svg></div>
+      <div class="rola" id="rola" tabindex="0" role="region" aria-label="Amostra de um resultado da Bússola"><img src="marca/amostra-1.webp" width="780" height="1600" alt="Começo de um resultado de exemplo: Oi, Marina! Tenho uma recomendação que é a sua cara!"><img data-src="marca/amostra-2.webp" width="780" height="6412" alt="O caminho da Marina, a oportunidade enxergada nela e as três fontes de renda do negócio."></div>
+      <button class="abrir" id="abrir" type="button"><span>Toque e role</span></button>
     </div>
   </div>
   <p class="fone-nota">Exemplo ilustrativo. O seu resultado é montado a partir das suas respostas.</p>
@@ -302,7 +270,7 @@ if (PIXEL_META) {
   <div class="txt">
     <p>Você sabe que o digital é o caminho. Mas qual? Conteúdo, afiliado, infoproduto, serviço, canal dark? Tem um milhão de gurus falando de um milhão de coisas, e você não tem tempo pra testar todas.</p>
     <p>Com 45 minutos de soneca, duas horas depois que as crianças dormem ou quatro horas enquanto estão na escola, você não pode gastar o seu tempo no caminho errado. Muito menos escolher algo que não combina com você e largar no meio.</p>
-    <p class="fecho">Direção é exatamente o que a Bússola entrega.</p>
+    <p class="fecho letra-isa">Direção é exatamente o que a Bússola entrega.</p>
     <a class="btn" href="#oferta" data-checkout>Me mostra o meu caminho</a>
   </div>
 </div></section>
@@ -353,7 +321,7 @@ if (PIXEL_META) {
     <div class="item"><span class="n">05</span><h3>Cada fonte por dentro</h3><p>Por que ela é pra você, por onde eu começaria no seu lugar e o que você pode fazer com ela.</p></div>
     <div class="item"><span class="n">06</span><h3>Quanto custa e como cabe na sua rotina</h3><p>O que cada fonte pede pra começar e em que pedaço do seu dia ela cabe.</p></div>
     <div class="item"><span class="n">07</span><h3>O que eu recomendo pra você começar</h3><p>As ferramentas e os produtos que eu indicaria pra uma amiga, só os que resolvem o seu próximo passo.</p></div>
-    <div class="item"><span class="n">08</span><h3>As outras possibilidades do caminho</h3><p>Pra você conhecer e trocar se o coração pedir.</p></div>
+    <div class="item"><span class="n">08</span><h3>As outras possibilidades do caminho</h3><p>Pra você conhecer e trocar <span class="letra-isa">se o coração pedir.</span></p></div>
     <div class="item"><span class="n">09</span><h3>Os meus princípios pra você não travar</h3><p>A armadilha da estudante, constância de verdade, IA em tudo e copy pra revisar o que a IA escreve.</p></div>
   </div>
 </div></section>
@@ -386,7 +354,7 @@ if (PIXEL_META) {
   </ul>
   <div class="fecho-mapa">
     <p class="forte">Eles fazem o trabalho pesado para que você gaste o seu precioso tempo só com o que realmente importa.</p>
-    <p>Você instala uma vez, no ChatGPT ou no Claude, com o passo a passo, e a partir daí é só conversar. Não precisa saber nada de IA.</p>
+    <p>Você instala uma vez, no ChatGPT ou no Claude, com o passo a passo, e a partir daí é só conversar. <span class="letra-isa">Não precisa saber nada de IA.</span></p>
     <p><b>O Mapa é opcional</b> e nasce das suas respostas, por isso a Bússola vem primeiro.</p>
     <a class="btn grande" href="#oferta" data-checkout>Quero começar pela Bússola</a>
   </div>
@@ -426,7 +394,7 @@ if (PIXEL_META) {
       <li>As outras possibilidades do caminho</li>
       <li>Resultado salvo pra você voltar quando quiser</li>
     </ul>
-    <div class="preco"><div class="v"><small>R$</small>27</div><p class="u">pagamento único</p></div>
+    <div class="preco"><div class="v"><small>R$</small>27</div><p class="u letra-isa">pagamento único</p></div>
     <div class="centro"><a class="btn" href="#oferta" data-checkout>Quero a minha Bússola</a></div>
     <p class="garantia">Você tem 7 dias de garantia.</p>
   </div>
@@ -465,41 +433,16 @@ const origem = new URLSearchParams(location.search), checkout = new URL(CHECKOUT
 origem.forEach((v, k) => { if (/^(utm_\w+|fbclid|src|sck)$/.test(k)) checkout.searchParams.set(k, v); });
 document.querySelectorAll("[data-checkout]").forEach(a => { a.href = checkout.href; });
 
-/* celular do topo: o quiz sendo respondido, em loop */
+/* celular do topo: no toque, só rola depois que a pessoa abre, pra não prender a página; no mouse, rola direto */
 (function(){
-  const tela=document.getElementById("tela"), dedo=document.getElementById("dedo");
-  if(!tela||matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const cenas=[...tela.querySelectorAll(".cena")];
-  const esperar=ms=>new Promise(r=>setTimeout(r,ms));
-  function mostrar(i){ cenas.forEach((c,k)=>c.classList.toggle("on",k===i)); }
-  async function tocar(el){
-    const t=tela.getBoundingClientRect(), r=el.getBoundingClientRect();
-    dedo.style.left=(r.left-t.left+r.width*0.7-13)+"px"; dedo.style.top=(r.top-t.top+r.height/2-13)+"px";
-    await esperar(800); dedo.classList.add("toque"); await esperar(160); dedo.classList.remove("toque");
-  }
-  function limpar(){ tela.querySelectorAll(".sel").forEach(e=>e.classList.remove("sel")); tela.querySelectorAll(".cont-btn").forEach(e=>e.classList.remove("ativo")); }
-  async function pergunta(i){
-    mostrar(i); const c=cenas[i]; await esperar(1100);
-    const alvo=c.querySelector("[data-alvo]"); await tocar(alvo); alvo.classList.add("sel");
-    const b=c.querySelector(".cont-btn"); b.classList.add("ativo"); await esperar(500); await tocar(b); await esperar(250);
-  }
-  async function loop(){
-    const rola=document.getElementById("rola"), res=cenas[4], barra=cenas[3].querySelector(".prog i");
-    await Promise.all([...rola.querySelectorAll("img")].map(i=>i.complete?1:new Promise(r=>{i.onload=i.onerror=r})));
-    for(;;){
-      limpar(); setTimeout(()=>{ rola.style.transition="none"; rola.style.transform="translateY(0)"; }, 600);
-      dedo.style.display=""; dedo.style.left="70%"; dedo.style.top="110%";
-      for(let i=0;i<3;i++) await pergunta(i);
-      dedo.style.display="none"; barra.style.transition="none"; barra.style.width="0%"; mostrar(3);
-      await esperar(80); barra.style.transition="width 1.6s ease"; barra.style.width="100%"; await esperar(1900);
-      mostrar(4); await esperar(700);
-      const fim=Math.max(0, rola.offsetHeight - res.clientHeight);
-      const r4=rola.querySelector("img:last-child").offsetTop, a1=Math.min(r4,fim);
-      rola.style.transition="transform 14.2s linear"; rola.style.transform="translateY(-"+a1+"px)"; await esperar(14200+2200);
-      rola.style.transition="transform 1.4s ease-in-out"; rola.style.transform="translateY(-"+fim+"px)"; await esperar(1400+3200);
-    }
-  }
-  loop();
+  const tela=document.getElementById("tela"), rola=document.getElementById("rola");
+  document.getElementById("abrir").addEventListener("click",()=>{
+    tela.classList.add("aberta"); rola.scrollBy({top:90,behavior:"smooth"});
+  });
+  // o resto da amostra só baixa depois que a página abriu
+  const resto=rola.querySelector("[data-src]"), baixar=()=>{ resto.src=resto.dataset.src; };
+  if(document.readyState==="complete") baixar(); else addEventListener("load",baixar);
+  new IntersectionObserver(e=>{ if(!e[0].isIntersecting) tela.classList.remove("aberta"); }).observe(tela);
 })();
 </script>
 </body>
