@@ -89,8 +89,8 @@ header,.fim{overflow-x:clip}
 .escolha li.sim b.etiqueta{width:fit-content;font-size:20px;letter-spacing:-.025em;margin:0 0 14px -4px}
 .escolha li.sim{padding-bottom:0;overflow:hidden}
 .real{font-size:15px;line-height:1.4;margin:14px 0 20px;text-wrap:balance}
-.vendas{position:relative;width:250px;height:360px;margin:0 auto}
-.vendas video{position:absolute;left:5.3%;top:15px;width:88.8%;height:auto;aspect-ratio:403/861;object-fit:cover;border-radius:26px;background:#0b0b0c}
+.vendas{position:relative;width:250px;height:276px;margin:0 auto;overflow:hidden}
+.vendas video{position:absolute;left:5.3%;top:15px;width:88.8%;height:auto;aspect-ratio:500/590;object-fit:cover;border-radius:26px 26px 0 0;background:#0b0b0c}
 .painel-tela{position:relative;width:280px;margin:44px auto}.painel-tela img:first-child{position:absolute;left:5.3%;top:3%;width:88.8%;height:93.6%;object-fit:cover;object-position:top;border-radius:30px}.painel-tela img:last-child{position:relative;display:block;width:100%;height:auto}
 .vendas img{position:relative;display:block;width:100%;height:auto}
 .adivinhei{font-size:34px;margin:78px 0 10px}
@@ -189,7 +189,7 @@ footer .wrap>*{display:block;width:fit-content;margin-bottom:4px}
   .dois{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
   .ident{row-gap:0;grid-template-rows:repeat(4,auto) 1fr}.ident>div:last-child,.ident .escolha{display:contents}
   .ident .txt{grid-column:1;grid-row:1/3}.ident li,.ident .adivinhei,.ident .adivinhei~*{grid-column:2}.ident li:first-child{padding-top:0}
-  .ident li.sim{grid-column:1;grid-row:3/6;margin:56px 0 0;padding:30px 16px 0 30px;align-self:start;display:grid;grid-template-columns:minmax(0,1fr) 258px;grid-template-rows:auto 1fr;gap:0 16px}.ident li.sim .etiqueta{white-space:nowrap}.vendas{grid-column:2;grid-row:1/3;width:258px;height:440px;margin:44px 0 0}
+  .ident li.sim{grid-column:1;grid-row:3/6;margin:56px 0 0;padding:30px 16px 0 30px;align-self:start;display:grid;grid-template-columns:minmax(0,1fr) 258px;grid-template-rows:auto 1fr;gap:0 16px}.ident li.sim .etiqueta{white-space:nowrap}.vendas{grid-column:2;grid-row:1/3;width:258px;height:284px;margin:44px 0 0}
   .ident .adivinhei{grid-row:3;margin:62px 0 14px}.ident .adivinhei+p{grid-row:4}.ident .btn{grid-row:5;justify-self:start;align-self:start;margin-top:8px}
   .passos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px;margin-top:48px}
   .passos li{display:flex;flex-direction:column;padding:0}.passos li::before{font-size:60px;margin-bottom:20px;order:0}.passos h3,.passos p{order:1}.cena{max-width:none;margin-bottom:0}.passos li::after{margin:0 0 24px;width:100%}
@@ -272,7 +272,7 @@ if (PIXEL_META) {
     <ul class="escolha">
       <li><div><b>Voltar a trabalhar</b><span>e perder as manhãs, a saída da escola e a infância que não volta.</span></div></li>
       <li><div><b>Ficar em casa</b><span>e abrir mão do próprio dinheiro e da independência que você tinha antes.</span></div></li>
-      <li class="sim cartao"><div><b class="etiqueta">Você quer a terceira opção.</b><span>Manhãs tranquilas, buscar na escola, parquinho numa terça qualquer. E o seu dinheiro entrando.</span></div><p class="real">(o meu celular em 28/12, com as minhas vendas. Não é promessa de resultado. O Mapa da Mina que aparece aí é o nome antigo do Meu Time de IA)</p><div class="vendas" role="img" aria-label="Tela do celular da Isa com as notificações de venda da Bússola e do Meu Time de IA de 28 de dezembro"><video id="vendas" src="marca/vendas.mp4" poster="marca/vendas-inicio.webp" width="500" height="1084" muted playsinline preload="none" disablepictureinpicture></video><img src="marca/celular-moldura.webp" width="560" height="1129" alt="" loading="lazy"></div></li>
+      <li class="sim cartao"><div><b class="etiqueta">Você quer a terceira opção.</b><span>Manhãs tranquilas, buscar na escola, parquinho numa terça qualquer. E o seu dinheiro entrando.</span></div><p class="real">(o meu celular em 28/12: são as minhas vendas da Bússola, não uma promessa de resultado)</p><div class="vendas" role="img" aria-label="Tela do celular da Isa com as notificações de venda da Bússola de 28 de dezembro"><video id="vendas" src="marca/vendas.mp4" poster="marca/vendas-inicio.webp" width="500" height="590" muted playsinline preload="none" disablepictureinpicture></video><img src="marca/celular-moldura.webp" width="560" height="1129" alt="" loading="lazy"></div></li>
     </ul>
     <p class="adivinhei letra-isa">Adivinhei?</p>
     <p>Nós, mulheres que amamos uma chuva de money money, não deixamos de querer isso só porque viramos mães. E a gente valoriza demais a infância dos nossos filhos pra aceitar um trabalho que nos impeça de viver ela.</p>
