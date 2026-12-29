@@ -124,7 +124,10 @@ header,.fim{overflow-x:clip}
 .item.extra .etiqueta{display:inline-block;font-size:15px;letter-spacing:-.02em;margin:0 0 0 8px;vertical-align:2px}
 .item.extra:hover h3{text-decoration:underline;text-decoration-color:var(--azul);text-decoration-thickness:2px;text-underline-offset:5px}
 /* 6b. Meu Time de IA */
-.time-foto{width:min(620px,calc(100% + 16px));margin:34px -8px 34px;transform:rotate(-1deg)}
+.time-foto{width:min(620px,calc(100% + 16px));margin:34px -8px 72px}
+.gerente,.destaque{position:relative}
+.quem{position:absolute;right:14px;bottom:100%;width:118px;height:auto}
+.gerente{margin-top:58px}.esp-tit{min-height:132px;padding-right:140px;display:flow-root}
 .time{font-size:30px;letter-spacing:-.045em;margin:0 0 20px}
 .gerente .etiqueta,.destaque .etiqueta{display:block;width:fit-content;margin:0 0 14px -4px}
 .esp-tit{margin:34px 0 10px}
@@ -206,6 +209,7 @@ footer .wrap>*{display:block;width:fit-content;margin-bottom:4px}
   .item{padding:24px 0 30px}
   .mapa-sec .dois{align-items:center}
   .time-foto{margin:0;width:calc(100% + 30px)}
+  .gerente.cartao,.destaque.cartao{padding-right:250px;min-height:176px;margin-top:0}.quem{width:auto;height:calc(100% + 36px);right:34px;bottom:0}.esp-tit{min-height:0;padding-right:0}
   .time{font-size:36px;margin-top:64px}
   .cartao{padding:30px}
   .esp{columns:2;column-gap:56px}.esp li{break-inside:avoid}
@@ -356,16 +360,16 @@ if (PIXEL_META) {
     <p>Descobrir o seu negócio é o primeiro passo. Depois vem a parte em que a maioria trava: fazer.</p>
     <p>No Meu Time de IA, você recebe agentes de inteligência artificial treinados com as respostas que você deu na Bússola e com as habilidades específicas para fazer as tarefas das 3 fontes de renda que ela escolheu pra você. Eles colocam a mão na massa, você revisa e decide.</p>
   </div>
-  </div><img class="objeto time-foto" src="marca/time-robos.webp" width="1160" height="581" alt="" loading="lazy"></div>
+  </div><img class="objeto time-foto" src="marca/time-de-ia.webp" width="1240" height="947" alt="" loading="lazy"></div>
   <h3 class="time">O seu time</h3>
-  <div class="gerente cartao"><b class="etiqueta">Gerente<span class="oculto">.</span></b> É com ela que você conversa. Ela sabe o seu tempo de cada semana, escolhe a próxima tarefa, chama o especialista certo, faz as suas 3 fontes andarem juntas e te mostra quanto falta pra cada conquista.</div>
+  <div class="gerente cartao"><b class="etiqueta">Gerente<span class="oculto">.</span></b> É com ela que você conversa. Ela sabe o seu tempo de cada semana, escolhe a próxima tarefa, chama o especialista certo, faz as suas 3 fontes andarem juntas e te mostra quanto falta pra cada conquista.<img class="quem" src="marca/agente-gerente.webp" width="400" height="430" alt="" loading="lazy"></div>
   <p class="esp-tit"><b>Os especialistas</b> (você recebe só os que as suas fontes usam):</p>
-  <div class="destaque cartao"><b class="etiqueta vinho">Roteirista</b> Escreve os roteiros dos seus vídeos e Stories na sua voz, a partir do que você viveu de verdade, com a direção de cada fala, o texto pro teleprompter e a sequência de Stories de cada venda.</div>
+  <div class="destaque cartao"><b class="etiqueta vinho">Roteirista</b> Escreve os roteiros dos seus vídeos e Stories na sua voz, a partir do que você viveu de verdade, com a direção de cada fala, o texto pro teleprompter e a sequência de Stories de cada venda.<img class="quem" src="marca/agente-roteirista.webp" width="395" height="430" alt="" loading="lazy"></div>
   <ul class="esp">
     <li><b>Entrevistadora:</b> te entrevista, uma pergunta por vez, e transforma o que você sabe numa oferta: pra quem vender, qual problema resolver, qual produto criar e por quanto.</li>
     <li><b>Criadora de produto:</b> monta o seu produto (guia, checklist, modelo, aula) e os complementos que fazem cada compra valer mais.</li>
     <li><b>Copy:</b> escreve tudo que vende: página de vendas, legendas, a mensagem que chega pra quem comenta, propostas. E te explica o porquê, pra você aprender a revisar.</li>
-    <li><b>Curadora de afiliados:</b> lista o que você já usa, descobre o que tem programa de afiliados e escreve as recomendações.</li>
+    <li><b>Curador de afiliados:</b> lista o que você já usa, descobre o que tem programa de afiliados e escreve as recomendações.</li>
     <li><b>Comercial:</b> monta a sua apresentação pras marcas, a lista de marcas, as mensagens, a tabela de preço e as propostas.</li>
     <li><b>Distribuidora:</b> te guia, passo a passo, a ligar o link automático, agendar os posts e montar a sua reserva de conteúdo.</li>
     <li><b>Analista:</b> lê os números que você colar e diz, em 3 linhas, o que funcionou e o que fazer na próxima semana.</li>
