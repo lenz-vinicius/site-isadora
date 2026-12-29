@@ -126,15 +126,21 @@ header,.fim{overflow-x:clip}
 /* 6b. Meu Time de IA */
 .time-foto{width:min(620px,calc(100% + 16px));margin:34px -8px 72px}
 .gerente,.destaque{position:relative}
-.quem{position:absolute;right:14px;bottom:100%;width:118px;height:auto}
-.gerente{margin-top:58px}.esp-tit{min-height:132px;padding-right:140px;display:flow-root}
-.time{font-size:30px;letter-spacing:-.045em;margin:0 0 20px}
+.figura{position:absolute;right:14px;bottom:100%;width:118px;height:auto}
+.gerente{margin-top:58px}
+.time{font-size:30px;letter-spacing:-.03em;word-spacing:.05em;margin:0 0 20px}
 .gerente .etiqueta,.destaque .etiqueta{display:block;width:fit-content;margin:0 0 14px -4px}
 .esp-tit{margin:34px 0 10px}
 .esp li:not(.destaque){position:relative;padding:12px 0 12px 22px;border-bottom:1px solid var(--fio)}
-.esp li:not(.destaque):last-child{border:0}
+.esp:not(.elenco) li:last-child{border:0}
 .esp li:not(.destaque)::before{content:"";position:absolute;left:0;top:20px;width:8px;height:8px;background:var(--tinta);clip-path:polygon(8% 0,100% 12%,90% 100%,0 86%)}
 .destaque{margin:18px 0 22px}
+.inteiro .time-foto{width:calc(100% + 40px);max-width:none;margin:30px -20px 72px}
+.elenco h4{font-size:22px;font-weight:700;letter-spacing:-.025em;word-spacing:.05em;margin:34px 0 16px}
+.elenco ul{display:grid;grid-template-columns:1fr 1fr;gap:24px 16px}
+.elenco li{font-size:15px;line-height:1.35}
+.elenco img{display:block;width:100%;height:136px;object-fit:contain;object-position:50% 100%;border-bottom:1px solid var(--fio);margin-bottom:10px}
+.elenco b{display:block;width:fit-content;font-size:17px;letter-spacing:-.03em;margin-bottom:2px}
 .fecho-mapa{margin-top:44px}
 .fecho-mapa .forte{font-size:26px;line-height:1.18;letter-spacing:-.04em;text-wrap:pretty}
 .fecho-mapa .btn{margin-top:26px}
@@ -209,10 +215,13 @@ footer .wrap>*{display:block;width:fit-content;margin-bottom:4px}
   .item{padding:24px 0 30px}
   .mapa-sec .dois{align-items:center}
   .time-foto{margin:0;width:calc(100% + 30px)}
-  .gerente.cartao,.destaque.cartao{padding-right:250px;min-height:176px;margin-top:0}.quem{width:auto;height:calc(100% + 36px);right:34px;bottom:0}.esp-tit{min-height:0;padding-right:0}
+  .gerente.cartao,.destaque.cartao{padding-right:250px;min-height:176px;margin-top:0}.figura{width:auto;height:calc(100% + 36px);right:34px;bottom:0}.esp-tit{min-height:0;padding-right:0}
   .time{font-size:36px;margin-top:64px}
   .cartao{padding:30px}
-  .esp{columns:2;column-gap:56px}.esp li{break-inside:avoid}
+  .esp:not(.elenco){columns:2;column-gap:56px}.esp li{break-inside:avoid}
+  .inteiro .dois{display:block}.inteiro .dois>div{display:grid;grid-template-columns:1fr 1fr;gap:0 56px;align-items:end}.inteiro .intro{margin:0}
+  .inteiro .time-foto{width:100%;margin:40px 0 56px}
+  .elenco h4{font-size:26px;margin:44px 0 20px}.elenco ul{grid-template-columns:repeat(4,1fr);gap:0 32px}.elenco li{font-size:16px}.elenco img{height:190px}.elenco b{font-size:19px}
   .fecho-mapa{max-width:660px}.fecho-mapa .forte{font-size:32px}
   .quem{display:grid;grid-template-columns:300px minmax(0,640px);gap:90px}
   .foto{position:sticky;top:120px;align-self:start}.foto img{width:290px}
@@ -353,35 +362,44 @@ if (PIXEL_META) {
 </div></section>
 
 <!-- 6b. Meu Time de IA -->
-<section class="band mapa-sec" id="mapa"><div class="wrap">
+<section class="band mapa-sec inteiro" id="mapa"><div class="wrap">
   <div class="dois"><div>
   <h2>A Bússola te mostra o caminho. <b style="white-space:nowrap">O Meu Time de IA</b> <em>caminha com você</em>.</h2>
   <div class="intro">
     <p>Descobrir o seu negócio é o primeiro passo. Depois vem a parte em que a maioria trava: fazer.</p>
     <p>No Meu Time de IA, você recebe agentes de inteligência artificial treinados com as respostas que você deu na Bússola e com as habilidades específicas para fazer as tarefas das 3 fontes de renda que ela escolheu pra você. Eles colocam a mão na massa, você revisa e decide.</p>
   </div>
-  </div><img class="objeto time-foto" src="marca/time-de-ia.webp" width="1240" height="947" alt="" loading="lazy"></div>
+  </div><img class="objeto time-foto" src="marca/redacao.webp" srcset="marca/redacao-m.webp 900w, marca/redacao.webp 1600w" sizes="(min-width:900px) 1040px, 100vw" width="1600" height="875" alt="As 13 personagens do Meu Time de IA juntas" loading="lazy"></div>
   <h3 class="time">O seu time</h3>
-  <div class="gerente cartao"><b class="etiqueta">Gerente<span class="oculto">.</span></b> É com ela que você conversa. Ela sabe o seu tempo de cada semana, escolhe a próxima tarefa, chama o especialista certo, faz as suas 3 fontes andarem juntas e te mostra quanto falta pra cada conquista.<img class="quem" src="marca/agente-gerente.webp" width="400" height="430" alt="" loading="lazy"></div>
+  <div class="gerente cartao"><b class="etiqueta">Gerente<span class="oculto">.</span></b> É com ela que você conversa. Ela sabe o seu tempo de cada semana, escolhe a próxima tarefa, chama o especialista certo, faz as suas 3 fontes andarem juntas e te mostra quanto falta pra cada conquista.<img class="figura" src="marca/agente-gerente.webp" width="400" height="430" alt="" loading="lazy"></div>
   <p class="esp-tit"><b>Os especialistas</b> (você recebe só os que as suas fontes usam):</p>
-  <div class="destaque cartao"><b class="etiqueta vinho">Roteirista</b> Escreve os roteiros dos seus vídeos e Stories na sua voz, a partir do que você viveu de verdade, com a direção de cada fala, o texto pro teleprompter e a sequência de Stories de cada venda.<img class="quem" src="marca/agente-roteirista.webp" width="395" height="430" alt="" loading="lazy"></div>
-  <ul class="esp">
-    <li><b>Entrevistadora:</b> te entrevista, uma pergunta por vez, e transforma o que você sabe numa oferta: pra quem vender, qual problema resolver, qual produto criar e por quanto.</li>
-    <li><b>Criadora de produto:</b> monta o seu produto (guia, checklist, modelo, aula) e os complementos que fazem cada compra valer mais.</li>
-    <li><b>Copy:</b> escreve tudo que vende: página de vendas, legendas, a mensagem que chega pra quem comenta, propostas. E te explica o porquê, pra você aprender a revisar.</li>
-    <li><b>Curador de afiliados:</b> lista o que você já usa, descobre o que tem programa de afiliados e escreve as recomendações.</li>
-    <li><b>Comercial:</b> monta a sua apresentação pras marcas, a lista de marcas, as mensagens, a tabela de preço e as propostas.</li>
-    <li><b>Distribuidora:</b> te guia, passo a passo, a ligar o link automático, agendar os posts e montar a sua reserva de conteúdo.</li>
-    <li><b>Analista:</b> lê os números que você colar e diz, em 3 linhas, o que funcionou e o que fazer na próxima semana.</li>
-    <li><b>Produtora de IA:</b> pra quem não aparece: cenas, imagens e narração feitas com IA.</li>
-    <li><b>Tráfego:</b> pra quem quer anunciar: planeja os anúncios do seu produto pra ele chegar em mais gente, com decisão por número.</li>
-    <li><b>Arquiteta de solução:</b> pra quem presta serviço: desenha e ajuda a montar a solução do cliente (automação, assistente, site).</li>
-    <li><b>Treinadora de venda:</b> ensaia com você a conversa de venda e o jeito de falar o preço, antes do cliente de verdade.</li>
+  <div class="elenco">
+  <h4>Pra achar o que vender</h4>
+  <ul>
+    <li><img src="marca/agente-entrevistadora.webp" width="301" height="360" alt="" loading="lazy"><b>Entrevistadora</b> <span>faz perguntas até achar o que você pode vender</span></li>
+    <li><img src="marca/agente-criadora-de-produto.webp" width="361" height="360" alt="" loading="lazy"><b>Criadora de produto</b> <span>monta o seu guia, checklist, modelo ou aula</span></li>
+    <li><img src="marca/agente-curador.webp" width="364" height="360" alt="" loading="lazy"><b>Curador de afiliados</b> <span>acha os produtos que vale a pena você indicar</span></li>
+    <li><img src="marca/agente-arquiteta-de-solucao.webp" width="249" height="360" alt="" loading="lazy"><b>Arquiteta de solução</b> <span>ajuda a montar a automação ou o site do seu cliente</span></li>
   </ul>
+  <h4>Pra fazer o conteúdo</h4>
+  <ul>
+    <li><img src="marca/agente-roteirista.webp" width="330" height="360" alt="" loading="lazy"><b>Roteirista</b> <span>escreve os seus vídeos e Stories na sua voz</span></li>
+    <li><img src="marca/agente-produtora-de-ia.webp" width="353" height="360" alt="" loading="lazy"><b>Produtora de IA</b> <span>faz cenas, imagens e narração pra quem não aparece</span></li>
+    <li><img src="marca/agente-distribuidora.webp" width="318" height="360" alt="" loading="lazy"><b>Distribuidora</b> <span>te guia pra agendar os posts e ligar o link automático</span></li>
+    <li><img src="marca/agente-analista.webp" width="331" height="360" alt="" loading="lazy"><b>Analista</b> <span>lê os seus números e diz o que fazer na próxima semana</span></li>
+  </ul>
+  <h4>Pra vender</h4>
+  <ul>
+    <li><img src="marca/agente-copy.webp" width="288" height="360" alt="" loading="lazy"><b>Copy</b> <span>escreve a página de vendas, as legendas e as propostas</span></li>
+    <li><img src="marca/agente-comercial.webp" width="275" height="360" alt="" loading="lazy"><b>Comercial</b> <span>monta a sua apresentação e a tabela de preço pras marcas</span></li>
+    <li><img src="marca/agente-trafego.webp" width="346" height="360" alt="" loading="lazy"><b>Tráfego</b> <span>planeja os anúncios do seu produto</span></li>
+    <li><img src="marca/agente-treinadora-de-venda.webp" width="269" height="360" alt="" loading="lazy"><b>Treinadora de venda</b> <span>ensaia com você a conversa de venda</span></li>
+  </ul>
+  </div>
   <div class="fecho-mapa">
     <p class="forte">Eles fazem o trabalho pesado para que você gaste o seu precioso tempo só com o que realmente importa.</p>
     <p>Você instala uma vez, no ChatGPT ou no Claude, com o passo a passo, e a partir daí é só conversar. <span class="letra-isa">Não precisa saber nada de IA.</span></p>
-    <p><b>O Meu Time de IA é opcional</b> e nasce das suas respostas, por isso a Bússola vem primeiro.</p>
+    <p><b>O Meu Time de IA é opcional</b> e vendido à parte. Ele nasce das suas respostas, por isso a Bússola vem primeiro.</p>
     <a class="btn grande" href="#oferta" data-checkout>Quero começar pela Bússola</a>
   </div>
 </div></section>
