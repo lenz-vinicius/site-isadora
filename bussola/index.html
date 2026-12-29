@@ -5,245 +5,204 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bússola · Isadora Diogo Lenz</title>
 <meta name="description" content="Descubra em 10 minutos o negócio digital que cabe na sua vida de mãe. A Bússola é um quiz que cruza a sua rotina, a sua rede de apoio, as suas habilidades e o quanto você pode investir com 21 formas de ganhar dinheiro na internet.">
-<meta name="theme-color" content="#ffffff">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,600;1,8..60,600&family=Hanken+Grotesk:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#fcfbf8">
+<link rel="preload" href="marca/InterTight.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="marca/Playfair-Italic.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-/* Ateliê azul: fundo branco, letra grotesca forte, itálico serifado só no destaque, um azul só. */
-:root{--ink:#0E0E0E;--soft:#5c5c5c;--azul:#1F3FD1;--azul2:#1631A8;--azulbg:#EEF1FD;--cinza:#F4F4F2;--linha:#E6E6E2}
+/* Marca da Bússola (29/12/2026): papel branco, objeto real recortado, letra fina + negrito + itálica serifada. */
+@font-face{font-family:"Inter Tight";src:url(marca/InterTight.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:Playfair;src:url(marca/Playfair-Italic.woff2) format("woff2");font-style:italic;font-weight:400;font-stretch:87.5%;font-display:swap}
+@font-face{font-family:"Letra da Isa";src:url(marca/LetraDaIsa.woff2) format("woff2");font-display:swap}
+:root{--papel:#fcfbf8;--cartao:#fffefb;--tinta:#1b1512;--suave:#5b524c;--vinho:#8E1822;--verde:#3C7358;--azul:#2B4C9B;--fio:rgba(27,21,18,.15);--serif:Playfair,"Playfair Display",Georgia,serif}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
-body{margin:0;background:#fff;color:var(--ink);font:17px/1.65 "Hanken Grotesk",Helvetica,Arial,sans-serif;overflow-x:clip}
-h1,h2,h3{margin:0;font-weight:800;letter-spacing:-.04em;line-height:1;text-wrap:balance}
-h1{font-size:clamp(44px,6vw,80px)}
-.titulo{text-wrap:wrap;white-space:nowrap;font-size:clamp(40px,11vw,80px)}
-@media(min-width:881px){.titulo{font-size:clamp(44px,5.4vw,80px)}}
-h2{font-size:clamp(34px,4.4vw,56px)}
-h3{font-size:19px;font-weight:700;letter-spacing:-.02em;line-height:1.25}
-p{margin:0 0 1em}
+body{margin:0;background:var(--papel) url(marca/papel.webp) 0 0/350px;color:var(--tinta);font:400 17px/1.52 "Inter Tight",Helvetica,Arial,sans-serif;letter-spacing:-.008em;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3{margin:0;text-wrap:balance}
+h1,h2{font-weight:400;letter-spacing:-.045em;line-height:1.06}
+h1{font-size:clamp(39px,10.9vw,50px)}
+h2{font-size:37px;margin-bottom:26px}
+h1 b,h2 b{font-weight:700;letter-spacing:-.05em;word-spacing:.05em}
+h1 em,h2 em{font-family:var(--serif);font-style:italic;font-weight:400;font-stretch:87.5%;font-variation-settings:"opsz" 120;letter-spacing:-.03em;font-size:1.2em;line-height:.9}
+h3{font-size:21px;font-weight:700;letter-spacing:-.03em;line-height:1.2}
+p{margin:0 0 17px}
+b{font-weight:650}
 a{color:inherit}
-em,.it{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;color:var(--azul);letter-spacing:-.01em;font-size:1.08em}
-.wrap{max-width:1180px;margin:0 auto;padding:0 max(8vw,32px)}
-.estreito{max-width:780px}
-.band{padding-block:clamp(88px,11vw,140px)}
-.cinza{background:var(--cinza)}
-.centro{text-align:center}
-.sub{color:var(--soft);font-size:19px;max-width:34em}
-.centro .sub{margin-inline:auto}
+ul,ol{list-style:none;margin:0;padding:0}
+.wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+.band{padding-block:46px}
+.sub{max-width:36em}
+.nota{margin:14px 0 0;font-size:15px;line-height:1.45;color:var(--suave)}
+.nota b{color:var(--tinta)}
 :focus-visible{outline:3px solid var(--azul);outline-offset:3px}
 
-.btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:62px;padding:12px 34px;border-radius:999px;background:var(--azul);color:#fff;font-weight:700;font-size:17px;text-decoration:none;transition:background .2s,transform .2s}
-.btn:hover{background:var(--azul2);transform:translateY(-1px)}
-.btn.grande{min-height:72px;font-size:clamp(17px,1.7vw,20px);padding:14px 32px;line-height:1.25}
-.nota{margin:14px 0 0;font-size:14px;color:var(--soft)}
+.btn{display:block;background:var(--tinta);color:#fff;text-decoration:none;font-weight:600;font-size:18px;line-height:1.25;text-align:center;text-wrap:balance;padding:19px 22px;transition:background .15s}
+.btn:hover{background:#3a2f29}
+.objeto{display:block;height:auto;filter:drop-shadow(0 .6px .6px rgba(35,20,10,.45)) drop-shadow(0 5px 7px rgba(35,20,10,.2))}
+.etiqueta{display:inline-block;color:#fff;background:var(--verde);font-weight:700;font-size:18px;line-height:1.2;padding:5px 10px 6px;transform:rotate(-1.5deg);letter-spacing:-.02em}
+.etiqueta.vinho{background:var(--vinho)}
+.cartao{background:var(--cartao);padding:24px 22px;filter:drop-shadow(0 1px 1px rgba(35,20,10,.3)) drop-shadow(0 6px 9px rgba(35,20,10,.12))}
+.letra-isa{font-family:"Letra da Isa",cursive;letter-spacing:0;word-spacing:.12em;line-height:1.3;transform:rotate(-1.5deg);transform-origin:0 50%}
 
-nav{position:sticky;top:0;z-index:5;background:#ffffffeb;backdrop-filter:blur(10px)}
-nav .wrap{display:flex;align-items:center;gap:14px;height:72px}
-nav .marca{display:flex;align-items:center;gap:9px;font-weight:800;font-size:19px;letter-spacing:-.03em;text-decoration:none}
-nav .marca i{width:10px;height:10px;border-radius:50%;background:var(--azul)}
-nav .links{display:flex;gap:4px;margin-left:auto}
-nav .links a{padding:8px 14px;border-radius:999px;font-size:15px;color:var(--soft);text-decoration:none}
-nav .links a:hover{color:var(--ink)}
-nav .ir{display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:44px;padding:0 20px;border-radius:999px;background:var(--ink);color:#fff;font-weight:600;font-size:15px;text-decoration:none;white-space:nowrap}
+nav{position:sticky;top:0;z-index:5;background:var(--papel)}
+nav .wrap{display:flex;align-items:center;gap:14px;height:64px}
+nav .marca{font-weight:700;font-size:22px;letter-spacing:-.055em;text-decoration:none}
+nav .links{display:none;gap:26px;margin-left:auto;margin-right:14px}
+nav .links a{font-size:16px;text-decoration:none}
+nav .links a:hover{text-decoration:underline;text-decoration-color:var(--azul);text-decoration-thickness:2px;text-underline-offset:5px}
+nav .ir{margin-left:auto;background:var(--tinta);color:#fff;font-weight:600;font-size:15px;text-decoration:none;white-space:nowrap;padding:11px 16px}
 
 /* 1. abertura */
-.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(40px,6vw,90px);align-items:center;padding-block:clamp(48px,7vw,100px) clamp(80px,9vw,120px)}
-.hero .sub{margin:28px 0 36px}
+header,.fim{overflow-x:clip}
+.hero{padding-top:18px;padding-bottom:46px}
+.hero .sub{margin:22px 0 24px}
+.hero .bussola{float:right;width:188px;margin:10px -62px 4px 14px;transform:rotate(-8deg)}
+.hero .btn{clear:both}
+.hero .lado{margin-top:64px}
 
-/* celular animado */
-.fone{width:min(330px,82vw);aspect-ratio:9/18.5;margin:0 auto;border-radius:48px;background:var(--ink);padding:11px;box-shadow:0 50px 90px -40px rgb(14 14 14/.45)}
-.tela{position:relative;height:100%;border-radius:38px;background:#fff;overflow:hidden;font-size:14px}
-.tela .topo{display:flex;justify-content:space-between;align-items:center;padding:16px 22px 0;font-size:12px;font-weight:600}
-.tela .ilha{position:absolute;top:10px;left:50%;translate:-50% 0;width:88px;height:24px;border-radius:20px;background:var(--ink)}
-.tela .app{display:flex;align-items:center;gap:7px;padding:22px 22px 0;font-weight:800;letter-spacing:-.03em}
-.tela .app i{width:7px;height:7px;border-radius:50%;background:var(--azul)}
-.cena{position:absolute;inset:86px 20px 22px;display:flex;flex-direction:column;opacity:0;transition:opacity .45s ease}
-.cena.on{opacity:1}
-.prog{height:4px;border-radius:4px;background:var(--linha);overflow:hidden;margin-bottom:8px}
-.prog i{display:block;height:100%;background:var(--azul);border-radius:4px;transition:width .6s ease}
-.cont{font-size:11px;color:var(--soft);margin-bottom:14px}
-.perg{font-size:18px;font-weight:700;letter-spacing:-.02em;line-height:1.25;margin-bottom:14px}
-.ops{display:grid;gap:8px}
-.ops span{display:flex;align-items:center;gap:10px;border:1.5px solid var(--linha);border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.3;transition:border-color .25s,background .25s}
-.ops span::before{content:"";width:14px;height:14px;border-radius:50%;border:1.5px solid #c9c9c4;flex:none;transition:border .2s}
-.ops span.sel{border-color:var(--azul);background:var(--azulbg)}
-.ops span.sel::before{border:4.5px solid var(--azul)}
-.cont-btn{margin-top:auto;align-self:stretch;text-align:center;background:var(--cinza);color:#9a9a95;border-radius:999px;padding:12px;font-weight:700;font-size:13px;transition:background .25s,color .25s}
-.cont-btn.ativo{background:var(--azul);color:#fff}
-.dedo{position:absolute;width:26px;height:26px;border-radius:50%;background:rgb(14 14 14/.18);border:2px solid #fff;box-shadow:0 2px 8px rgb(0 0 0/.25);pointer-events:none;transition:left .7s cubic-bezier(.4,.1,.2,1),top .7s cubic-bezier(.4,.1,.2,1),transform .15s;z-index:3;left:70%;top:110%}
-.dedo.toque{transform:scale(.75)}
-.calc{margin:auto 0;text-align:center}
-.calc .n{font-size:64px;font-weight:800;letter-spacing:-.05em;line-height:1;color:var(--azul)}
-.calc p{color:var(--soft);font-size:14px;margin:10px 0 18px}
-.calc .prog{max-width:180px;margin:0 auto}
-.dica{font-size:11.5px;color:var(--soft);line-height:1.4;margin:-6px 0 14px}
-.res{inset:86px 0 0;overflow:hidden;background:#fff;z-index:1}
-.rola{padding:0;transition:transform 14.4s linear}.rola img{display:block;width:100%;height:auto}.cena.res{inset:78px 0 0;overflow:hidden}
-.res .eyebrow{font-size:11.5px;color:var(--soft);margin:4px 0 2px}
-.res .cam{font-size:25px;font-weight:800;letter-spacing:-.035em;line-height:1.05;margin:0 0 14px}
-.res .tese{background:var(--azulbg);border-radius:14px;padding:13px 14px;margin-bottom:18px}
-.res .tese small{display:block;font-size:11px;color:var(--azul2);font-weight:600;margin-bottom:5px}
-.res .tese p{margin:0;font-family:"Instrument Serif",Georgia,serif;font-size:17px;line-height:1.22;color:var(--ink)}
-.res .ind{font-size:11.5px;color:var(--soft);margin:0 0 6px}
-.res ol{list-style:none;margin:0 0 16px;padding:0;border-top:1px solid var(--linha)}
-.res ol li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:6px;padding:8px 0;border-bottom:1px solid var(--linha);font-size:12.5px;line-height:1.3}
-.res ol li b{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;font-size:16px;color:var(--azul);line-height:1}
-.res ol li.aberto{color:var(--azul2);font-weight:700}
-.res .cap{border:1.5px solid var(--linha);border-radius:16px;padding:14px;margin-bottom:14px}
-.res .cap h5{margin:0 0 10px;font-size:16px;font-weight:800;letter-spacing:-.025em;line-height:1.15}
-.res .fontes{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
-.res .fontes span{background:var(--cinza);border-radius:999px;padding:5px 10px;font-size:11.5px;font-weight:600}
-.res .cap p{margin:0;font-size:12.5px;line-height:1.45}
-.res .oi{font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:22px;color:#E5432E;margin:2px 0 6px}
-.res .tx{font-size:12.5px;line-height:1.45;margin:0 0 10px}
-.res h4{font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:17px;line-height:1.15;color:#E5432E;margin:18px 0 8px}
-.res .cap p{margin:0 0 7px}.res .cap ul{margin:0;padding-left:16px;font-size:12px;line-height:1.45}
-.res .botoes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.res .botoes span{text-align:center;border-radius:999px;padding:10px 6px;font-size:12px;font-weight:700;background:var(--azul);color:#fff}
-.res .botoes span+span{background:var(--cinza);color:var(--ink)}
-.fone-nota{text-align:center;font-size:12.5px;color:var(--soft);margin:18px 0 0}
+/* celular com a amostra do resultado */
+.veja{font-size:23px;line-height:1.3;text-align:center;transform-origin:50% 50%;text-wrap:balance;margin:0 0 6px}
+.como{text-align:center;font-size:15px;line-height:1.4;color:var(--suave);margin:0 auto 22px;max-width:28em;text-wrap:balance}
+.no-mouse{display:none}
+.fone{width:min(306px,80vw);height:560px;margin:0 auto;border-radius:46px;background:#15110f;padding:9px;filter:drop-shadow(0 1px 1px rgba(35,20,10,.4)) drop-shadow(0 10px 14px rgba(35,20,10,.2))}
+.tela{position:relative;height:100%;border-radius:37px;background:var(--papel);overflow:hidden}
+.barra{position:absolute;z-index:2;inset:0 0 auto;height:46px;display:flex;justify-content:space-between;align-items:center;padding:0 22px;font-size:12px;font-weight:600;background:var(--papel)}
+.barra i{position:absolute;top:10px;left:50%;translate:-50% 0;width:84px;height:24px;border-radius:20px;background:#15110f}
+.barra svg{height:11px;width:auto}
+.rola{position:absolute;inset:46px 0 0;overflow:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.rola::-webkit-scrollbar{display:none}
+.rola img{display:block;width:100%;height:auto}
+.rola .btn{display:block;max-width:none;margin:26px 21px 44px;padding:16px 12px;font-size:16px}
+.aberta .rola{overflow-y:auto}
+.abrir{position:absolute;inset:0;z-index:3;width:100%;border:0;padding:0 0 26px;display:flex;align-items:flex-end;justify-content:center;cursor:pointer;font:600 16px/1.2 "Inter Tight",Helvetica,Arial,sans-serif;color:#fff;background:linear-gradient(rgba(252,251,248,0) 68%,rgba(252,251,248,.96) 92%)}
+.abrir span{background:var(--tinta);padding:12px 20px}
+.aberta .abrir{display:none}
+@media(hover:hover) and (pointer:fine){.no-toque,.abrir{display:none}.no-mouse{display:inline}.rola .btn{margin-bottom:92px}.rola{overflow-y:auto;scrollbar-width:thin;-webkit-mask-image:linear-gradient(#000 calc(100% - 80px),transparent);mask-image:linear-gradient(#000 calc(100% - 80px),transparent)}}
+.fone-nota{text-align:center;font-size:14px;line-height:1.4;color:var(--suave);max-width:24em;margin:20px auto 0}
 
 /* 2. identificação */
-.dois{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,6vw,90px);align-items:start}
-.dois .txt p{font-size:18px}
-.escolha{list-style:none;margin:0;padding:0;display:grid;gap:12px}
-.escolha li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:14px;align-items:start;border-radius:18px;padding:20px 22px;background:var(--cinza)}
-.escolha li::before{content:"";width:22px;height:22px;border-radius:50%;border:1.5px solid #c4c4bf;margin-top:3px}
-.escolha b{display:block;font-size:20px;font-weight:700;letter-spacing:-.02em;text-decoration:line-through;text-decoration-thickness:1.5px}
-.escolha span{font-size:16px}
-.escolha li.sim{background:var(--azulbg)}
-.escolha li.sim::before{border:0;background:var(--azul) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/13px no-repeat}
-.escolha li.sim b{text-decoration:none}
-.adivinhei{font-size:24px;font-weight:800;letter-spacing:-.03em;margin:30px 0 14px}
+.escolha{margin-top:12px}
+.escolha li{padding:18px 0;border-bottom:1px solid var(--fio)}
+.escolha b{display:block;font-size:26px;font-weight:700;letter-spacing:-.045em;line-height:1.15;margin-bottom:6px}
+.escolha li:not(.sim) b{position:relative;width:fit-content}
+.escolha li:not(.sim) b::after{content:"";position:absolute;left:-5px;right:-8px;top:45%;height:9px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 14' preserveAspectRatio='none'%3E%3Cpath d='M2 10C50 4 120 3 198 6' fill='none' stroke='%232B4C9B' stroke-width='2.6' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
+.escolha li.sim{border:0;margin-top:34px;padding:24px 22px;display:flow-root}
+.escolha li.sim b.etiqueta{width:fit-content;font-size:20px;letter-spacing:-.025em;margin:0 0 14px -4px}
+.escolha .objeto{float:right;width:112px;margin:-2px -8px -66px 16px;transform:rotate(5deg)}
+.adivinhei{font-size:34px;margin:78px 0 10px}
 
 /* 3. problema */
-.foto-tarefas{display:block;width:100%;max-width:440px;margin-left:auto;border-radius:22px;box-shadow:0 40px 70px -40px rgb(14 14 14/.35)}
-.fecho{font-size:22px;font-weight:800;letter-spacing:-.02em;margin:30px 0 26px}
+.fecho{font-size:26px;margin:30px 0 28px;text-wrap:balance}
 
 /* 4. conheça */
-.passos{list-style:none;margin:56px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;counter-reset:p;text-align:left}
-.passos li{counter-increment:p;background:#fff;border-radius:20px;padding:28px}
-.passos li::before{content:counter(p);display:block;font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-size:44px;line-height:1;color:var(--azul);margin-bottom:22px}
-.passos p{margin:8px 0 0;color:var(--soft);font-size:16px}
+.passos{counter-reset:p;margin-top:30px}
+.passos li{counter-increment:p;display:grid;grid-template-columns:44px minmax(0,1fr);padding:20px 0;border-top:1px solid var(--fio)}
+.passos li::before,.item .n{font-family:var(--serif);font-style:italic;font-stretch:87.5%;font-variation-settings:"opsz" 120;font-size:44px;line-height:.8;letter-spacing:-.03em}
+.passos li::before{content:counter(p);grid-row:span 2}
+.passos p{margin:6px 0 0}
 
 /* 5. caminhos */
-.mapa{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:56px;text-align:left}
-.col{border:1px solid var(--linha);border-radius:22px;padding:30px}
-.col h3{font-size:24px;letter-spacing:-.03em;margin-bottom:10px}
-.col>p{color:var(--soft);font-size:15px;margin-bottom:20px}
-.col ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
-.col li{font-size:13px;font-weight:500;border:1px solid var(--linha);border-radius:999px;padding:5px 11px}
-.col.dark{background:var(--ink);color:#fff;border-color:var(--ink)}
-.col.dark>p{color:#b5b5b0}
-.col.dark li{border-color:#ffffff30}
+.col{padding-top:44px;display:flow-root}
+.col .objeto{float:right;width:128px;margin:0 -8px 10px 18px;transform:rotate(3deg)}
+.col h3{font-size:30px;line-height:1.08;letter-spacing:-.045em;margin-bottom:14px}
+.col ul{clear:both;padding-top:4px}
+.col li{display:inline-block;background:var(--cartao);font-size:15px;line-height:1.25;padding:6px 10px;margin:0 7px 9px 0;box-shadow:0 1px 2px rgba(30,15,5,.32)}
 
 /* 6. o que você recebe */
-.grade{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:56px;text-align:left}
-.item{background:#fff;border-radius:20px;padding:28px}
-.item .n{display:block;font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-size:30px;line-height:1;color:var(--azul);margin-bottom:18px}
-.item h3{margin-bottom:8px}
-.item p{margin:0;color:var(--soft);font-size:15px}
-.item.top{background:var(--azul);color:#fff}
-.item.top .n{color:#fff}
-.item.top p{color:#dfe4fb}
+.item{display:grid;grid-template-columns:52px minmax(0,1fr);padding:20px 0;border-top:1px solid var(--fio);align-content:start}
+.item .n{font-size:32px;line-height:.9;grid-row:span 2}
+.item p{margin:6px 0 0}
+
+/* 6b. Mapa da Mina */
+.time-foto{width:min(620px,calc(100% + 16px));margin:34px -8px 34px;transform:rotate(-1deg)}
+.time{font-size:30px;letter-spacing:-.045em;margin:0 0 20px}
+.gerente .etiqueta,.destaque .etiqueta{display:block;width:fit-content;margin:0 0 14px -4px}
+.esp-tit{margin:34px 0 10px}
+.esp li:not(.destaque){position:relative;padding:12px 0 12px 22px;border-bottom:1px solid var(--fio)}
+.esp li:not(.destaque):last-child{border:0}
+.esp li:not(.destaque)::before{content:"";position:absolute;left:0;top:20px;width:8px;height:8px;background:var(--tinta);clip-path:polygon(8% 0,100% 12%,90% 100%,0 86%)}
+.destaque{margin:18px 0 22px}
+.fecho-mapa{margin-top:44px}
+.fecho-mapa .forte{font-size:26px;line-height:1.18;letter-spacing:-.04em;text-wrap:pretty}
+.fecho-mapa .btn{margin-top:26px}
+.fecho-mapa p>.letra-isa{display:block;font-size:24px;margin-top:22px;text-wrap:balance}
+.item p .letra-isa{display:inline-block;font-size:21px;line-height:1.2}
+.oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 
 /* 7. quem criou */
-.quem{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(40px,6vw,90px);align-items:start}
-.foto{position:sticky;top:110px}
-.foto img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:24px}
-.foto small{display:block;margin-top:12px;font-size:14px;color:var(--soft)}
-.quem p{font-size:18px;color:#2a2a2a}
-.quem h2{margin-bottom:30px}
-.frase{margin-top:34px;font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-size:clamp(26px,3vw,34px)!important;line-height:1.2;color:var(--azul)!important}
+.foto{margin:0 0 34px}
+.foto img{display:block;width:210px;height:auto;aspect-ratio:4/5;object-fit:cover;border:9px solid #fff;transform:rotate(-2deg);filter:drop-shadow(0 1px 1px rgba(35,20,10,.35)) drop-shadow(0 6px 9px rgba(35,20,10,.16))}
+.foto small{display:block;margin-top:16px;font-size:14px;color:var(--suave)}
+.frase{font-size:26px;line-height:1.18;letter-spacing:-.04em;margin:32px 0 0}
+.frase .letra-isa{display:block;text-wrap:balance;font-size:26px;margin-top:8px}
 
 /* 8. oferta */
-.caixa{max-width:640px;margin:48px auto 0;text-align:left;background:#fff;border-radius:28px;padding:clamp(28px,5vw,52px)}
-.incl{list-style:none;margin:0;padding:0}
-.incl li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:12px;padding:13px 0;border-bottom:1px solid var(--linha);font-size:16px}
-.incl li::before{content:"";width:20px;height:20px;border-radius:50%;margin-top:3px;background:var(--azul) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/12px no-repeat}
-.preco{text-align:center;padding-top:34px}
-.preco .v{font-size:clamp(64px,9vw,88px);font-weight:800;letter-spacing:-.06em;line-height:1}
-.preco .v small{font-size:.34em;letter-spacing:-.02em;vertical-align:1.1em;margin-right:6px}
-.preco .u{color:var(--soft);font-size:15px;margin:10px 0 24px}
-.sapato{color:var(--soft);font-size:16px;max-width:30em;margin:0 auto 28px;text-align:center}
+.caixa{padding:14px 22px 26px}
+.incl li{position:relative;padding:12px 0 12px 22px;border-bottom:1px solid var(--fio)}
+.incl li::before{content:"";position:absolute;left:0;top:20px;width:8px;height:8px;background:var(--tinta);clip-path:polygon(8% 0,100% 12%,90% 100%,0 86%)}
+.preco{text-align:center;padding:30px 0 26px}
+.preco .v{font-size:92px;font-weight:700;letter-spacing:-.07em;line-height:.95}
+.preco .v small{font-size:.32em;font-weight:400;letter-spacing:-.03em;vertical-align:1.35em;margin-right:7px}
+.preco .u{margin:8px 0 0;font-size:23px;transform-origin:50% 50%}
+.garantia{text-align:center;font-size:15px;margin:14px 0 0}
 
 /* 9. perguntas */
-details{border-bottom:1px solid var(--linha)}
-summary{cursor:pointer;padding:22px 0;font-size:20px;font-weight:700;letter-spacing:-.02em;list-style:none;display:flex;justify-content:space-between;gap:16px}
+details{border-bottom:1px solid var(--fio)}
+summary{cursor:pointer;padding:19px 0;font-size:19px;font-weight:650;letter-spacing:-.03em;line-height:1.25;list-style:none;display:flex;justify-content:space-between;gap:18px}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"+";font-weight:400;font-size:26px;line-height:1;color:var(--azul);transition:transform .2s}
+summary::after{content:"+";font-weight:400;font-size:26px;line-height:.9;transition:transform .2s}
 details[open] summary::after{transform:rotate(45deg)}
-details p{color:var(--soft);margin:0 0 22px}
+details p{margin:0 0 22px;max-width:38em}
 
 /* 10. fechamento */
-.fim{background:var(--ink);color:#fff;text-align:center}
-.fim h2{font-size:clamp(40px,6vw,76px)}
-.fim em{color:#9db0ff}
-.fim p{margin:26px auto 38px;max-width:28em;font-size:19px;color:#b5b5b0}
-footer{background:var(--ink);color:#8d8d88;padding:0 0 34px;font-size:14px}
-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;border-top:1px solid #ffffff1f;padding-top:26px}
+.fim{padding-bottom:70px}
+.fim h2{font-size:42px}
+.fim .objeto{width:330px;margin:44px auto 0;transform:rotate(-8deg)}
+.fim .btn{margin-top:26px}
+footer{font-size:14px;padding-bottom:30px}
+footer .wrap>*{display:block;width:fit-content;margin-bottom:4px}
 
-@media(max-width:880px){
-  nav .links{display:none}
-  nav .ir{margin-left:auto}
-  .hero,.dois,.quem{grid-template-columns:minmax(0,1fr)}
-  .mapa,.grade,.passos{grid-template-columns:minmax(0,1fr)}
-  .foto-tarefas{margin:0 auto}
-  .foto{position:relative;top:0;max-width:380px}
-  .hero{padding-top:14px}
-  .hero .btn{width:100%}
+@media(min-width:881px){
+  body{font-size:18px}
+  .wrap{padding-inline:40px}
+  .band{padding-block:84px}
+  h1{font-size:clamp(54px,5.3vw,64px)}h2{font-size:50px;margin-bottom:32px}h3{font-size:22px}
+  .btn{display:inline-block;padding:20px 34px;max-width:420px}
+  nav .wrap{height:76px}nav .links{display:flex}nav .ir{margin-left:0}
+  .hero,.dois{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:0 90px;align-items:start}
+  .hero{align-items:start;padding-block:36px 84px}.hero>div:first-child{padding-top:34px}.fone{height:510px}
+  .hero .bussola{width:228px;margin:10px 0 10px 26px}
+  .hero .sub{font-size:19px;margin:30px 0 30px}
+  .hero .lado{margin:0}
+  .dois{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .ident{row-gap:0}.ident>div:last-child,.ident .escolha{display:contents}
+  .ident .txt{grid-column:1;grid-row:1/3}.ident li,.ident .adivinhei,.ident .adivinhei~*{grid-column:2}.ident li:first-child{padding-top:0}
+  .ident li.sim{grid-column:1;grid-row:3/6;margin:56px 0 0;padding:30px;align-self:start}.ident li.sim .objeto{width:124px;margin:-6px 0 -58px 24px}
+  .ident .adivinhei{grid-row:3;margin:62px 0 14px}.ident .adivinhei+p{grid-row:4}.ident .btn{grid-row:5;justify-self:start;align-self:start;margin-top:8px}
+  .passos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px;margin-top:48px}
+  .passos li{display:block;padding-top:24px}.passos li::before{display:block;font-size:60px;margin-bottom:20px}
+  .mapa{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:52px;margin-top:24px}
+  .col .objeto{float:none;height:250px;width:auto;margin:0 0 28px}
+  .mapa:not(:has(.col:nth-child(2) .objeto)) .objeto{display:none}
+  .col h3{font-size:29px}
+  .grade{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 44px;margin-top:20px}
+  .item{padding:24px 0 30px}
+  .mapa-sec .dois{align-items:center}
+  .time-foto{margin:0;width:calc(100% + 30px)}
+  .time{font-size:36px;margin-top:64px}
+  .cartao{padding:30px}
+  .esp{columns:2;column-gap:56px}.esp li{break-inside:avoid}
+  .fecho-mapa{max-width:660px}.fecho-mapa .forte{font-size:32px}
+  .quem{display:grid;grid-template-columns:300px minmax(0,640px);gap:90px}
+  .foto{position:sticky;top:120px;align-self:start}.foto img{width:290px}
+  .frase{font-size:32px}.frase .letra-isa{font-size:31px}
+  .oferta{display:grid;grid-template-columns:minmax(0,1fr) 560px;gap:60px}
+  .caixa{padding:20px 38px 38px}.caixa .btn{display:block;max-width:none}
+  .perg-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:60px}
+  .fim .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:50px;align-items:center}
+  .fim h2{font-size:60px}.fim .objeto{width:420px;margin:0}
+  footer .wrap{display:flex;gap:24px}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.cena,.dedo,.prog i{transition:none}}
-
-/* Seção do Mapa da Mina (time de agentes), no visual da parte 2 do manual do Mapa */
-.mapa-sec{background:var(--blubg)}
-.mapa-sec .intro{max-width:40em;margin:0 auto}
-.mapa-sec .intro p{font-size:18px;margin:0 0 18px}
-.mapa-sec .intro p:first-of-type{font-size:20px;color:var(--soft)}
-.mapa-sec h3.time{font-family:"Source Serif 4",Georgia,serif;font-style:italic;font-weight:600;font-size:clamp(26px,3vw,34px);color:var(--blu);text-align:center;margin:clamp(48px,6vw,72px) 0 24px;letter-spacing:-.01em}
-.gerente{max-width:980px;margin:0 auto 34px;background:#fff;border:1.5px solid var(--linha);border-left:5px solid #E5432E;border-radius:16px;padding:22px 26px;font-size:17px}
-.gerente b,.esp b{color:#E5432E;font-weight:700}
-.esp-tit{max-width:980px;margin:0 auto 16px;font-size:17px}
-.esp{list-style:none;margin:0 auto;padding:0;max-width:980px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.esp li{background:#fff;border:1.5px solid var(--linha);border-radius:14px;padding:16px 20px;font-size:16px;line-height:1.5}
-.mapa-sec .fecho-mapa{max-width:40em;margin:clamp(40px,5vw,60px) auto 0;text-align:center}
-.mapa-sec .fecho-mapa p{font-size:18px;margin:0 0 14px}
-.mapa-sec .fecho-mapa p.forte{font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:clamp(22px,2.4vw,28px);line-height:1.25;color:var(--ink)}
-.mapa-sec .fecho-mapa .btn{margin-top:18px}
-.esp li.destaque{grid-column:1/-1;background:#FCEDE4;border:1.5px solid #f3d6c8;border-left:5px solid #E5432E;padding:22px 26px;font-size:18.5px;line-height:1.55}
-.esp li.destaque b{display:block;font-size:22px;margin-bottom:6px}
-@media (max-width:760px){.esp li.destaque{padding:18px 20px;font-size:17.5px}.esp{grid-template-columns:minmax(0,1fr)}.gerente{padding:18px 20px}}
-</style>
-<style>
-/* Estética Tomate (escolhida 19/12): títulos vermelho-tomate, selecionados em azul, creme alternado */
-:root{--ink:#1B1B1B;--soft:#3d3a36;--azul:#E5432E;--azul2:#C9321F;--azulbg:#FDE8E3;--cinza:#FBF5E9;--linha:#EADFCB;--blu:#3F63A8;--blubg:#E6ECF7}
-body{background:#fff}
-h1,h2{font-family:"Source Serif 4",Georgia,serif;font-weight:600;letter-spacing:-.02em;line-height:1.02;color:#E5432E}
-h1{font-size:clamp(48px,6.4vw,88px)}
-.fim h2{color:#fff}
-em,.it{font-family:"Source Serif 4",Georgia,serif;font-style:italic;font-weight:600;color:var(--blu);font-size:1em}
-nav .marca i{background:#E5432E}nav .ir{background:#E5432E}
-.escolha li{background:#fff;border:1px solid var(--linha)}
-.escolha li.sim{background:var(--blu);color:#fff;border-color:var(--blu)}
-.escolha li.sim::before{background-color:#F2C230}
-.tela .ops span.sel{border-color:var(--blu);background:var(--blubg)}.tela .ops span.sel::before{border-color:var(--blu)}.tela .cont-btn.ativo,.tela .prog i{background:var(--blu)}
-.passos li::before,.item .n{font-family:"Source Serif 4",serif;font-style:normal;color:#E5432E}
-.passos li{box-shadow:0 20px 40px -30px rgb(0 0 0/.35)}
-.col{background:#fff}.col.dark{background:var(--blu);border-color:var(--blu)}.col.dark>p{color:#dce4f5}
-.item{box-shadow:0 20px 40px -30px rgb(0 0 0/.3)}
-.item.top{background:var(--blu)}.item.top .n{color:#F2C230}
-.frase{font-family:"Source Serif 4",serif!important;font-style:italic!important;color:var(--blu)!important}
-.preco .v{font-family:"Source Serif 4",serif;font-weight:600;color:#E5432E}
-.incl li::before{background-color:#2E9E6E}
-.fim{background:#E5432E}.fim em{color:#FFE6A3}.fim p{color:#ffe1da}footer{background:#E5432E;color:#ffd2c9}footer .wrap{border-color:#ffffff40}
-.fim .btn{background:#fff;color:#E5432E}
-
-/* tamanhos menores (pedido dela 19/12) */
-.titulo{font-size:clamp(34px,9.6vw,44px);line-height:1.12}
-@media(min-width:881px){.titulo{font-size:clamp(44px,4.8vw,66px)}}
-h2{font-size:clamp(32px,3.8vw,48px);line-height:1.15}
-.fim h2{font-size:clamp(32px,4.6vw,56px)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
 </style>
 <!-- Pixel da Meta, só da Bússola. A compra (Purchase) é enviada pela Greenn, não por esta página. -->
 <script>
@@ -259,7 +218,7 @@ if (PIXEL_META) {
 <body>
 
 <nav><div class="wrap">
-  <a class="marca" href="#topo"><i aria-hidden="true"></i>bússola</a>
+  <a class="marca" href="#topo">bússola</a>
   <div class="links"><a href="#como">Como funciona</a><a href="#recebe">O que você recebe</a><a href="#perguntas">Perguntas</a></div>
   <a class="ir" href="#oferta" data-checkout>Quero a minha</a>
 </div></nav>
@@ -267,45 +226,20 @@ if (PIXEL_META) {
 <!-- 1. abertura -->
 <header id="topo"><div class="wrap hero">
   <div>
-    <h1 class="titulo">Descubra em 10<br> minutos o negócio<br> digital que cabe na<br> <em>sua vida de mãe</em>.</h1>
+    <h1 class="titulo">Descubra em 10 minutos o <b>negócio digital</b> que cabe na <em>sua vida de mãe</em>.</h1>
+    <img class="objeto bussola" src="marca/bussola-p.webp" width="560" height="507" alt="" fetchpriority="high">
     <p class="sub">A Bússola é um quiz que cruza a sua rotina, a sua rede de apoio, as suas habilidades e o quanto você pode investir, e te mostra 3 fontes de renda dentro do mesmo negócio digital.</p>
     <a class="btn grande" href="#oferta" data-checkout>Quero descobrir o negócio digital ideal para mim por R$27</a>
     <p class="nota"><b>7 dias de garantia.</b> Pagamento único. Sem mensalidade. Sem curso de 40 horas.</p>
   </div>
-  <div>
-  <div class="fone" aria-label="Três perguntas do quiz sendo respondidas e um exemplo completo do resultado da Bússola, rolando no celular" role="img">
+  <div class="lado">
+  <p class="veja letra-isa">Veja como é o resultado que você vai receber</p>
+  <p class="como"><span class="no-toque">(toque no celular e role pra ver uma amostra)</span><span class="no-mouse">(pode rolar o mouse dentro do celular pra ver uma amostra)</span></p>
+  <div class="fone">
     <div class="tela" id="tela">
-      <div class="ilha"></div>
-      <div class="topo"><span>21:40</span><span>●●● ◼</span></div>
-      <div class="app"><i></i>bússola</div>
-      <div class="cena" data-c="0">
-        <div class="prog"><i style="width:30%"></i></div>
-        <p class="cont">Aparecer ou não aparecer</p>
-        <p class="perg">Mostrar a sua rotina, sua casa e seus filhos na internet:</p>
-        <div class="ops"><span>Tranquilo, com os meus limites</span><span data-alvo>Eu apareço, mas casa e filhos ficam de fora</span><span>Quero zero exposição pessoal</span></div>
-        <div class="cont-btn">Continuar</div>
-      </div>
-      <div class="cena" data-c="1">
-        <div class="prog"><i style="width:45%"></i></div>
-        <p class="cont">A sua rotina de verdade</p>
-        <p class="perg">E como esse tempo aparece?</p>
-        <div class="ops"><span>Picadinho, ao longo do dia</span><span data-alvo>Num bloco, à noite</span><span>Enquanto as crianças estão na escola</span><span>Varia muito de semana pra semana</span></div>
-        <div class="cont-btn">Continuar</div>
-      </div>
-      <div class="cena" data-c="2">
-        <div class="prog"><i style="width:52%"></i></div>
-        <p class="cont">A sua rotina de verdade</p>
-        <p class="perg">Se você precisar de um tempo livre, tem alguém que assume as crianças?</p>
-        <div class="ops"><span>Sim, a qualquer momento (companheiro ou companheira, família, babá)</span><span data-alvo>Em alguns horários combinados</span><span>Não, praticamente sou eu o tempo todo</span></div>
-        <div class="cont-btn">Continuar</div>
-      </div>
-      <div class="cena" data-c="3">
-        <div class="calc"><div class="n">21</div><p>formas de ganhar dinheiro<br>cruzadas com as suas respostas</p><div class="prog"><i style="width:0%"></i></div></div>
-      </div>
-      <div class="cena res on" data-c="4">
-        <div class="rola" id="rola"><img src="res1.jpg?v=2" width="585" height="6387" alt=""><img src="res2.jpg?v=2" width="585" height="6387" alt=""><img src="res3.jpg?v=2" width="585" height="6386" alt=""><img src="res4.jpg" width="585" height="1487" alt=""></div>
-      </div>
-      <div class="dedo" id="dedo"></div>
+      <div class="barra"><span>21:40</span><i></i><svg viewBox="0 0 66 13" fill="currentColor" aria-hidden="true"><rect x="0" y="8" width="3" height="5" rx="1"/><rect x="5" y="5.5" width="3" height="7.5" rx="1"/><rect x="10" y="3" width="3" height="10" rx="1"/><rect x="15" y="0" width="3" height="13" rx="1"/><path d="M31 13l2.6-3.2a4 4 0 0 0-5.2 0zM26.3 7.2l1.3 1.6a5.4 5.4 0 0 1 6.8 0l1.3-1.6a7.5 7.5 0 0 0-9.4 0zM23.8 4.1l1.3 1.6a9.4 9.4 0 0 1 11.8 0l1.3-1.6a11.5 11.5 0 0 0-14.4 0z"/><rect x="43.5" y=".5" width="19" height="12" rx="3.5" fill="none" stroke="currentColor" opacity=".5"/><rect x="45" y="2" width="14" height="9" rx="2"/><rect x="64" y="4.5" width="1.6" height="4" rx=".8" opacity=".5"/></svg></div>
+      <div class="rola" id="rola" tabindex="0" role="region" aria-label="Amostra de um resultado da Bússola"><img src="marca/amostra-1.webp" width="780" height="1600" alt="Começo de um resultado de exemplo: Oi, Marina! Tenho uma recomendação que é a sua cara!"><img data-src="marca/amostra-2.webp" width="780" height="6412" alt="O caminho da Marina, a oportunidade enxergada nela e as três fontes de renda do negócio."><a class="btn" href="#oferta" data-checkout>Quero a minha Bússola</a></div>
+      <button class="abrir" id="abrir" type="button"><span>Toque e role</span></button>
     </div>
   </div>
   <p class="fone-nota">Exemplo ilustrativo. O seu resultado é montado a partir das suas respostas.</p>
@@ -313,39 +247,39 @@ if (PIXEL_META) {
 </div></header>
 
 <!-- 2. identificação -->
-<section class="band cinza"><div class="wrap dois">
+<section class="band"><div class="wrap dois ident">
   <div class="txt">
-    <h2>Ninguém te contou essa parte, né?</h2>
-    <p style="margin-top:28px">Faculdade, emprego estável, casar, ter filhos. O plano que te ensinaram funcionou direitinho até chegar justo na parte mais importante.</p>
+    <h2>Ninguém te contou <b>essa parte,</b> <em>né?</em></h2>
+    <p>Faculdade, emprego estável, casar, ter filhos. O plano que te ensinaram funcionou direitinho até chegar justo na parte mais importante.</p>
     <p>Aí, de repente, só sobraram duas escolhas.</p>
   </div>
   <div>
     <ul class="escolha">
-      <li style="background:#fff"><div><b>Voltar a trabalhar</b><span>e perder as manhãs, a saída da escola e a infância que não volta.</span></div></li>
-      <li style="background:#fff"><div><b>Ficar em casa</b><span>e abrir mão do próprio dinheiro e da independência que você tinha antes.</span></div></li>
-      <li class="sim"><div><b>Você quer a terceira opção.</b><span>Manhãs tranquilas, buscar na escola, parquinho numa terça qualquer. E o seu dinheiro entrando.</span></div></li>
+      <li><div><b>Voltar a trabalhar</b><span>e perder as manhãs, a saída da escola e a infância que não volta.</span></div></li>
+      <li><div><b>Ficar em casa</b><span>e abrir mão do próprio dinheiro e da independência que você tinha antes.</span></div></li>
+      <li class="sim cartao"><div><b class="etiqueta">Você quer a terceira opção.</b><img class="objeto" src="marca/voce-vendeu.webp" width="360" height="726" alt="" loading="lazy"><span>Manhãs tranquilas, buscar na escola, parquinho numa terça qualquer. E o seu dinheiro entrando.</span></div></li>
     </ul>
-    <p class="adivinhei">Adivinhei?</p>
+    <p class="adivinhei letra-isa">Adivinhei?</p>
     <p>Nós, mulheres que amamos uma chuva de money money, não deixamos de querer isso só porque viramos mães. E a gente valoriza demais a infância dos nossos filhos pra aceitar um trabalho que nos impeça de viver ela.</p>
-    <a class="btn" href="#oferta" data-checkout style="margin-top:10px">Quero a terceira opção</a>
+    <a class="btn" href="#oferta" data-checkout>Quero a terceira opção</a>
   </div>
 </div></section>
 
 <!-- 3. o problema real -->
-<section class="band"><div class="wrap centro">
-  <div class="txt" style="max-width:640px;margin:0 auto">
-    <h2>O seu problema nunca foi capacidade. Foi <em>direção</em>.</h2>
-    <p style="margin-top:28px">Você sabe que o digital é o caminho. Mas qual? Conteúdo, afiliado, infoproduto, serviço, canal dark? Tem um milhão de gurus falando de um milhão de coisas, e você não tem tempo pra testar todas.</p>
+<section class="band"><div class="wrap dois">
+  <h2>O seu problema nunca foi capacidade. <b>Foi</b> <em>direção</em>.</h2>
+  <div class="txt">
+    <p>Você sabe que o digital é o caminho. Mas qual? Conteúdo, afiliado, infoproduto, serviço, canal dark? Tem um milhão de gurus falando de um milhão de coisas, e você não tem tempo pra testar todas.</p>
     <p>Com 45 minutos de soneca, duas horas depois que as crianças dormem ou quatro horas enquanto estão na escola, você não pode gastar o seu tempo no caminho errado. Muito menos escolher algo que não combina com você e largar no meio.</p>
-    <p class="fecho">Direção é exatamente o que a Bússola entrega.</p>
+    <p class="fecho letra-isa">Direção é exatamente o que a Bússola entrega.</p>
     <a class="btn" href="#oferta" data-checkout>Me mostra o meu caminho</a>
   </div>
 </div></section>
 
 <!-- 4. conheça -->
-<section class="band cinza" id="como"><div class="wrap centro">
-  <h2>Conheça a <em>Bússola</em></h2>
-  <p class="sub" style="margin-top:22px">Um quiz sobre o que você sabe fazer, o que você ama, como gosta de trabalhar, a sua rotina de verdade e o tamanho do negócio que você quer. Você responde em cerca de 10 minutos e o resultado completo fica pronto em poucos minutos.</p>
+<section class="band cinza" id="como"><div class="wrap">
+  <h2><b>Conheça</b> <em>a Bússola</em></h2>
+  <p class="sub">Um quiz sobre o que você sabe fazer, o que você ama, como gosta de trabalhar, a sua rotina de verdade e o tamanho do negócio que você quer. Você responde em cerca de 10 minutos e o resultado completo fica pronto em poucos minutos.</p>
   <ol class="passos">
     <li><h3>Você responde</h3><p>Perguntas sobre você, a sua rotina e as suas preferências. Sem resposta certa.</p></li>
     <li><h3>A Bússola cruza tudo</h3><p>Habilidades, rotina, rede de apoio, o problema que você já sabe resolver, quanto você quer investir.</p></li>
@@ -354,16 +288,17 @@ if (PIXEL_META) {
 </div></section>
 
 <!-- 5. os 3 caminhos -->
-<section class="band"><div class="wrap centro">
-  <h2>Tem lugar pra você, <em>mesmo</em> se não quiser aparecer.</h2>
-  <p class="sub" style="margin-top:22px">A Bússola mostra qual destes três grandes caminhos combina mais com você:</p>
+<section class="band"><div class="wrap">
+  <h2><b>Tem lugar pra você,</b> <em>mesmo se não quiser aparecer.</em></h2>
+  <p class="sub">A Bússola mostra qual destes três grandes caminhos combina mais com você:</p>
   <div class="mapa">
     <div class="col">
+      <img class="objeto" src="marca/celular-tripe.webp" width="420" height="735" alt="" loading="lazy">
       <h3>Conteúdo com rosto</h3>
       <p>A sua personalidade, o seu jeito de falar e a sua história viram o seu ativo comercial.</p>
       <ul><li>Produtos digitais próprios</li><li>Publi e parcerias com marcas</li><li>UGC (vídeos pra marcas, fora do seu perfil)</li><li>Afiliados</li><li>Serviços próprios</li><li>Produtos físicos próprios</li><li>Pagamento das plataformas por visualização</li></ul>
     </div>
-    <div class="col dark">
+    <div class="col">
       <h3>Conteúdo dark</h3>
       <p>Um negócio de conteúdo sem mostrar o rosto: narrativas com IA, vídeos em POV só com as mãos, tutoriais de tela, personagens.</p>
       <ul><li>Pagamento das plataformas por visualização</li><li>Afiliados de produtos digitais e ferramentas</li><li>Afiliados de produtos físicos</li><li>Produto digital próprio</li><li>Publi e parcerias com marcas</li><li>UGC sem mostrar o rosto</li><li>Newsletter e comunidade</li></ul>
@@ -377,33 +312,35 @@ if (PIXEL_META) {
 </div></section>
 
 <!-- 6. o que você recebe -->
-<section class="band cinza" id="recebe"><div class="wrap centro">
-  <h2>O que você <em>recebe</em></h2>
+<section class="band cinza" id="recebe"><div class="wrap">
+  <h2><b>O que</b> <em>você recebe</em></h2>
   <div class="grade">
     <div class="item"><span class="n">01</span><h3>O seu grande caminho</h3><p>E o porquê dele combinar com você.</p></div>
-    <div class="item top"><span class="n">02</span><h3>A oportunidade que eu enxerguei em você</h3><p>Não é "seu perfil é comunicativo". É uma tese de negócio, com o público certo pra comprar de você.</p></div>
+    <div class="item"><span class="n">02</span><h3>A oportunidade que eu enxerguei em você</h3><p>Não é "seu perfil é comunicativo". É uma tese de negócio, com o público certo pra comprar de você.</p></div>
     <div class="item"><span class="n">03</span><h3>As 3 fontes de dinheiro escolhidas pra você</h3><p>Não são três opções pra escolher uma: as três vendem pro mesmo público, com o mesmo conteúdo.</p></div>
-    <div class="item top"><span class="n">04</span><h3>Um trabalho, três rendas</h3><p>Como um único conteúdo seu vira dinheiro nas três fontes ao mesmo tempo.</p></div>
+    <div class="item"><span class="n">04</span><h3>Um trabalho, três rendas</h3><p>Como um único conteúdo seu vira dinheiro nas três fontes ao mesmo tempo.</p></div>
     <div class="item"><span class="n">05</span><h3>Cada fonte por dentro</h3><p>Por que ela é pra você, por onde eu começaria no seu lugar e o que você pode fazer com ela.</p></div>
     <div class="item"><span class="n">06</span><h3>Quanto custa e como cabe na sua rotina</h3><p>O que cada fonte pede pra começar e em que pedaço do seu dia ela cabe.</p></div>
     <div class="item"><span class="n">07</span><h3>O que eu recomendo pra você começar</h3><p>As ferramentas e os produtos que eu indicaria pra uma amiga, só os que resolvem o seu próximo passo.</p></div>
-    <div class="item"><span class="n">08</span><h3>As outras possibilidades do caminho</h3><p>Pra você conhecer e trocar se o coração pedir.</p></div>
+    <div class="item"><span class="n">08</span><h3>As outras possibilidades do caminho</h3><p>Pra você conhecer e trocar <span class="letra-isa">se o coração pedir.</span></p></div>
     <div class="item"><span class="n">09</span><h3>Os meus princípios pra você não travar</h3><p>A armadilha da estudante, constância de verdade, IA em tudo e copy pra revisar o que a IA escreve.</p></div>
   </div>
 </div></section>
 
 <!-- 6b. Mapa da Mina -->
 <section class="band mapa-sec" id="mapa"><div class="wrap">
-  <h2 class="centro">A Bússola te mostra o caminho. O Mapa da Mina <em>caminha com você</em>.</h2>
-  <div class="intro" style="margin-top:30px">
+  <div class="dois"><div>
+  <h2>A Bússola te mostra o caminho. <b>O Mapa da Mina</b> <em>caminha com você</em>.</h2>
+  <div class="intro">
     <p>Descobrir o seu negócio é o primeiro passo. Depois vem a parte em que a maioria trava: fazer.</p>
     <p>O Mapa da Mina é um time de agentes de inteligência artificial treinado com as respostas que você deu na Bússola e com as habilidades específicas para fazer as tarefas das 3 fontes de renda que ela escolheu pra você. Eles colocam a mão na massa, você revisa e decide.</p>
   </div>
+  </div><img class="objeto time-foto" src="marca/time-robos.webp" width="1160" height="581" alt="" loading="lazy"></div>
   <h3 class="time">O seu time</h3>
-  <div class="gerente"><b>Gerente da Mina.</b> É com ela que você conversa. Ela sabe o seu tempo de cada semana, escolhe a próxima tarefa, chama o especialista certo, faz as suas 3 fontes andarem juntas e te mostra quanto falta pra cada conquista.</div>
+  <div class="gerente cartao"><b class="etiqueta">Gerente da Mina<span class="oculto">.</span></b> É com ela que você conversa. Ela sabe o seu tempo de cada semana, escolhe a próxima tarefa, chama o especialista certo, faz as suas 3 fontes andarem juntas e te mostra quanto falta pra cada conquista.</div>
   <p class="esp-tit"><b>Os especialistas</b> (você recebe só os que as suas fontes usam):</p>
+  <div class="destaque cartao"><b class="etiqueta vinho">Roteirista</b> Escreve os roteiros dos seus vídeos e Stories na sua voz, a partir do que você viveu de verdade, com a direção de cada fala, o texto pro teleprompter e a sequência de Stories de cada venda.</div>
   <ul class="esp">
-    <li class="destaque"><b>Roteirista</b> Escreve os roteiros dos seus vídeos e Stories na sua voz, a partir do que você viveu de verdade, com a direção de cada fala, o texto pro teleprompter e a sequência de Stories de cada venda.</li>
     <li><b>Entrevistadora:</b> te entrevista, uma pergunta por vez, e transforma o que você sabe numa oferta: pra quem vender, qual problema resolver, qual produto criar e por quanto.</li>
     <li><b>Criadora de produto:</b> monta o seu produto (guia, checklist, modelo, aula) e os complementos que fazem cada compra valer mais.</li>
     <li><b>Copy:</b> escreve tudo que vende: página de vendas, legendas, a mensagem que chega pra quem comenta, propostas. E te explica o porquê, pra você aprender a revisar.</li>
@@ -418,36 +355,36 @@ if (PIXEL_META) {
   </ul>
   <div class="fecho-mapa">
     <p class="forte">Eles fazem o trabalho pesado para que você gaste o seu precioso tempo só com o que realmente importa.</p>
-    <p>Você instala uma vez, no ChatGPT ou no Claude, com o passo a passo, e a partir daí é só conversar. Não precisa saber nada de IA.</p>
-    <p>O Mapa é opcional e nasce das suas respostas, por isso a Bússola vem primeiro.</p>
+    <p>Você instala uma vez, no ChatGPT ou no Claude, com o passo a passo, e a partir daí é só conversar. <span class="letra-isa">Não precisa saber nada de IA.</span></p>
+    <p><b>O Mapa é opcional</b> e nasce das suas respostas, por isso a Bússola vem primeiro.</p>
     <a class="btn grande" href="#oferta" data-checkout>Quero começar pela Bússola</a>
   </div>
 </div></section>
 
 <!-- 7. quem criou -->
 <section class="band"><div class="wrap quem">
-  <div><div class="foto"><img src="isadora.jpg" alt="Isadora Diogo Lenz" width="800" height="800"><small>Isadora Diogo Lenz, criadora da Bússola</small></div></div>
+  <div><div class="foto"><img src="marca/isa.webp" loading="lazy" alt="Isadora Diogo Lenz" width="800" height="800"><small>Isadora Diogo Lenz, criadora da Bússola</small></div></div>
   <div>
-    <h2>Oi, eu sou a <em>Isa</em>.</h2>
+    <h2><b>Oi,</b> eu sou <em>a Isa.</em></h2>
     <p>Tenho 34 anos, um menino de 4 e uma menina de 2. Sou formada em direito, advoguei por dois anos em São Paulo até quase perder todos os cabelos da cabeça e decidir que aquela vida não era pra mim.</p>
     <p>Resolvi empreender como Consultora de Moda e fui muito feliz na profissão até meu filho mais velho nascer e eu perceber que não estava disposta a sacrificar meus sábados ao lado do meu filho e do meu marido para atender.</p>
     <p>Foi assim que eu comecei a criar conteúdo sobre maternidade consciente, um tema que eu amo, na expectativa de ser uma super influenciadora famosa que ganha milhões na internet. Não foi bem assim…</p>
-    <p>Criei conteúdo por um ano e só ganhava recebidos e vocês sabem, né? Recebido não paga boleto.</p>
+    <p>Criei conteúdo por um ano e só ganhava recebidos e vocês sabem, né? <b>Recebido não paga boleto.</b></p>
     <p>Mas eu tinha certeza que o caminho pra viver intensamente a maternidade como eu queria e continuar ganhando dinheiro era o digital.</p>
     <p>Então mergulhei de cabeça e estudei todos os caminhos possíveis e testei vários. Vendi serviços tanto de consultoria de moda como de marketing digital. Criei um canal dark no YouTube. Criei conteúdo. Muito conteúdo.</p>
     <p>Foi esse ano que eu dei de cara com o formato YAP e construí a minha narrativa em volta de encontrar esse negócio digital que coubesse na vida de uma mãe de duas crianças pequenas.</p>
-    <p>Até descobrir que meu sonho era ter tido uma Bússola e criei ela pensando em você. Você mesma, que também quer viver a infância dos seus filhos sem precisar abrir mão de ter o seu próprio dinheiro.</p>
+    <p>Até descobrir que <b>meu sonho era ter tido uma Bússola</b> e criei ela pensando em você. Você mesma, que também quer viver a infância dos seus filhos sem precisar abrir mão de ter o seu próprio dinheiro.</p>
     <p>A Bússola teria me poupado de muitas tentativas que não faziam sentido pra vida que eu tinha e nem pra vida que eu queria viver.</p>
     <p>Eu vivia na angústia de sentir que já deveria ter descoberto o que eu queria e deixei (várias vezes) as dúvidas me paralisarem.</p>
     <p>Hoje tenho uma audiência fiel e engajada e uma esteira de produtos que são entregues com toda a minha expertise, mas não com o meu tempo.</p>
-    <p class="frase">Eu encontrei o meu caminho e por isso sei que posso te ajudar a encontrar o seu.</p>
+    <p class="frase">Eu encontrei o meu caminho e por isso sei que <span class="letra-isa">posso te ajudar a encontrar o seu.</span></p>
   </div>
 </div></section>
 
 <!-- 8. oferta -->
-<section class="band cinza" id="oferta"><div class="wrap centro">
-  <h2>A sua <em>Bússola</em></h2>
-  <div class="caixa">
+<section class="band cinza" id="oferta"><div class="wrap oferta">
+  <h2><b>A sua</b> <em>Bússola</em></h2>
+  <div class="caixa cartao">
     <ul class="incl">
       <li>Quiz completo, em cerca de 10 minutos</li>
       <li>O seu grande caminho e o porquê</li>
@@ -458,15 +395,16 @@ if (PIXEL_META) {
       <li>As outras possibilidades do caminho</li>
       <li>Resultado salvo pra você voltar quando quiser</li>
     </ul>
-    <div class="preco"><div class="v"><small>R$</small>27</div><p class="u">pagamento único</p></div>
+    <div class="preco"><div class="v"><small>R$</small>27</div><p class="u letra-isa">pagamento único</p></div>
     <div class="centro"><a class="btn" href="#oferta" data-checkout>Quero a minha Bússola</a></div>
-    <p class="centro" style="margin:14px 0 0;font-size:15px">Você tem 7 dias de garantia.</p>
+    <p class="garantia">Você tem 7 dias de garantia.</p>
   </div>
 </div></section>
 
 <!-- 9. perguntas -->
-<section class="band" id="perguntas"><div class="wrap estreito">
-  <h2 class="centro" style="margin-bottom:36px">Perguntas <em>frequentes</em></h2>
+<section class="band" id="perguntas"><div class="wrap perg-g">
+  <h2><b>Perguntas</b> <em>frequentes</em></h2>
+  <div>
   <details><summary>Como eu recebo?</summary><p>Logo depois da compra, você recebe um e-mail pra criar a sua senha. Entra com o seu e-mail e já faz o quiz aqui no site. As suas respostas e o seu resultado ficam salvos.</p></details>
   <details><summary>Quanto tempo leva?</summary><p>Cerca de 10 minutos pra responder. O resultado fica pronto em poucos minutos.</p></details>
   <details><summary>Preciso já ter um negócio ou seguidores?</summary><p>Não. A Bússola funciona pra quem começa do zero, e várias fontes de dinheiro não dependem de audiência.</p></details>
@@ -475,14 +413,15 @@ if (PIXEL_META) {
   <details><summary>E se eu já crio conteúdo?</summary><p>Melhor ainda. A Bússola mostra como transformar a atenção que você já tem em dinheiro.</p></details>
   <details><summary>Já tentei e não deu certo.</summary><p>Talvez você tenha tentado o negócio certo pra outra pessoa. A Bússola existe exatamente pra isso.</p></details>
   <details><summary>E se eu não concordar com o resultado?</summary><p>Você pode explorar as outras possibilidades do seu caminho e trocar.</p></details>
+  </div>
 </div></section>
 
 <!-- 10. fechamento -->
-<section class="band fim"><div class="wrap">
-  <h2>Você não está atrasada.<br>Só está <em>começando</em>.</h2>
+<section class="band fim"><div class="wrap"><div>
+  <h2><b>Você não está atrasada.</b><br>Só está <em>começando</em>.</h2>
   <p>Dez minutos agora pra parar de testar no escuro e saber exatamente pra onde ir.</p>
   <a class="btn grande" href="#oferta" data-checkout>Quero a minha Bússola</a>
-</div></section>
+</div><img class="objeto" src="marca/bussola.webp" width="860" height="779" alt="" loading="lazy"></div></section>
 
 <footer><div class="wrap"><span>Bússola · Isadora Diogo Lenz</span><a href="/privacidade.html">Política de privacidade</a></div></footer>
 
@@ -495,41 +434,16 @@ const origem = new URLSearchParams(location.search), checkout = new URL(CHECKOUT
 origem.forEach((v, k) => { if (/^(utm_\w+|fbclid|src|sck)$/.test(k)) checkout.searchParams.set(k, v); });
 document.querySelectorAll("[data-checkout]").forEach(a => { a.href = checkout.href; });
 
-/* celular do topo: o quiz sendo respondido, em loop */
+/* celular do topo: no toque, só rola depois que a pessoa abre, pra não prender a página; no mouse, rola direto */
 (function(){
-  const tela=document.getElementById("tela"), dedo=document.getElementById("dedo");
-  if(!tela||matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const cenas=[...tela.querySelectorAll(".cena")];
-  const esperar=ms=>new Promise(r=>setTimeout(r,ms));
-  function mostrar(i){ cenas.forEach((c,k)=>c.classList.toggle("on",k===i)); }
-  async function tocar(el){
-    const t=tela.getBoundingClientRect(), r=el.getBoundingClientRect();
-    dedo.style.left=(r.left-t.left+r.width*0.7-13)+"px"; dedo.style.top=(r.top-t.top+r.height/2-13)+"px";
-    await esperar(800); dedo.classList.add("toque"); await esperar(160); dedo.classList.remove("toque");
-  }
-  function limpar(){ tela.querySelectorAll(".sel").forEach(e=>e.classList.remove("sel")); tela.querySelectorAll(".cont-btn").forEach(e=>e.classList.remove("ativo")); }
-  async function pergunta(i){
-    mostrar(i); const c=cenas[i]; await esperar(1100);
-    const alvo=c.querySelector("[data-alvo]"); await tocar(alvo); alvo.classList.add("sel");
-    const b=c.querySelector(".cont-btn"); b.classList.add("ativo"); await esperar(500); await tocar(b); await esperar(250);
-  }
-  async function loop(){
-    const rola=document.getElementById("rola"), res=cenas[4], barra=cenas[3].querySelector(".prog i");
-    await Promise.all([...rola.querySelectorAll("img")].map(i=>i.complete?1:new Promise(r=>{i.onload=i.onerror=r})));
-    for(;;){
-      limpar(); setTimeout(()=>{ rola.style.transition="none"; rola.style.transform="translateY(0)"; }, 600);
-      dedo.style.display=""; dedo.style.left="70%"; dedo.style.top="110%";
-      for(let i=0;i<3;i++) await pergunta(i);
-      dedo.style.display="none"; barra.style.transition="none"; barra.style.width="0%"; mostrar(3);
-      await esperar(80); barra.style.transition="width 1.6s ease"; barra.style.width="100%"; await esperar(1900);
-      mostrar(4); await esperar(700);
-      const fim=Math.max(0, rola.offsetHeight - res.clientHeight);
-      const r4=rola.querySelector("img:last-child").offsetTop, a1=Math.min(r4,fim);
-      rola.style.transition="transform 14.2s linear"; rola.style.transform="translateY(-"+a1+"px)"; await esperar(14200+2200);
-      rola.style.transition="transform 1.4s ease-in-out"; rola.style.transform="translateY(-"+fim+"px)"; await esperar(1400+3200);
-    }
-  }
-  loop();
+  const tela=document.getElementById("tela"), rola=document.getElementById("rola");
+  document.getElementById("abrir").addEventListener("click",()=>{
+    tela.classList.add("aberta"); rola.scrollBy({top:90,behavior:"smooth"});
+  });
+  // o resto da amostra só baixa depois que a página abriu
+  const resto=rola.querySelector("[data-src]"), baixar=()=>{ resto.src=resto.dataset.src; };
+  if(document.readyState==="complete") baixar(); else addEventListener("load",baixar);
+  new IntersectionObserver(e=>{ if(!e[0].isIntersecting) tela.classList.remove("aberta"); }).observe(tela);
 })();
 </script>
 </body>
