@@ -33,6 +33,8 @@ main{max-width:1120px;margin:0 auto;padding:20px 24px 40px;display:grid;grid-tem
 .total{margin:34px 0 0;text-align:center;text-wrap:balance;font-size:12px;line-height:1.45;color:#6f665f}
 .btn{display:block;padding:19px 22px;background:var(--tinta);color:#fff;font-weight:600;font-size:18px;line-height:1.25;text-align:center;text-decoration:none;transition:background .15s}
 .btn:hover{background:#3a2f29}
+h2{margin:30px 0 6px;font-weight:700;font-size:23px;line-height:1.2;letter-spacing:-.035em;text-wrap:balance}
+.passos{list-style:none;counter-reset:p;margin:0 0 24px;padding:0}.passos li{counter-increment:p;position:relative;padding:14px 0 14px 40px;border-bottom:1px solid var(--fio)}.passos li::before{content:counter(p);position:absolute;left:0;top:9px;font:italic 400 30px/1.1 Playfair,Georgia,serif}
 .zap{margin:22px 0 0;text-align:center;font-size:15px}.zap a{color:inherit}
 .senha{display:block;padding:18px 0 2px;text-align:center;text-wrap:balance;color:var(--tinta);font-size:16px;line-height:1.4;text-decoration:underline;text-decoration-color:var(--azul);text-decoration-thickness:2px;text-underline-offset:4px}
 :focus-visible{outline:3px solid var(--azul);outline-offset:3px}
@@ -47,7 +49,7 @@ main{max-width:1120px;margin:0 auto;padding:20px 24px 40px;display:grid;grid-tem
 <main>
   <!-- Primeira tela do celular: o que ela ganha, a parcela, quanto custa depois e o botão. A explicação vem embaixo. -->
   <div class="abre">
-    <h1>Você quer <b>só a resposta,</b> ou quer <em>fazer acontecer?</em></h1>
+    <h1>A resposta <b>já é sua.</b> Agora é <em>fazer acontecer.</em></h1>
     <div class="oferta">
       <img class="capinha" src="capa.webp" width="1200" height="1600" alt="Capa do Meu Time de IA, com os 13 agentes">
       <p class="nome">Meu Time de IA</p>
@@ -62,7 +64,12 @@ main{max-width:1120px;margin:0 auto;padding:20px 24px 40px;display:grid;grid-tem
   <img class="foto" src="capa.webp" width="1200" height="1600" alt="Capa do Meu Time de IA, com os 13 agentes">
   <div class="resto">
     <p>Eu já deixei, várias vezes, as dúvidas me paralisarem. A Bússola te dá a direção. Só que depois vem a parte em que a maioria trava: fazer.</p>
-    <p>Com o Meu Time de IA, você não faz sozinha. Todo dia você pergunta qual é a sua tarefa, ele escreve e monta, você revisa. Cabe no tempo que você tem.</p>
+    <h2>Com o Meu Time de IA, funciona assim:</h2>
+    <ol class="passos">
+      <li><b>Você faz a Bússola.</b> O seu time nasce das suas respostas. Não precisa saber agora qual é o seu negócio.</li>
+      <li><b>Instala uma vez.</b> Pelo computador, com passo a passo, no ChatGPT ou no Claude. Pra uso intenso, conte com o plano pago da IA, à parte.</li>
+      <li><b>Todo dia, pergunta qual é a sua tarefa.</b> O time adianta o que dá trabalho, e você decide o que vai pro ar.</li>
+    </ol>
     <p><b>7 dias de garantia:</b> não gostou, devolvo o seu dinheiro.</p>
     <a class="btn" data-time href="https://payfast.greenn.com.br/8t5tb9z/offer/j8e0o0?ch_id=147042">Eu quero fazer acontecer</a>
     <a class="senha" data-senha href="https://bussola-quiz.isadora-diogo.workers.dev/criar/">Quero só criar a minha senha</a>
