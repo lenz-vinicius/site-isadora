@@ -47,11 +47,14 @@ h2{margin:30px 0 6px;font-weight:700;font-size:23px;line-height:1.2;letter-spaci
 .time>p,.entrega{padding:10px 14px;background:#f3eee5;border-radius:3px 16px 16px 16px}.time b{display:block;font-size:14px}
 .entrega p{margin:10px 0!important;padding-left:12px;border-left:2px solid var(--azul)}.entrega .titulo{font-weight:700}
 .zap{margin:22px 0 0;text-align:center;font-size:15px}.zap a{color:inherit}
-.senha{display:block;padding:18px 0 2px;text-align:center;text-wrap:balance;color:var(--tinta);font-size:16px;line-height:1.4;text-decoration:underline;text-decoration-color:var(--azul);text-decoration-thickness:2px;text-underline-offset:4px}
+.conheca{display:flex;align-items:center;justify-content:center;gap:8px;padding:16px 0 6px;color:var(--tinta);font-size:18px;font-weight:600;text-decoration:none}.conheca:hover{color:var(--vinho)}
+.entrar{margin-top:30px;padding-top:24px;border-top:1px solid var(--fio);text-align:center}.entrar p{margin:0 0 10px;font-size:16px}.entrar a{display:block;padding:14px 16px;border:2px solid var(--tinta);color:var(--tinta);font-size:18px;font-weight:600;text-decoration:none}.entrar a:hover{background:var(--tinta);color:#fff}
+html{scroll-behavior:smooth}#time{scroll-margin-top:20px}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 :focus-visible{outline:3px solid var(--azul);outline-offset:3px}
 @media(min-width:861px){main{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:72px;padding-top:44px}.oferta{padding:26px 28px 20px}.foto{grid-column:2;grid-row:1/3;align-self:start;justify-self:center;width:430px;max-width:100%;margin:0}.abre,.resto{grid-column:1}.resto{margin-top:44px}.capinha{display:none}.foto{display:block}.ganha{margin-bottom:12px;font-size:16px}}
-@media(max-width:860px){.resto{margin-top:38px}}
+@media(max-width:860px){.resto{margin-top:26px}}
 @media(max-width:860px) and (max-height:650px){.pago{font-size:14px;padding:6px 20px}main{padding-top:14px}h1{font-size:8.2vw;margin-bottom:13px}.oferta{padding-top:14px}.capinha{width:124px}}
+@media(max-width:520px){.pago{font-size:3.55vw;padding:7px 10px;white-space:nowrap}.q{display:inline}.oferta{padding-bottom:10px}.garantia{margin:7px 0 0}.conheca{padding:11px 0 4px}main{padding-top:16px}}
 @media(max-width:374px){.capinha{width:112px;margin-left:10px}.nome{font-size:19px}.ganha{font-size:15px}}
 </style>
 </head>
@@ -71,13 +74,12 @@ h2{margin:30px 0 6px;font-weight:700;font-size:23px;line-height:1.2;letter-spaci
       <a class="btn" data-time href="https://payfast.greenn.com.br/8t5tb9z/offer/j8e0o0?ch_id=147042">Quero fazer acontecer <small>com essa equipe completa de IA</small></a>
       <p class="garantia">7 dias de garantia</p>
     </div>
-    <a class="senha" data-senha href="https://bussola-quiz.isadora-diogo.workers.dev/criar/">Agora não, ou já comprei o Meu Time de IA. Quero criar a minha senha</a>
+    <a class="conheca" href="#time">Conheça seu time <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 2v13M3.5 9.5 9 15l5.5-5.5"/></svg></a>
   </div>
   <img class="foto" src="capa.webp" width="1200" height="1600" alt="Capa do Meu Time de IA, com os 13 agentes">
   <div class="resto">
-    <p>Eu já deixei, várias vezes, as dúvidas me paralisarem. A Bússola te dá a direção. Só que depois vem a parte em que a maioria trava: fazer.</p>
-    <h2>Você fala só com a Gerente.</h2>
-    <p>Ela organiza os outros 12 agentes, pra sua vida não virar um caos. No seu painel, você pede por texto ou por áudio. Pode até largar o celular: ela termina e deixa guardado pra você revisar.</p>
+    <h2 id="time">Você fala só com a Gerente.</h2>
+    <p>Ela organiza os outros 12, pra sua vida não virar um caos. Pede por texto ou áudio e larga o celular: ela deixa pronto pra você revisar.</p>
     <!-- Conferido em 29/12/2026 no código do painel: 13 agentes contando a Gerente; o time só age quando ela pede, e termina o pedido mesmo com a página fechada. -->
     <figure class="painel"><div><img src="../marca/painel-celular.webp" width="780" height="1658" alt="Tela do painel no celular: a Gerente e os 12 especialistas, com a conversa embaixo" loading="lazy"><img src="../marca/celular-moldura.webp" width="560" height="1129" alt="" loading="lazy"></div><figcaption>O painel, com dados de exemplo</figcaption></figure>
     <h2>Quem a Gerente chama pra você</h2>
@@ -97,9 +99,9 @@ h2{margin:30px 0 6px;font-weight:700;font-size:23px;line-height:1.2;letter-spaci
     </ul>
     <h2>Funciona assim:</h2>
     <ol class="passos">
-      <li><b>Você faz a Bússola.</b> O seu time nasce das suas respostas. Não precisa saber agora qual é o seu negócio.</li>
-      <li><b>Abre o seu painel.</b> Funciona no celular, sem instalar nada. Se preferir usar o time no ChatGPT ou no Claude, também dá: o plano deles é à parte.</li>
-      <li><b>Todo dia, pergunta qual é a sua tarefa.</b> O time adianta o que dá trabalho, e você decide o que vai pro ar.</li>
+      <li><b>Você faz a Bússola.</b> O seu time nasce das suas respostas.</li>
+      <li><b>Abre o seu painel.</b> No celular, sem instalar nada.</li>
+      <li><b>Pergunta qual é a tarefa do dia.</b> O time adianta, e você decide o que vai pro ar.</li>
     </ol>
     <!-- Exemplo inventado, montado com as instruções reais da Gerente e da Roteirista. Marina é a mesma mãe do exemplo da página de vendas. A palavra "Exemplo" não pode sair. -->
     <section class="exemplo" aria-label="Exemplo de uma tarefa do Meu Time de IA">
@@ -115,7 +117,8 @@ h2{margin:30px 0 6px;font-weight:700;font-size:23px;line-height:1.2;letter-spaci
     </section>
     <p><b>7 dias de garantia:</b> não gostou, devolvo o seu dinheiro.</p>
     <a class="btn" data-time href="https://payfast.greenn.com.br/8t5tb9z/offer/j8e0o0?ch_id=147042">Quero fazer acontecer <small>com essa equipe completa de IA</small></a>
-    <a class="senha" data-senha href="https://bussola-quiz.isadora-diogo.workers.dev/criar/">Quero só criar a minha senha</a>
+    <!-- Caminho de quem levou só a Bússola e de quem já levou os dois no checkout. Não pode sair. -->
+    <div class="entrar"><p>Vai só de Bússola, ou já comprou os dois?</p><a data-senha href="https://bussola-quiz.isadora-diogo.workers.dev/criar/">Criar a minha senha</a></div>
     <p class="zap"><a href="https://wa.me/552731900696">WhatsApp: (27) 3190-0696</a></p>
     <!-- Conferido em venda real na Greenn (R$ 147 em 12x = R$ 181,37). O Decreto 5.903/2006 pede o total à vista, o parcelado e os juros na página: pode ficar pequeno, não pode sair. Se o preço mudar, refazer as contas. -->
     <p class="total">Meu Time de IA: R$ 147 à vista ou 12x de R$ 15,11 no cartão, total de R$ 181,37, com juros de 3,39% ao mês.</p>
