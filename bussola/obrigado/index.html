@@ -128,7 +128,9 @@ html{scroll-behavior:smooth}#time{scroll-margin-top:20px}@media(prefers-reduced-
 // A Greenn traz os dados da compra no endereço. "Criar senha" recebe tudo (o e-mail já entra preenchido);
 // o checkout do Mapa recebe só as marcas do anúncio. A compra é avisada à Meta pela Greenn, não por esta página.
 const veio = new URLSearchParams(location.search);
-document.querySelectorAll("[data-senha]").forEach(a => { a.href += location.search; });
+// Os dados entram só no toque, e não no link, pra o e-mail não ficar escrito na página que o mapa de calor lê.
+const daCompra = location.search;
+document.querySelectorAll("[data-senha]").forEach(a => a.addEventListener("click", e => { e.preventDefault(); location.assign(a.href + daCompra); }));
 const botoes = document.querySelectorAll("[data-time]"), checkout = new URL(botoes[0].href);
 veio.forEach((v, k) => { if (/^(utm_\w+|fbclid|src|sck)$/.test(k)) checkout.searchParams.set(k, v); });
 botoes.forEach(a => { a.href = checkout.href; });
@@ -140,6 +142,14 @@ history.replaceState(null, "", location.pathname);
 fbq('set', 'autoConfig', false, '2965018470544969'); // sem leitura automática de botões e campos
 fbq('init', '2965018470544969'); // "Bússola - Isadora Diogo"
 fbq('track', 'PageView');
+</script>
+<!-- Mapa de calor (Microsoft Clarity). Só liga quando houver o ID do projeto aqui. Sem cookies: consentimento negado antes de carregar. Fica depois da limpeza do endereço, que chega com o e-mail da compradora. -->
+<script>
+const CLARITY = "1015f8bkyv8"; // ID do projeto em clarity.microsoft.com (Settings > Overview)
+if (CLARITY && location.hostname === "isadoradiogolenz.com.br") {
+  !function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)}(window,document,"clarity","script",CLARITY);
+  clarity("consentv2", {ad_Storage: "denied", analytics_Storage: "denied"});
+}
 </script>
 </body>
 </html>
