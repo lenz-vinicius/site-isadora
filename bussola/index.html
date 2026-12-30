@@ -133,7 +133,7 @@ header,.fim{overflow-x:clip}
 .gerente{margin-top:58px}
 .time{font-size:30px;letter-spacing:-.03em;word-spacing:.05em;margin:0 0 20px}
 .gerente .etiqueta,.destaque .etiqueta{display:block;width:fit-content;margin:0 0 14px -4px}
-.esp-tit{margin:34px 0 10px}
+.time-todo{margin-top:26px;border-top:1px solid var(--fio)}
 .esp li:not(.destaque){position:relative;padding:12px 0 12px 22px;border-bottom:1px solid var(--fio)}
 .esp:not(.elenco) li:last-child{border:0}
 .esp li:not(.destaque)::before{content:"";position:absolute;left:0;top:20px;width:8px;height:8px;background:var(--tinta);clip-path:polygon(8% 0,100% 12%,90% 100%,0 86%)}
@@ -221,7 +221,7 @@ footer .wrap>*{display:block;width:fit-content;margin-bottom:4px}
   .item{padding:24px 0 30px}
   .mapa-sec .dois{align-items:center}
   .time-foto{margin:0;width:calc(100% + 30px)}
-  .gerente.cartao,.destaque.cartao{padding-right:250px;min-height:176px;margin-top:0}.figura{width:auto;height:calc(100% + 36px);right:34px;bottom:0}.esp-tit{min-height:0;padding-right:0}
+  .gerente.cartao,.destaque.cartao{padding-right:250px;min-height:176px;margin-top:0}.figura{width:auto;height:calc(100% + 36px);right:34px;bottom:0}
   .time{font-size:36px;margin-top:64px}
   .cartao{padding:30px}
   .esp:not(.elenco){columns:2;column-gap:56px}.esp li{break-inside:avoid}
@@ -390,7 +390,7 @@ if (PIXEL_META) {
   </div><img class="time-capa" src="marca/capa-time.webp" width="900" height="1200" alt="Capa do Meu Time de IA, com os 13 agentes" loading="lazy"></div>
   <h3 class="time">O seu time</h3>
   <div class="gerente cartao"><b class="etiqueta">Gerente<span class="oculto">.</span></b> É com ela que você conversa. Ela sabe o seu tempo de cada semana, escolhe a próxima tarefa, chama o especialista certo, faz as suas 3 fontes andarem juntas e te mostra quanto falta pra cada conquista.<img class="figura" src="marca/agente-gerente.webp" width="400" height="430" alt="" loading="lazy"></div>
-  <p class="esp-tit"><b>Os especialistas</b>:</p>
+  <details class="time-todo"><summary>Conhecer os 12 especialistas</summary>
   <div class="elenco">
   <h4>Pra achar o que vender</h4>
   <ul>
@@ -414,6 +414,7 @@ if (PIXEL_META) {
     <li><img src="marca/agente-treinadora-de-venda.webp" width="269" height="360" alt="" loading="lazy"><b>Treinadora de venda</b> <span>ensaia com você a conversa de venda</span></li>
   </ul>
   </div>
+  </details>
   <div class="fecho-par">
   <div class="painel-tela"><img src="marca/painel-celular.webp" width="780" height="1658" alt="Tela do Meu Time de IA no celular, com a Gerente e os 12 especialistas" loading="lazy"><img src="marca/celular-moldura.webp" width="560" height="1129" alt="" loading="lazy"></div>
   <div class="fecho-mapa">
