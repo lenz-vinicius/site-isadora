@@ -56,10 +56,11 @@ html{scroll-behavior:smooth}#time{scroll-margin-top:20px}@media(prefers-reduced-
 @media(max-width:860px) and (max-height:650px){.pago{font-size:14px;padding:6px 20px}main{padding-top:14px}h1{font-size:8.2vw;margin-bottom:13px}.oferta{padding-top:14px}.capinha{width:124px}}
 @media(max-width:520px){.pago{font-size:3.55vw;padding:7px 10px;white-space:nowrap}.q{display:inline}.oferta{padding-bottom:10px}.garantia{margin:7px 0 0}.conheca{padding:11px 0 4px}main{padding-top:16px}}
 @media(max-width:374px){.capinha{width:112px;margin-left:10px}.nome{font-size:19px}.ganha{font-size:15px}}
+.sp{display:block;margin-top:2px}.sp a{color:inherit;font-weight:700;text-decoration:underline}
 </style>
 </head>
 <body>
-<div class="pago">Sua Bússola está paga. <span class="q">O acesso já foi pro seu e-mail.</span></div>
+<div class="pago">Sua Bússola está paga. <span class="q">O acesso já foi pro seu e-mail.</span><span class="sp">Não achou? Olha no spam ou <a href="#entrar">crie a sua senha aqui</a>.</span></div>
 <main>
   <!-- Primeira tela do celular: o que ela ganha, a parcela, quanto custa depois e o botão. A explicação vem embaixo. -->
   <div class="abre">
@@ -118,7 +119,7 @@ html{scroll-behavior:smooth}#time{scroll-margin-top:20px}@media(prefers-reduced-
     <p><b>7 dias de garantia:</b> não gostou, devolvo o seu dinheiro.</p>
     <a class="btn" data-time href="https://payfast.greenn.com.br/8t5tb9z/offer/j8e0o0?ch_id=147042">Quero fazer acontecer <small>com essa equipe completa de IA</small></a>
     <!-- Caminho de quem levou só a Bússola e de quem já levou os dois no checkout. Não pode sair. -->
-    <div class="entrar"><p>Vai só de Bússola, ou já comprou os dois?</p><a data-senha href="https://bussola-quiz.isadora-diogo.workers.dev/criar/">Criar a minha senha</a></div>
+    <div class="entrar" id="entrar"><p>Vai só de Bússola, ou já comprou os dois?</p><a data-senha href="https://bussola-quiz.isadora-diogo.workers.dev/criar/">Criar a minha senha</a></div>
     <p class="zap"><a href="https://wa.me/552731900696">WhatsApp: (27) 3190-0696</a></p>
     <!-- Conferido em venda real na Greenn (R$ 147 em 12x = R$ 181,37). O Decreto 5.903/2006 pede o total à vista, o parcelado e os juros na página: pode ficar pequeno, não pode sair. Se o preço mudar, refazer as contas. -->
     <p class="total">Meu Time de IA: R$ 147 à vista ou 12x de R$ 15,11 no cartão, total de R$ 181,37, com juros de 3,39% ao mês.</p>
