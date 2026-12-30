@@ -166,6 +166,7 @@ header,.fim{overflow-x:clip}
 .preco{text-align:center;padding:30px 0 26px}
 .preco .v{font-size:92px;font-weight:700;letter-spacing:-.07em;line-height:.95}
 .preco .v small{font-size:.32em;font-weight:400;letter-spacing:-.03em;vertical-align:1.35em;margin-right:7px}
+.preco .avista{margin:24px 0 0;font-size:21px;font-weight:600;letter-spacing:-.02em}.preco .vezes{margin:0 0 6px;font-size:22px;font-weight:600;letter-spacing:-.03em}.preco .total{margin:8px 0 0;font-size:14px;color:var(--suave)}
 .preco .u{margin:8px 0 0;font-size:23px;transform-origin:50% 50%}
 .garantia{text-align:center;font-size:15px;margin:14px 0 0}
 .oferta .caixa{align-self:start}.fala img{display:block;width:100%;height:auto}.fala{margin:0 0 22px;padding:24px 22px}.fala p{margin:0;font-size:21px;line-height:1.35;letter-spacing:-.02em}.fala small{display:block;margin-top:14px;font-size:15px;color:var(--suave)}
@@ -267,7 +268,7 @@ if (PIXEL_META) {
 <nav><div class="wrap">
   <a class="marca" href="#topo"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="#1B1512" stroke-width="2.6"/><path d="M22.8 9.2 18.6 18.6 13.4 13.4z" fill="#8E1822"/><path d="M9.2 22.8 13.4 13.4 18.6 18.6z" fill="#1B1512"/></svg>bússola</a>
   <div class="links"><a href="#como">Como funciona</a><a href="#recebe">O que você recebe</a><a href="#perguntas">Perguntas</a></div>
-  <a class="ir some" href="#oferta" data-checkout data-conta="Botao_topo">Quero minha Bússola por R$27</a>
+  <a class="ir some" href="#oferta" data-checkout data-conta="Botao_topo">Quero por 10x de R$3,23</a>
 </div></nav>
 
 <!-- 1. abertura -->
@@ -276,8 +277,8 @@ if (PIXEL_META) {
     <h1 class="titulo">Descubra em 10 minutos o <b>negócio digital</b> que cabe na <em>sua vida de mãe</em>.</h1>
     <img class="objeto bussola" src="marca/bussola-p.webp" width="560" height="507" alt="" fetchpriority="high">
     <p class="sub">A Bússola é um quiz que cruza a sua rotina, a sua rede de apoio, as suas habilidades e o quanto você pode investir, e te mostra 3 fontes de renda dentro do mesmo negócio digital.</p>
-    <a class="btn grande" href="#oferta" data-checkout data-conta="Botao_abertura">Quero descobrir o negócio digital ideal para mim por R$27</a>
-    <p class="nota"><b>7 dias de garantia.</b> Pagamento único. Sem mensalidade. Sem curso de 40 horas.</p>
+    <a class="btn grande" href="#oferta" data-checkout data-conta="Botao_abertura">Quero descobrir o negócio digital ideal para mim por 10x&nbsp;de&nbsp;R$3,23</a>
+    <p class="nota"><b>7 dias de garantia.</b> Ou R$&nbsp;27 à vista. Sem mensalidade. Sem curso de 40 horas.</p>
   </div>
   <div class="lado">
   <p class="veja letra-isa">Veja como é o resultado que você vai receber</p>
@@ -465,7 +466,8 @@ if (PIXEL_META) {
       <li>As outras possibilidades do caminho</li>
       <li>Resultado salvo pra você voltar quando quiser</li>
     </ul>
-    <div class="preco"><div class="v"><small>R$</small>27</div><p class="u letra-isa">pagamento único</p></div>
+    <!-- Conferido em venda real na Greenn: R$ 27 em 10x = R$ 32,29. O Decreto 5.903/2006 pede à vista, total e juros junto da parcela: não tirar. Se o preço mudar, refazer a conta. -->
+    <div class="preco"><p class="vezes">10x de</p><div class="v"><small>R$</small>3,23</div><p class="avista">ou R$ 27 à vista</p><p class="total">Total em 10x no cartão: R$ 32,29, com juros de 3,39% ao mês.</p></div>
     <div class="centro"><a class="btn" href="#oferta" data-checkout data-conta="Botao_preco">Quero a minha Bússola</a></div>
     <p class="garantia" id="caixa">Você tem 7 dias de garantia.</p>
   </div>
@@ -496,7 +498,7 @@ if (PIXEL_META) {
 <footer><div class="wrap"><span>Bússola · Isadora Diogo Lenz</span><a href="https://wa.me/552731900696">WhatsApp: (27) 3190-0696</a><a href="/privacidade.html">Política de privacidade</a></div></footer>
 
 <script>
-// Link do checkout da Greenn (oferta "Bússola", R$ 27). Conferir em Produtos > Links antes de publicar.
+// Link do checkout da Greenn (oferta "Bússola", R$ 27 à vista ou 10x de R$ 3,23). Conferir em Produtos > Links antes de publicar.
 // Checkout com o tema da Bússola e o order bump do Mapa por R$ 147. Pra voltar ao antigo: apagar do "?" até o fim do link.
 const CHECKOUT_BUSSOLA = "https://payfast.greenn.com.br/hhpe2jg/offer/aidk6c?ch_id=146995&b_id_1=8t5tb9z&b_offer_1=j8e0o0";
 // Leva pro checkout as marcas do anúncio (utm e fbclid), pra Greenn registrar de onde veio a venda.
