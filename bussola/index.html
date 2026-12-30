@@ -159,6 +159,8 @@ header,.fim{overflow-x:clip}
 .caixa{padding:14px 22px 26px}
 .incl li{position:relative;padding:12px 0 12px 22px;border-bottom:1px solid var(--fio)}
 .incl li::before{content:"";position:absolute;left:0;top:20px;width:8px;height:8px;background:var(--tinta);clip-path:polygon(8% 0,100% 12%,90% 100%,0 86%)}
+/* os botões param com preço, botão e garantia na tela, não só no começo da lista */
+#caixa{scroll-margin-top:calc(100vh - 150px);scroll-margin-top:calc(100svh - 150px)}
 .preco{text-align:center;padding:30px 0 26px}
 .preco .v{font-size:92px;font-weight:700;letter-spacing:-.07em;line-height:.95}
 .preco .v small{font-size:.32em;font-weight:400;letter-spacing:-.03em;vertical-align:1.35em;margin-right:7px}
@@ -255,7 +257,7 @@ if (PIXEL_META) {
 <nav><div class="wrap">
   <a class="marca" href="#topo">bússola</a>
   <div class="links"><a href="#como">Como funciona</a><a href="#recebe">O que você recebe</a><a href="#perguntas">Perguntas</a></div>
-  <a class="ir" href="#oferta" data-checkout>Quero fazer o quiz</a>
+  <a class="ir" href="#caixa">Quero fazer o quiz</a>
 </div></nav>
 
 <!-- 1. abertura -->
@@ -438,7 +440,7 @@ if (PIXEL_META) {
 <!-- 8. oferta -->
 <section class="band cinza" id="oferta"><div class="wrap oferta">
   <div><h2><b>A sua</b> <em>Bússola</em></h2><img class="paginas" src="marca/paginas.webp" width="880" height="1400" alt="" loading="lazy"></div>
-  <div class="caixa cartao" id="caixa">
+  <div class="caixa cartao">
     <ul class="incl">
       <li>Quiz completo, em cerca de 10 minutos</li>
       <li>O seu grande caminho e o porquê</li>
@@ -451,7 +453,7 @@ if (PIXEL_META) {
     </ul>
     <div class="preco"><div class="v"><small>R$</small>27</div><p class="u letra-isa">pagamento único</p></div>
     <div class="centro"><a class="btn" href="#oferta" data-checkout>Quero a minha Bússola</a></div>
-    <p class="garantia">Você tem 7 dias de garantia.</p>
+    <p class="garantia" id="caixa">Você tem 7 dias de garantia.</p>
   </div>
 </div></section>
 
