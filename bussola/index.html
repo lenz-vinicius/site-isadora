@@ -241,6 +241,14 @@ footer .wrap>*{display:block;width:fit-content;margin-bottom:4px}
 .fecho-par .painel-tela{margin:56px auto 0}
 @media(min-width:900px){.fecho-par{display:grid;grid-template-columns:300px minmax(0,1fr);gap:72px;align-items:center;margin-top:64px}.fecho-par .painel-tela{width:300px;margin:0}.fecho-par .fecho-mapa{margin:0}}
 </style>
+<!-- Mapa de calor (Microsoft Clarity). Só liga quando houver o ID do projeto aqui. Sem cookies: consentimento negado antes de carregar. -->
+<script>
+const CLARITY = ""; // ID do projeto em clarity.microsoft.com (Settings > Overview)
+if (CLARITY && location.hostname === "isadoradiogolenz.com.br") {
+  !function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)}(window,document,"clarity","script",CLARITY);
+  clarity("consentv2", {ad_Storage: "denied", analytics_Storage: "denied"});
+}
+</script>
 <!-- Pixel da Meta, só da Bússola. A compra (Purchase) é enviada pela Greenn, não por esta página. -->
 <script>
 const PIXEL_META = "2965018470544969"; // "Bússola - Isadora Diogo"
