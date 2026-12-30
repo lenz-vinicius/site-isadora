@@ -169,7 +169,7 @@ header,.fim{overflow-x:clip}
 .preco .v small{font-size:.32em;font-weight:400;letter-spacing:-.03em;vertical-align:1.35em;margin-right:7px}
 .preco .u{margin:8px 0 0;font-size:23px;transform-origin:50% 50%}
 .garantia{text-align:center;font-size:15px;margin:14px 0 0}
-.fala{margin:0 0 34px;padding:24px 22px}.fala p{margin:0;font-size:21px;line-height:1.35;letter-spacing:-.02em}.fala small{display:block;margin-top:14px;font-size:15px;color:var(--suave)}
+.fala img{display:block;width:100%;height:auto}.fala{margin:0 0 22px;padding:24px 22px}.fala p{margin:0;font-size:21px;line-height:1.35;letter-spacing:-.02em}.fala small{display:block;margin-top:14px;font-size:15px;color:var(--suave)}
 
 /* 9. perguntas */
 details{border-bottom:1px solid var(--fio)}
@@ -446,13 +446,14 @@ if (PIXEL_META) {
   </div>
 </div></section>
 
-<!-- Fala de cliente: só tirar do comentário com a frase exata dela e a autorização por escrito. Sem nome completo nem telefone. Entra dentro de .oferta, logo antes de .caixa.
-<figure class="fala cartao"><p>"FRASE EXATA DA CLIENTE"</p><small>Cliente da Bússola, mãe de X</small></figure>
--->
+<!-- Falas de clientes: palavras exatas, sem nome, @, foto nem telefone. A do WhatsApp foi autorizada em 29/12 (Notion, Depoimentos das clientes). A do story: conferir o sim dela antes de publicar. -->
 
 <!-- 8. oferta -->
 <section class="band cinza" id="oferta"><div class="wrap oferta">
-  <div><h2><b>A sua</b> <em>Bússola</em></h2><img class="paginas" src="marca/paginas.webp" width="880" height="1400" alt="" loading="lazy"></div>
+  <div><h2><b>A sua</b> <em>Bússola</em></h2><img class="paginas" src="marca/paginas.webp" width="880" height="1400" alt="" loading="lazy">
+    <figure class="fala cartao"><img src="marca/fala-story.webp" width="780" height="503" alt="Story de uma cliente mostrando o resultado, com a frase: Adorei Isa! Parabéns" loading="lazy"><small>Story de uma cliente da Bússola</small></figure>
+    <figure class="fala cartao"><p>"Consegui acesso! Muito obrigada! Sucesso neste projeto!"</p><small>Cliente da Bússola, no WhatsApp de suporte</small></figure>
+  </div>
   <div class="caixa cartao">
     <ul class="incl">
       <li>Quiz completo, em cerca de 10 minutos</li>
