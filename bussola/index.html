@@ -8,6 +8,22 @@
 <meta name="theme-color" content="#fcfbf8">
 <link rel="preload" href="marca/InterTight.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="marca/Playfair-Italic.woff2" as="font" type="font/woff2" crossorigin>
+<!-- Teste A/B (30/12/2026): metade vê o botão na primeira tela, metade não. Roda antes de desenhar a página, pra não piscar.
+     Pra desligar: TESTE_TOPO = false (todas voltam a ver o botão). Pra só olhar: ?versao=com ou ?versao=sem (não conta). -->
+<script>
+const TESTE_TOPO = true;
+let versaoTopo = "", versaoNova = false; // "com-botao", "sem-botao" ou vazio (fora do teste)
+if (TESTE_TOPO) (function () {
+  const ver = new URLSearchParams(location.search).get("versao");
+  if (ver === "com" || ver === "sem") { if (ver === "sem") document.documentElement.classList.add("sem-botao"); return; }
+  try { versaoTopo = localStorage.getItem("bussola_topo") || ""; } catch (e) {}
+  if (versaoTopo !== "com-botao" && versaoTopo !== "sem-botao") {
+    versaoTopo = Math.random() < .5 ? "com-botao" : "sem-botao"; versaoNova = true;
+    try { localStorage.setItem("bussola_topo", versaoTopo); } catch (e) {}
+  }
+  if (versaoTopo === "sem-botao") document.documentElement.classList.add("sem-botao");
+})();
+</script>
 <style>
 /* Marca da Bússola (29/12/2026): papel branco, objeto real recortado, letra fina + negrito + itálica serifada. */
 @font-face{font-family:"Inter Tight";src:url(marca/InterTight.woff2) format("woff2");font-weight:400 700;font-display:swap}
@@ -58,6 +74,7 @@ header,.fim{overflow-x:clip}
 .hero .sub{margin:22px 0 24px}
 .hero .bussola{float:right;width:188px;margin:10px -62px 4px 14px;transform:rotate(-8deg)}
 .hero .btn{clear:both}
+.sem-botao #topo .btn.grande,.sem-botao #topo .so-com{display:none}.sem-botao .hero .nota{clear:both}
 .hero .lado{margin-top:64px}
 
 /* celular com a amostra do resultado */
@@ -250,6 +267,7 @@ const CLARITY = "1015f8bkyv8"; // ID do projeto em clarity.microsoft.com (Settin
 if (CLARITY && location.hostname === "isadoradiogolenz.com.br") {
   !function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)}(window,document,"clarity","script",CLARITY);
   clarity("consentv2", {ad_Storage: "denied", analytics_Storage: "denied"});
+  if (versaoTopo) clarity("set", "versao_topo", versaoTopo);
 }
 </script>
 <!-- Pixel da Meta, só da Bússola. A compra (Purchase) é enviada pela Greenn, não por esta página. -->
@@ -260,6 +278,7 @@ if (PIXEL_META) {
   fbq('init', PIXEL_META);
   fbq('track', 'PageView');
   fbq('track', 'ViewContent', {content_name: 'Bússola', content_ids: ['hhpe2jg'], content_type: 'product', value: 27, currency: 'BRL'});
+  if (versaoNova) fbq('trackSingleCustom', PIXEL_META, 'Pessoa_' + versaoTopo.replace('-', '_')); // uma vez por pessoa
 }
 </script>
 </head>
@@ -278,7 +297,7 @@ if (PIXEL_META) {
     <img class="objeto bussola" src="marca/bussola-p.webp" width="560" height="507" alt="" fetchpriority="high">
     <p class="sub">A Bússola é um quiz que cruza a sua rotina, a sua rede de apoio, as suas habilidades e o quanto você pode investir, e te mostra 3 fontes de renda dentro do mesmo negócio digital.</p>
     <a class="btn grande" href="#oferta" data-checkout data-conta="Botao_abertura">Quero descobrir o negócio digital ideal para mim por 10x&nbsp;de&nbsp;R$3,23</a>
-    <p class="nota"><b>7 dias de garantia.</b> Ou R$&nbsp;27 à vista. Sem mensalidade. Sem curso de 40 horas.</p>
+    <p class="nota"><b>7 dias de garantia.</b> <span class="so-com">Ou </span>R$&nbsp;27 à vista. Sem mensalidade. Sem curso de 40 horas.</p>
   </div>
   <div class="lado">
   <p class="veja letra-isa">Veja como é o resultado que você vai receber</p>
@@ -504,15 +523,21 @@ const CHECKOUT_BUSSOLA = "https://payfast.greenn.com.br/hhpe2jg/offer/aidk6c?ch_
 // Leva pro checkout as marcas do anúncio (utm e fbclid), pra Greenn registrar de onde veio a venda.
 const origem = new URLSearchParams(location.search), checkout = new URL(CHECKOUT_BUSSOLA);
 origem.forEach((v, k) => { if (/^(utm_\w+|fbclid|src|sck)$/.test(k)) checkout.searchParams.set(k, v); });
+if (versaoTopo) checkout.searchParams.set("utm_versao", "topo-" + versaoTopo); // a Greenn guarda na venda; não mexe nas marcas do anúncio
 document.querySelectorAll("[data-checkout]").forEach(a => { a.href = checkout.href; });
 // Contagem por botão e de quem chegou no preço: eventos próprios, sem valor, separados da compra (o anúncio otimiza Purchase, enviado pela Greenn).
 // Cada um conta uma vez por visita. Nenhum dado da pessoa vai junto.
 const contados = new Set(), conta = nome => { if (!window.fbq || contados.has(nome)) return; contados.add(nome); fbq("trackSingleCustom", PIXEL_META, nome); };
 document.querySelectorAll("[data-conta]").forEach(a => a.addEventListener("click", () => conta(a.dataset.conta)));
-new IntersectionObserver((e, o) => { if (e.some(x => x.isIntersecting)) { conta("Viu_o_preco"); o.disconnect(); } }, {threshold: .6}).observe(document.querySelector("#oferta .preco"));
+new IntersectionObserver((e, o) => { if (e.some(x => x.isIntersecting)) { conta("Viu_o_preco"); contaVersao("Preco"); o.disconnect(); } }, {threshold: .6}).observe(document.querySelector("#oferta .preco"));
+
+// O mesmo caminho, separado por versão do teste (uma vez por pessoa)
+const contaVersao = nome => { if (!versaoTopo) return; const k = "bussola_topo_" + nome; try { if (localStorage.getItem(k)) return; localStorage.setItem(k, "1"); } catch (e) {} conta(nome + "_" + versaoTopo.replace("-", "_")); };
+document.querySelectorAll("[data-checkout]").forEach(a => a.addEventListener("click", () => contaVersao("Pagamento")));
+new IntersectionObserver((e, o) => { if (e.some(x => x.isIntersecting)) { contaVersao("Viu_o_Time"); o.disconnect(); } }, {threshold: .6}).observe(document.querySelector("#mapa h2"));
 
 /* botão do topo: só aparece depois que o botão grande da abertura sai da tela, pra não ficarem dois juntos */
-new IntersectionObserver(e=>{ const x=e[e.length-1]; document.querySelector("nav .ir").classList.toggle("some", x.isIntersecting || x.boundingClientRect.top>0); }).observe(document.querySelector("#topo .btn.grande"));
+new IntersectionObserver(e=>{ const x=e[e.length-1]; document.querySelector("nav .ir").classList.toggle("some", x.isIntersecting || x.boundingClientRect.top>0); }).observe(document.querySelector(document.documentElement.classList.contains("sem-botao") ? "#topo .nota" : "#topo .btn.grande"));
 /* vídeo "Conheça a Bússola": só baixa quando a pessoa chega perto e só roda na tela; parado pra quem desativou movimento */
 if(!matchMedia("(prefers-reduced-motion:reduce)").matches) new IntersectionObserver(e=>{ const x=e[e.length-1]; x.isIntersecting ? x.target.play().catch(()=>{}) : x.target.pause(); },{threshold:.35}).observe(document.getElementById("demo"));
 /* celular das vendas: só baixa quando a pessoa chega perto, roda uma vez e para; parado pra quem desativou movimento */
