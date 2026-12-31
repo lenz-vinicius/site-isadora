@@ -130,7 +130,7 @@ html{scroll-behavior:smooth}#time{scroll-margin-top:20px}@media(prefers-reduced-
 // o checkout do Mapa recebe só as marcas do anúncio. A compra é avisada à Meta pela Greenn, não por esta página.
 const veio = new URLSearchParams(location.search);
 // Os dados entram só no toque, e não no link, pra o e-mail não ficar escrito na página que o mapa de calor lê.
-const daCompra = location.search;
+const daCompra = (location.search ? location.search + "&" : "?") + "nova=1";   // nova=1: compra nova, não abre outra conta que esteja no aparelho
 document.querySelectorAll("[data-senha]").forEach(a => a.addEventListener("click", e => { e.preventDefault(); location.assign(a.href + daCompra); }));
 const botoes = document.querySelectorAll("[data-time]"), checkout = new URL(botoes[0].href);
 veio.forEach((v, k) => { if (/^(utm_\w+|fbclid|src|sck)$/.test(k)) checkout.searchParams.set(k, v); });
