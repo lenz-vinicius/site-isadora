@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Time VIDA</title>
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#000000">
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;min-width:0}:root{color-scheme:dark;--sec:rgba(255,255,255,.72);--fio:rgba(255,255,255,.17)}
+body{margin:0;background:#000;color:#fff;font:400 17px/1.5 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,p,ol{margin:0;padding:0;list-style:none}h1{font-size:clamp(34px,9.6vw,44px);font-weight:600;letter-spacing:-.045em;line-height:1.05;text-wrap:balance}h2{font-size:21px;font-weight:600;letter-spacing:-.02em;margin-top:36px}
+main{max-width:520px;min-height:100svh;margin:auto;padding:56px 20px calc(28px + env(safe-area-inset-bottom));display:flex;flex-direction:column}
+.s{color:var(--sec);margin-top:14px}.s b{color:#fff;font-weight:600;overflow-wrap:anywhere}
+label{display:block;margin-top:22px;font-size:15px;color:var(--sec)}input{display:block;width:100%;height:58px;margin-top:8px;background:#161616;border:1px solid var(--fio);border-radius:16px;color:#fff;font:inherit;padding:0 18px}
+.go,.li{font:inherit;cursor:pointer;border:0;text-align:center;text-decoration:none;display:block}.go{width:100%;min-height:60px;margin-top:26px;padding:17px 24px;border-radius:99px;background:#fff;color:#000;font-weight:600;font-size:18px}.go:disabled{background:#262626;color:#a3a3a3}
+.li{background:none;color:#fff;text-decoration:underline;text-underline-offset:5px;min-height:48px;margin:10px auto 0;padding:10px}
+.e{margin-top:16px;font-weight:500;min-height:26px}:focus-visible{outline:2px solid #fff;outline-offset:3px}h1:focus{outline:0}
+ol li{display:grid;grid-template-columns:34px 1fr;gap:14px;padding:16px 0;border-top:1px solid var(--fio);margin:0}ol{margin-top:22px}ol i{font-style:normal;width:32px;height:32px;border:1px solid rgba(255,255,255,.4);border-radius:50%;display:grid;place-items:center;font-size:15px}
+.end{display:block;background:#161616;border-radius:14px;padding:14px 16px;margin-top:12px;font-size:15px;overflow-wrap:anywhere;user-select:all}
+</style></head><body><main id="m"><p class="s">Abrindo...</p></main>
+<script>
+// A porta do Time VIDA. O que é do cliente (quiz, respostas, agentes) só vem do sistema depois do login; aqui não tem conteúdo.
+// Entradas: ?novo=1 (página de obrigado da Greenn), ?response_type=code (o Claude pedindo licença), ?troca= (senha nova), ou nada (entrar).
+const SB='https://xaefjkdwarmzqmgpwixg.supabase.co',PK='sb_publishable_g6cmU-R-GEUOVXSU8iawjQ_13NEsPTu',F=SB+'/functions/v1/vida',K='time-vida-login';
+const q=Object.fromEntries(new URLSearchParams(location.search)),PEDIDO=!!q.response_type,m=document.getElementById('m'),$=s=>m.querySelector(s),esc=t=>String(t??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+let ses=null;try{ses=JSON.parse(localStorage.getItem(K))}catch{}
+const guarda=s=>{ses=s;try{s?localStorage.setItem(K,JSON.stringify(s)):localStorage.removeItem(K)}catch{}};
+const auth=async(rota,corpo,mais={})=>{const r=await fetch(SB+'/auth/v1/'+rota,{method:mais.method||'POST',headers:{apikey:PK,'Content-Type':'application/json',...mais.headers},body:JSON.stringify(corpo)});const d=await r.json().catch(()=>({}));return{ok:r.ok,status:r.status,d}};
+const poe=d=>guarda({a:d.access_token,r:d.refresh_token,ate:Date.now()+(d.expires_in-60)*1000,e:d.user.email});
+let ren=null;const viva=async()=>{if(!ses)return;if(Date.now()>ses.ate){ren??=auth('token?grant_type=refresh_token',{refresh_token:ses.r}).finally(()=>ren=null);const x=await ren;if(x.ok)poe(x.d);else if(x.status<500&&x.status!=429)guarda(null);else throw 0}};
+const pede=async(rota,corpo={})=>{try{await viva();const r=await fetch(F+rota,{method:'POST',headers:{'Content-Type':'application/json',...(ses?{Authorization:'Bearer '+ses.a}:{})},body:JSON.stringify(corpo)});return await r.json()}catch{return{status:'rede'}}};
+const RUIM='Não deu certo agora. Tenta de novo daqui a pouco.';
+const pinta=h=>{m.innerHTML=h;scrollTo(0,0);const t=$('h1');if(t){t.tabIndex=-1;t.focus({preventScroll:true})}};
+const campo=(id,rot,tipo,ac,v='')=>`<label for="${id}">${rot}</label><input id="${id}" type="${tipo}" autocomplete="${ac}" value="${esc(v)}" ${tipo=='email'?'inputmode="email" autocapitalize="none" spellcheck="false"':'minlength="8" maxlength="72"'} required>`;
+const envia=(fn)=>{$('form').onsubmit=async e=>{e.preventDefault();const b=$('.go'),t=b.textContent;b.disabled=true;b.textContent='Um instante...';$('.e').textContent='';const r=await fn();if($('.go')===b){b.disabled=false;b.textContent=t;if(r)$('.e').textContent=r}}};
+const login=async(e,s)=>{let x;try{x=await auth('token?grant_type=password',{email:e,password:s})}catch{return RUIM}if(!x.ok)return x.status==400?'O e-mail ou a senha não bateu. Confere os dois.':RUIM;poe(x.d);await abre()};
+
+function criar(em=q.email||''){pinta(`<h1>Tá liberado. Cria a tua senha.</h1><p class="s">Usa o <b>mesmo e-mail da compra</b>. Daqui tu já começa a desenhar a tua VIDA.</p><form>${campo('em','E-mail da compra','email','username',em)}${campo('se','Escolhe uma senha, com 8 letras ou mais','password','new-password')}<button class="go">Criar e começar</button><p class="e" role="alert"></p></form><button class="li" id="ja">Já tenho senha</button>`);
+ $('#ja').onclick=()=>entrar($('#em').value);
+ envia(async()=>{const email=$('#em').value.trim().toLowerCase(),senha=$('#se').value,ate=Date.now()+75000;let r;
+  for(;;){r=await pede('/criar-conta',{email,senha});if(r.status!='sem_compra'||Date.now()>ate||!q.novo)break;$('.e').textContent='O teu pagamento tá chegando. Fica nesta tela que eu confiro de novo sozinho.';await new Promise(s=>setTimeout(s,5000));if(!$('#se'))return}
+  if(r.status=='criada')return login(email,senha);
+  if(r.status=='ja_tem_conta'){const x=await login(email,senha);if(x)entrar(email,'Esse e-mail já tem senha. Entra com ela.');return}
+  return r.status=='sem_compra'?'Não achei compra com esse e-mail. Confere se é o mesmo que tu usou pra pagar. O Pix pode levar uns minutos pra aparecer.':r.status=='dados'?'Confere o e-mail, e usa uma senha com 8 letras ou mais.':RUIM})}
+function entrar(em='',av=''){pinta(`<h1>${PEDIDO?'Entra pra ligar o teu time no Claude.':'Entra no teu Time VIDA.'}</h1>${PEDIDO?'<p class="s">O Claude não vê a tua senha.</p>':''}<form>${campo('em','E-mail da compra','email','username',em)}${campo('se','Senha','password','current-password')}<button class="go">Entrar</button><p class="e" role="alert">${esc(av)}</p></form><button class="li" id="no">Comprei e ainda não criei a senha</button><button class="li" style="margin-top:0" id="es">Esqueci a senha</button>`);
+ $('#no').onclick=()=>criar($('#em').value);$('#es').onclick=()=>esqueci($('#em').value);envia(()=>login($('#em').value.trim().toLowerCase(),$('#se').value))}
+function esqueci(em=''){pinta(`<h1>Vamos trocar a tua senha.</h1><p class="s">Eu mando um link pro e-mail da compra.</p><form>${campo('em','E-mail da compra','email','username',em)}<button class="go">Mandar o link</button><p class="e" role="alert"></p></form><button class="li" id="vo">Voltar</button>`);$('#vo').onclick=()=>entrar($('#em').value);
+ envia(async()=>{const r=await pede('/esqueci',{email:$('#em').value});return r.status=='ok'?'Se esse e-mail tem compra, o link chega em poucos minutos. Olha também no spam.':r.status=='sem_email'?'A troca por e-mail ainda não tá ligada. Fala com o suporte.':RUIM})}
+function troca(){pinta(`<h1>Escolhe a senha nova.</h1><form>${campo('se','Senha nova, com 8 letras ou mais','password','new-password')}<button class="go">Trocar e entrar</button><p class="e" role="alert"></p></form>`);
+ let v=null;envia(async()=>{try{if(!v){const x=await auth('verify',{type:'recovery',token_hash:q.troca});if(!x.ok)return'Esse link já venceu. Pede outro em "Esqueci a senha".';v=x.d}const y=await auth('user',{password:$('#se').value},{method:'PUT',headers:{Authorization:'Bearer '+v.access_token}});if(!y.ok)return y.d.error_code=='same_password'?'Essa é a senha de antes. Escolhe outra.':RUIM;poe(v);history.replaceState(0,'',location.pathname);delete q.troca;await abre()}catch{return RUIM}})}
+function permitir(){pinta(`<h1>Deixar o Claude trabalhar com o teu time?</h1><p class="s">Tu entrou como <b>${esc(ses.e)}</b>.</p><ol><li><i>1</i><span>Ele lê o teu desenho, as regras da tua VIDA e os passos do time.</span></li><li><i>2</i><span>Ele guarda o que tu decidir e aprovar.</span></li></ol><p class="s">Ele não vê a tua senha nem os dados do pagamento. Tu desliga quando quiser.</p><button class="go" id="si">Permitir</button><p class="e" role="alert"></p><button class="li" id="tr">Entrar com outra conta</button>`);
+ $('#tr').onclick=()=>{guarda(null);entrar()};$('#si').onclick=async e=>{const b=e.currentTarget;b.disabled=true;const r=await pede('/ligar',{acao:'autorizar',pedido:q});if(r.status=='ok')return location.replace(r.vai);b.disabled=false;if(r.status=='sem_login')return entrar();$('.e').textContent=r.status=='pedido_invalido'?'Esse pedido venceu ou não veio do Claude. Volta no Claude e toca em Conectar de novo.':RUIM}}
+function ligar(d){const nome='Time VIDA',ende=d.endereco,link='https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName='+encodeURIComponent(nome)+'&connectorUrl='+encodeURIComponent(ende);
+ pinta(`<h1>${d.ligado?'O teu time tá no Claude.':'Agora, põe o teu time no Claude.'}</h1><p class="s">${d.ligado?'É só abrir uma conversa e chamar.':'É uma vez só, uns 2 minutos, no navegador. Depois funciona no aplicativo também.'}</p>
+ ${d.ligado?'':`<ol><li><i>1</i><span>Toca em <b>Abrir o Claude</b>. Ele já vem com tudo preenchido. Não tem conta? Cria ali mesmo.</span></li><li><i>2</i><span>Toca em <b>Adicionar</b>, e depois em <b>Conectar</b>.</span></li><li><i>3</i><span>Tu volta pra cá e toca em <b>Permitir</b>.</span></li></ol><a class="go" target="_blank" rel="noopener" href="${esc(link)}">Abrir o Claude</a><p class="s" style="font-size:15px">O Claude avisa que o endereço veio de fora. É assim com tudo que não tá na loja dele.</p>`}
+ <h2>${d.ligado?'Chama assim':'Ligou? Chama assim'}</h2><span class="end">Oi, time! O que a gente faz agora?</span><a class="${d.ligado?'go':'li'}" target="_blank" rel="noopener" href="https://claude.ai/new?q=${encodeURIComponent('Oi, time! O que a gente faz agora?')}">Abrir uma conversa</a>
+ ${d.ligado?'<button class="li" id="de">Desligar do Claude</button>':`<h2>O botão não abriu?</h2><p class="s" style="margin-top:8px">No Claude, abre Personalizar, Conectores, Adicionar conector personalizado, e cola este endereço:</p><span class="end">${esc(ende)}</span>`}<button class="li" id="qz">Ver o meu desenho</button><p class="e" role="alert"></p>`);
+ $('#qz').onclick=quiz;if($('#de'))$('#de').onclick=async()=>{const r=await pede('/ligar',{acao:'desligar'});r.status=='ok'?abre('ligar'):$('.e').textContent=RUIM}}
+// O quiz inteiro vem do sistema e assume a página. Ele avisa por aqui a cada resposta e quando termina.
+async function quiz(){const d=await pede('/entrar',{quiz:1});if(d.status!='ok'||!d.quiz)return erro(d);let t=0,ult=null;
+ const sobe=async()=>{clearTimeout(t);t=0;const x=ult;if(!x)return;ult=null;const r=await pede('/salvar',x);if(r.status!='ok'){ult??=x;t=setTimeout(sobe,6000)}};
+ addEventListener('visibilitychange',()=>{if(document.visibilityState=='hidden')sobe()});
+ const pronto=S=>{const r=S.r,p=VIDAQ.plano(r);return{memoria:VIDAQ.memoria(r),regras:VIDAQ.regras(r),pedidos:VIDAQ.pedidos(r),horas:p.h,missao:{t:p.mis.t,ag:p.mis.ag},semana:[...Array(21).keys()].map(c=>p.trab.has(c)?'Trabalho':p.cel[c]||'')}};
+ window.APP={nome:d.nome,espera:1,abrir:()=>d.estado,salvar(S){ult={estado:JSON.parse(JSON.stringify(S))};if(this.no)ult.desenho=pronto(S);clearTimeout(t);t=setTimeout(sobe,700)},
+  fim(r,el){this.no=1;this.salvar(VIDAQ.estado());sobe();const s=document.createElement('section');s.className='bl';s.innerHTML='<h2>O teu time já leu isso tudo.</h2><p class="sec">Falta só pôr ele no teu Claude.</p><button class="go" style="margin-top:20px" id="lg">Ligar o meu time</button>';el.querySelector('.mi').before(s);s.style.margin='38px 0 34px';document.getElementById('lg').onclick=async()=>{await sobe();location.replace(location.pathname+'?ligar=1')};document.getElementById('de').addEventListener('click',()=>{this.no=0},true)}};
+ document.open();document.write(d.quiz);document.close();const ini=()=>window.VIDAQ_OK?VIDAQ_OK():setTimeout(ini,20);ini()}
+function erro(d){if(d.status=='sem_login'){guarda(null);return entrar()}
+ pinta(d.status=='sem_compra'?`<h1>Essa conta não tem acesso agora.</h1><p class="s">Confere se tu entrou com o e-mail da compra: <b>${esc(ses?.e)}</b>.</p><button class="go" id="o">Entrar com outra conta</button>`:`<h1>Não consegui abrir agora.</h1><p class="s">Confere a internet e tenta de novo.</p><button class="go" id="o">Tentar de novo</button>`);$('#o').onclick=()=>{if(d.status=='sem_compra')guarda(null);abre()}}
+async function abre(onde){if(q.troca)return troca();if(!ses)return q.novo?criar():entrar();if(PEDIDO)return permitir();const d=await pede('/entrar');if(d.status!='ok')return erro(d);return onde=='ligar'||q.ligar?ligar(d):quiz()}
+abre();
+</script></body></html>
