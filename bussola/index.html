@@ -11,7 +11,7 @@
 <!-- Teste A/B (30/12/2026): metade vê a página com todos os botões, metade só com um botão de compra, no fim. Roda antes de desenhar a página, pra não piscar.
      Pra desligar: TESTE_BOTOES = false (todas voltam a ver todos os botões). Pra só olhar: ?versao=varios ou ?versao=fim (não conta). -->
 <script>
-const TESTE_BOTOES = true;
+const TESTE_BOTOES = false;
 let versao = "", versaoNova = false; // "varios-botoes", "um-botao-no-fim" ou vazio (fora do teste)
 if (TESTE_BOTOES) (function () {
   const ver = new URLSearchParams(location.search).get("versao"), so1 = () => document.documentElement.classList.add("um-botao");
