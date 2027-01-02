@@ -79,25 +79,14 @@ header,.fim{overflow-x:clip}
 .um-botao .btn:not([data-conta="Botao_final"]),.um-botao nav .ir,.um-botao #topo .so-com{display:none}.um-botao .hero .nota{clear:both}
 .hero .lado{margin-top:64px}
 
-/* celular com a amostra do resultado */
-.veja{font-size:23px;line-height:1.3;text-align:center;transform-origin:50% 50%;text-wrap:balance;margin:0 0 6px}
-.como{text-align:center;font-size:15px;line-height:1.4;color:var(--suave);margin:0 auto 22px;max-width:28em;text-wrap:balance}
-.no-mouse{display:none}
-.fone{width:min(306px,80vw);height:560px;margin:0 auto;border-radius:46px;background:#15110f;padding:9px;filter:drop-shadow(0 1px 1px rgba(35,20,10,.4)) drop-shadow(0 10px 14px rgba(35,20,10,.2))}
-.tela{position:relative;height:100%;border-radius:37px;background:var(--papel);overflow:hidden}
+/* celular com o vídeo do quiz e do resultado */
+.veja{font-size:23px;line-height:1.3;text-align:center;transform-origin:50% 50%;text-wrap:balance;margin:0 0 22px}
+.fone{width:min(306px,80vw);margin:0 auto;border-radius:46px;background:#15110f;padding:9px;filter:drop-shadow(0 1px 1px rgba(35,20,10,.4)) drop-shadow(0 10px 14px rgba(35,20,10,.2))}
+.tela{position:relative;padding-top:46px;border-radius:37px;background:var(--papel);overflow:hidden}
 .barra{position:absolute;z-index:2;inset:0 0 auto;height:46px;display:flex;justify-content:space-between;align-items:center;padding:0 22px;font-size:12px;font-weight:600;background:var(--papel)}
 .barra i{position:absolute;top:10px;left:50%;translate:-50% 0;width:84px;height:24px;border-radius:20px;background:#15110f}
 .barra svg{height:11px;width:auto}
-.rola{position:absolute;inset:46px 0 0;overflow:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-.rola::-webkit-scrollbar{display:none}
-.rola img{display:block;width:100%;height:auto}
-.rola .btn{display:block;max-width:none;margin:26px 21px 44px;padding:16px 12px;font-size:16px}
-.aberta .rola{overflow-y:auto}
-.abrir{position:absolute;inset:0;z-index:3;width:100%;border:0;padding:0 0 26px;display:flex;align-items:flex-end;justify-content:center;cursor:pointer;font:600 16px/1.2 "Inter Tight",Helvetica,Arial,sans-serif;color:#fff;background:linear-gradient(rgba(252,251,248,0) 68%,rgba(252,251,248,.96) 92%)}
-.abrir span{background:var(--tinta);padding:12px 20px}
-.aberta .abrir{display:none}
-@media(hover:hover) and (pointer:fine){.no-toque,.abrir{display:none}.no-mouse{display:inline}.rola .btn{margin-bottom:92px}.rola{overflow-y:auto;scrollbar-width:thin;-webkit-mask-image:linear-gradient(#000 calc(100% - 80px),transparent);mask-image:linear-gradient(#000 calc(100% - 80px),transparent)}}
-.fone-nota{text-align:center;font-size:14px;line-height:1.4;color:var(--suave);max-width:24em;margin:20px auto 0}
+.tela video{display:block;width:100%;height:auto;aspect-ratio:576/992;object-fit:cover;object-position:top}
 
 /* 2. identificação */
 .escolha{margin-top:12px}
@@ -120,7 +109,6 @@ header,.fim{overflow-x:clip}
 
 /* 4. conheça */
 .passos{counter-reset:p;margin-top:30px}
-.demo{display:block;width:min(270px,76%);height:auto;aspect-ratio:9/16;margin:28px auto 44px;border:7px solid var(--tinta);border-radius:34px;background:var(--papel)}
 .passos li{counter-increment:p;display:grid;grid-template-columns:44px minmax(0,1fr);padding:0 0 38px}
 .cena{grid-column:1/-1;order:-1;display:block;width:100%;max-width:340px;height:auto;margin:0 auto 20px}.passos li::after{content:"";grid-column:1/-1;order:-1;height:1px;background:var(--fio);margin:-20px 0 20px}
 .paginas{display:block;width:250px;height:auto;margin:0 auto 26px}
@@ -219,7 +207,7 @@ footer .wrap>*{display:block;width:fit-content;margin-bottom:4px}
   .btn{display:inline-block;padding:20px 34px;max-width:420px}
   nav .wrap{height:76px}nav .links{display:flex}nav .ir{margin-left:0;font-size:16px;padding:13px 18px}
   .hero,.dois{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:0 90px;align-items:start}
-  .hero{align-items:start;padding-block:36px 84px}.hero>div:first-child{padding-top:34px}.fone{height:510px}
+  .hero{align-items:start;padding-block:36px 84px}.hero>div:first-child{padding-top:34px}.tela video{aspect-ratio:288/446}
   .hero .bussola{width:228px;margin:10px 0 10px 26px}
   .hero .sub{font-size:19px;margin:30px 0 30px}
   .hero .lado{margin:0}
@@ -230,7 +218,7 @@ footer .wrap>*{display:block;width:fit-content;margin-bottom:4px}
   .ident .adivinhei{grid-row:3;margin:62px 0 14px}.ident .adivinhei+p{grid-row:4}.ident .btn{grid-row:5;justify-self:start;align-self:start;margin-top:8px}
   .passos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px;margin-top:48px}
   .passos li{display:flex;flex-direction:column;padding:0}.passos li::before{font-size:60px;margin-bottom:20px;order:0}.passos h3,.passos p{order:1}.cena{max-width:none;margin-bottom:0}.passos li::after{margin:0 0 24px;width:100%}
-  #como .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:0 60px;align-items:start}#como .sub{margin:8px 0 0}.passos{grid-column:1/-1}#como .sub{grid-column:1}#como .demo{grid-column:2;grid-row:1/3;margin:0 auto}#como h2{align-self:end}
+  #como .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:0 60px;align-items:start}#como .sub{margin:8px 0 0}.passos{grid-column:1/-1}
   .oferta .paginas{width:360px;margin:0 0 0 -8px}
   .mapa{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:52px;margin-top:24px}
   .mapa .col .objeto{float:none;height:250px;width:auto;margin:0 0 28px}
@@ -303,15 +291,12 @@ if (PIXEL_META) {
   </div>
   <div class="lado">
   <p class="veja letra-isa">Veja como é o resultado que você vai receber</p>
-  <p class="como"><span class="no-toque">(toque no celular e role pra ver uma amostra)</span><span class="no-mouse">(pode rolar o mouse dentro do celular pra ver uma amostra)</span></p>
   <div class="fone">
-    <div class="tela" id="tela">
+    <div class="tela">
       <div class="barra"><span>21:40</span><i></i><svg viewBox="0 0 66 13" fill="currentColor" aria-hidden="true"><rect x="0" y="8" width="3" height="5" rx="1"/><rect x="5" y="5.5" width="3" height="7.5" rx="1"/><rect x="10" y="3" width="3" height="10" rx="1"/><rect x="15" y="0" width="3" height="13" rx="1"/><path d="M31 13l2.6-3.2a4 4 0 0 0-5.2 0zM26.3 7.2l1.3 1.6a5.4 5.4 0 0 1 6.8 0l1.3-1.6a7.5 7.5 0 0 0-9.4 0zM23.8 4.1l1.3 1.6a9.4 9.4 0 0 1 11.8 0l1.3-1.6a11.5 11.5 0 0 0-14.4 0z"/><rect x="43.5" y=".5" width="19" height="12" rx="3.5" fill="none" stroke="currentColor" opacity=".5"/><rect x="45" y="2" width="14" height="9" rx="2"/><rect x="64" y="4.5" width="1.6" height="4" rx=".8" opacity=".5"/></svg></div>
-      <div class="rola" id="rola" tabindex="0" role="region" aria-label="Amostra de um resultado da Bússola"><img src="marca/amostra-1.webp" width="780" height="1600" alt="Começo de um resultado de exemplo: Oi, Marina! Tenho uma recomendação que é a sua cara!"><img data-src="marca/amostra-2.webp" width="780" height="6412" alt="O caminho da Marina, a oportunidade enxergada nela e as três fontes de renda do negócio."><a class="btn" href="#oferta" data-checkout data-conta="Botao_amostra">Quero a minha Bússola</a></div>
-      <button class="abrir" id="abrir" type="button"><span>Toque e role</span></button>
+      <video id="abertura" src="marca/abertura.mp4" poster="marca/abertura.webp" width="576" height="992" muted loop playsinline preload="none" disablepictureinpicture aria-label="Algumas perguntas do quiz e um resultado da Bússola passando rápido"></video>
     </div>
   </div>
-  <p class="fone-nota">Exemplo ilustrativo. O seu resultado é montado a partir das suas respostas.</p>
   </div>
 </div></header>
 
@@ -326,7 +311,7 @@ if (PIXEL_META) {
     <ul class="escolha">
       <li><div><b>Voltar a trabalhar</b><span>e perder as manhãs, a saída da escola e a infância que não volta.</span></div></li>
       <li><div><b>Ficar em casa</b><span>e abrir mão do próprio dinheiro e da independência que você tinha antes.</span></div></li>
-      <li class="sim cartao"><div><b class="etiqueta">Você quer a terceira opção.</b><span>Manhãs tranquilas, buscar na escola, parquinho numa terça qualquer. E o seu dinheiro entrando.</span></div><p class="real">(o meu celular em 28/12: são as minhas vendas da Bússola, não uma promessa de resultado)</p><div class="vendas" role="img" aria-label="Tela do celular da Isa com as notificações de venda da Bússola de 28 de dezembro"><video id="vendas" src="marca/vendas.mp4" poster="marca/vendas-inicio.webp" width="500" height="590" muted playsinline preload="none" disablepictureinpicture></video><img src="marca/celular-moldura.webp" width="560" height="1129" alt="" loading="lazy"></div></li>
+      <li class="sim cartao"><div><b class="etiqueta">Você quer a terceira opção.</b><span>Manhãs tranquilas, buscar na escola, parquinho numa terça qualquer. E o seu dinheiro entrando.</span></div><p class="real">(o meu celular em 28/12)</p><div class="vendas" role="img" aria-label="Tela do celular da Isa com as notificações de venda da Bússola de 28 de dezembro"><video id="vendas" src="marca/vendas.mp4" poster="marca/vendas-inicio.webp" width="500" height="590" muted playsinline preload="none" disablepictureinpicture></video><img src="marca/celular-moldura.webp" width="560" height="1129" alt="" loading="lazy"></div></li>
     </ul>
     <p class="adivinhei letra-isa">Adivinhei?</p>
     <p>Nós, mulheres que amamos uma chuva de money money, não deixamos de querer isso só porque viramos mães. E a gente valoriza demais a infância dos nossos filhos pra aceitar um trabalho que nos impeça de viver ela.</p>
@@ -349,7 +334,6 @@ if (PIXEL_META) {
 <section class="band cinza" id="como"><div class="wrap">
   <h2><b>Conheça</b> <em>a Bússola</em></h2>
   <p class="sub">Um quiz sobre o que você sabe fazer, o que você ama, como gosta de trabalhar, a sua rotina de verdade e o tamanho do negócio que você quer. Você responde em cerca de 10 minutos e o resultado completo fica pronto em poucos minutos.</p>
-  <video class="demo" id="demo" src="marca/conheca.mp4" poster="marca/conheca.webp" width="540" height="960" muted loop playsinline preload="none" aria-label="A Bússola por dentro: as perguntas do quiz, desfocadas, e o resultado de exemplo da Marina"></video>
   <ol class="passos">
     <li><img class="cena" src="marca/passo-responde.webp" width="760" height="620" alt="" loading="lazy"><h3>Você responde</h3><p>Perguntas sobre você, a sua rotina e as suas preferências. Sem resposta certa.</p></li>
     <li><img class="cena" src="marca/passo-cruza.webp" width="760" height="620" alt="" loading="lazy"><h3>A Bússola cruza tudo</h3><p>Habilidades, rotina, rede de apoio, o problema que você já sabe resolver, quanto você quer investir.</p></li>
@@ -542,8 +526,6 @@ new IntersectionObserver((e, o) => { if (e.some(x => x.isIntersecting)) { contaV
 
 /* botão do topo: só aparece depois que o botão grande da abertura sai da tela, pra não ficarem dois juntos */
 new IntersectionObserver(e=>{ const x=e[e.length-1]; document.querySelector("nav .ir").classList.toggle("some", x.isIntersecting || x.boundingClientRect.top>0); }).observe(document.querySelector("#topo .btn.grande"));
-/* vídeo "Conheça a Bússola": só baixa quando a pessoa chega perto e só roda na tela; parado pra quem desativou movimento */
-if(!matchMedia("(prefers-reduced-motion:reduce)").matches) new IntersectionObserver(e=>{ const x=e[e.length-1]; x.isIntersecting ? x.target.play().catch(()=>{}) : x.target.pause(); },{threshold:.35}).observe(document.getElementById("demo"));
 /* celular das vendas: só baixa quando a pessoa chega perto, roda uma vez e para; parado pra quem desativou movimento */
 if(!matchMedia("(prefers-reduced-motion:reduce)").matches) new IntersectionObserver((e,o)=>{ if(e[0].isIntersecting){ e[0].target.play().catch(()=>{}); o.disconnect(); } },{threshold:.35}).observe(document.getElementById("vendas"));
 /* bússola do fim: a agulha balança e para no N quando a pessoa chega */
@@ -551,17 +533,8 @@ if(!matchMedia("(prefers-reduced-motion:reduce)").matches) new IntersectionObser
   const bus=document.getElementById("bus"); bus.classList.add("espera");
   new IntersectionObserver((e,o)=>{ if(e[0].isIntersecting){ bus.classList.add("gira"); o.disconnect(); } },{threshold:.6}).observe(bus);
 })();
-/* celular do topo: no toque, só rola depois que a pessoa abre, pra não prender a página; no mouse, rola direto */
-(function(){
-  const tela=document.getElementById("tela"), rola=document.getElementById("rola");
-  document.getElementById("abrir").addEventListener("click",()=>{
-    tela.classList.add("aberta"); rola.scrollBy({top:90,behavior:"smooth"});
-  });
-  // o resto da amostra só baixa depois que a página abriu
-  const resto=rola.querySelector("[data-src]"), baixar=()=>{ resto.src=resto.dataset.src; };
-  if(document.readyState==="complete") baixar(); else addEventListener("load",baixar);
-  new IntersectionObserver(e=>{ if(!e[0].isIntersecting) tela.classList.remove("aberta"); }).observe(tela);
-})();
+/* vídeo do topo: só baixa depois que a página abriu e só roda na tela; parado pra quem desativou movimento */
+if(!matchMedia("(prefers-reduced-motion:reduce)").matches) addEventListener("load",()=>new IntersectionObserver(e=>{ const x=e[e.length-1]; x.isIntersecting ? x.target.play().catch(()=>{}) : x.target.pause(); },{threshold:.2}).observe(document.getElementById("abertura")));
 </script>
 </body>
 </html>
